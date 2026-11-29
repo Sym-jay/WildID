@@ -30,8 +30,15 @@ export async function backToHome(page: Page) {
  */
 export async function typeInto(field: Locator, text: string) {
   await field.click();
-  await field.press('ControlOrMeta+a');
-  await field.press('Backspace');
+  // Clear by deleting each character. A select-all shortcut is not portable:
+  // with an iPhone user agent Flutter expects Meta+A, while the CI runner's
+  // ControlOrMeta resolves to Control, which left old text in the field.
+  await field.press('End');
+  const existing = (await field.inputValue()).length;
+  for (let i = 0; i < existing; i++) {
+    await field.press('Backspace');
+  }
+  await expect(field).toHaveValue('');
   await field.pressSequentially(text, { delay: 10 });
   await expect(field).toHaveValue(text);
 }

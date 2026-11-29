@@ -31,23 +31,21 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  image_picker: ^1.0.4
-  url_launcher: ^6.2.1
-  http: ^1.1.0
-  flutter_launcher_icons: ^0.13.1
-  geolocator: ^10.1.0          # NEW: For location tracking
-  intl: ^0.18.1               # NEW: For date formatting
-  path_provider: ^2.1.1        # NEW: For local storage
-  sqflite: ^2.3.0             # NEW: For local database
-  share_plus: ^12.0.2         # Share the CSV export
-  cached_network_image: ^3.3.0 # NEW: For efficient image loading
-  flutter_image_compress: any # NEW: For image compression before upload
-  flutter_secure_storage: ^9.2.4 # NEW: For secure credential storage
-  shared_preferences: ^2.0.15
-  google_fonts: ^6.1.0         # NEW: Modern typography
+  crypto: ^3.0.3                  # PBKDF2 password hashing
+  flutter_image_compress: ^2.5.1  # shrink photos before upload
+  # v10 migrates data saved by v9; v11 drops that migration, so move to v11
+  # only after installs have run a v10 build.
+  flutter_secure_storage: ^10.3.4 # accounts and session
+  flutter_riverpod: ^3.5.0
+  geolocator: ^12.0.0             # GPS for reports (13+ needs win32 6, see share_plus)
+  google_fonts: ^8.2.1            # bundled Anek Latin (9.x needs the material_ui migration)
+  http: ^1.6.0
+  image_picker: ^1.2.4
   path: ^1.9.1
-  crypto: ^3.0.3               # PBKDF2 password hashing
-  flutter_riverpod: ^3.3.1
+  path_provider: ^2.1.6
+  share_plus: ^12.0.2             # CSV export (13.x needs win32 6, which secure storage 10 cannot use)
+  sqflite: ^2.4.6                 # saved reports
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +54,7 @@ dev_dependencies:
     sdk: flutter
   patrol: 4.10.0
   image_picker_platform_interface: ^2.11.2
+  flutter_launcher_icons: ^0.14.4
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
