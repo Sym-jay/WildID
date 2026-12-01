@@ -100,7 +100,10 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
       if (_condition != null) 'Condition: $_condition.',
       if (notes.isNotEmpty) notes,
     ].join(' ');
-    final updated = widget.record.copyWith(
+    // The location may have arrived while this form was open.
+    final current =
+        ArchiveService.getById(widget.record.id) ?? widget.record;
+    final updated = current.copyWith(
       habitatType: _place,
       waterDepth: double.tryParse(_depth.text.trim()),
       behaviors: combined.isEmpty ? null : combined,

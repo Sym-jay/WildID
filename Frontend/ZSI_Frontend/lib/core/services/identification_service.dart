@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../shared/models/index.dart';
 import '../config/error_handler.dart';
 import 'ensemble_ai_service.dart' show EnsembleIdentificationResult;
+import 'offline_identifier.dart';
 import 'prediction_parser.dart';
 
 /// What the identification produced, already cleaned up for display.
@@ -19,12 +20,23 @@ class IdentificationOutcome {
   /// Best first, at most three, confidence > 0. Empty means "not recognised".
   final List<IdentificationResult> results;
 
-  /// 'ensemble', 'single' or 'demo'.
+  /// 'ensemble', 'single', 'offline' or 'demo'.
   final String source;
 
   bool get recognized => results.isNotEmpty;
   IdentificationResult? get top => results.isEmpty ? null : results.first;
   bool get isDemo => source == 'demo';
+  bool get isOffline => source == 'offline';
+}
+
+/// This build has no API key.
+class NotConfiguredError extends AppError {
+  NotConfiguredError(super.message);
+}
+
+/// The server answered but could not do the work (5xx).
+class ServerUnavailableError extends AppError {
+  ServerUnavailableError(super.message);
 }
 
 /// Sends a photo to the WildID API and returns ranked matches.
@@ -46,12 +58,63 @@ class IdentificationService {
   static const bool demoMode = bool.fromEnvironment('ZSI_DEMO');
 
   static const Duration _timeout = Duration(seconds: 30);
+
+  /// With a model on the phone there is no reason to wait long for a weak
+  /// signal.
+  static const Duration _timeoutWithOffline = Duration(seconds: 10);
   static const int _maxResults = 3;
 
   static Future<IdentificationOutcome> identify(XFile image) async {
     if (demoMode) return _demo();
+    final hasOffline = await OfflineIdentifier.isAvailable;
+    return onlineOrOffline(
+      online: () => _online(
+        image,
+        hasOffline ? _timeoutWithOffline : _timeout,
+      ),
+      offline: hasOffline ? () => _offline(image) : null,
+    );
+  }
+
+  /// Prefer the server; use the phone's own model when the server cannot be
+  /// reached, is failing, or this build has no key for it. Anything else (a
+  /// bad photo, a rejected key) is the user's to know about. If the phone
+  /// fails too, report the original problem.
+  @visibleForTesting
+  static Future<IdentificationOutcome> onlineOrOffline({
+    required Future<IdentificationOutcome> Function() online,
+    required Future<IdentificationOutcome> Function()? offline,
+  }) async {
+    try {
+      return await online();
+    } catch (e, stackTrace) {
+      // Not AppException: e.g. a Wi-Fi login page answering with HTML.
+      final usersProblem =
+          e is AppException &&
+          e is! NetworkException &&
+          e is! ServerUnavailableError &&
+          e is! NotConfiguredError;
+      if (offline == null || usersProblem) rethrow;
+      try {
+        return await offline();
+      } catch (offlineError) {
+        debugPrint('Offline identification failed: $offlineError');
+        Error.throwWithStackTrace(e, stackTrace);
+      }
+    }
+  }
+
+  static Future<IdentificationOutcome> _offline(XFile image) async {
+    final results = await OfflineIdentifier.identify(await image.readAsBytes());
+    return IdentificationOutcome(results: clean(results), source: 'offline');
+  }
+
+  static Future<IdentificationOutcome> _online(
+    XFile image,
+    Duration timeout,
+  ) async {
     if (_apiKey.isEmpty) {
-      throw AppError(
+      throw NotConfiguredError(
         'Identification is not set up in this build. '
         'Rebuild with --dart-define=ZSI_API_KEY=<key>.',
       );
@@ -59,7 +122,7 @@ class IdentificationService {
 
     final bytes = await _prepare(image);
     try {
-      final ensemble = await _post('/predict-ensemble', bytes);
+      final ensemble = await _post('/predict-ensemble', bytes, timeout);
       final results = _fromEnsemble(ensemble);
       return IdentificationOutcome(results: results, source: 'ensemble');
     } on AuthException {
@@ -70,7 +133,7 @@ class IdentificationService {
       debugPrint('Ensemble unavailable, using single model: $e');
     }
 
-    final single = await _post('/predict', bytes);
+    final single = await _post('/predict', bytes, timeout);
     return IdentificationOutcome(
       results: clean(PredictionParser.parsePredictionResults(single)),
       source: 'single',
@@ -96,7 +159,11 @@ class IdentificationService {
     return original;
   }
 
-  static Future<dynamic> _post(String path, Uint8List bytes) async {
+  static Future<dynamic> _post(
+    String path,
+    Uint8List bytes,
+    Duration timeout,
+  ) async {
     final request = http.MultipartRequest('POST', Uri.parse('$baseUrl$path'))
       ..headers['X-API-Key'] = _apiKey
       ..files.add(
@@ -105,9 +172,11 @@ class IdentificationService {
 
     late http.Response response;
     try {
-      response = await http.Response.fromStream(
-        await request.send().timeout(_timeout),
-      );
+      // Covers the body too: a weak signal can stall after the headers.
+      response = await request
+          .send()
+          .then(http.Response.fromStream)
+          .timeout(timeout);
     } on TimeoutException catch (e, st) {
       throw NetworkException(
         'The server took too long to answer. Check your signal and try again.',
@@ -131,6 +200,8 @@ class IdentificationService {
         throw ValidationException('The photo is too large. Try again with a smaller one.');
       case 400:
         throw ValidationException('The photo could not be read. Use a JPG or PNG.');
+      case >= 500:
+        throw ServerUnavailableError('Server error (${response.statusCode}).');
       default:
         throw AppError('Server error (${response.statusCode}).');
     }

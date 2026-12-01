@@ -11,6 +11,9 @@
 -keep class javax.microedition.khronos.egl.** { *; }
 -keep class javax.microedition.khronos.opengles.** { *; }
 
+# ONNX Runtime (offline identification) is called from native code
+-keep class ai.onnxruntime.** { *; }
+
 # Keep Flutter native methods
 -keepclasseswithmembernames class ** {
     native <methods>;

@@ -39,7 +39,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   String? _error;
   bool _working = true;
   UploadRecord? _record;
-  LocationData? _location;
+  bool _locating = false;
 
   @override
   void initState() {
@@ -55,7 +55,8 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       _working = true;
       _error = null;
     });
-    // Ask for location while the photo is being identified.
+    // Ask for location while the photo is being identified, but never hold
+    // the answer back for it: a cold GPS at sea can take half a minute.
     final locationFuture = LocationService.currentLocation();
     try {
       await SpeciesLookupService.loadSpecies();
@@ -64,18 +65,19 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         _animals[r.label] = SpeciesLookupService.lookupLoaded(r.label);
       }
       final top = outcome.top;
-      _location = await locationFuture;
       final record = await ArchiveService.archiveUpload(
         image: widget.image,
         identifiedSpecies: top?.label,
         confidence: top?.confidence,
-        location: _location,
       );
+      // Runs on even if the user leaves this screen.
+      unawaited(_attachLocation(record.id, locationFuture));
       if (!mounted) return;
       setState(() {
         _outcome = outcome;
         _topAnimal = top == null ? null : _animals[top.label];
-        _record = record;
+        // The location may already have been attached.
+        _record = ArchiveService.getById(record.id) ?? record;
         _working = false;
       });
       unawaited(_maybeSendAlert());
@@ -93,6 +95,24 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         _working = false;
       });
     }
+  }
+
+  Future<void> _attachLocation(
+    String recordId,
+    Future<LocationData?> pending,
+  ) async {
+    _locating = true;
+    final location = await pending;
+    if (location != null) {
+      await ArchiveService.attachLocation(recordId, location);
+    }
+    if (!mounted) return;
+    setState(() {
+      _locating = false;
+      if (_record?.id == recordId) {
+        _record = ArchiveService.getById(recordId) ?? _record;
+      }
+    });
   }
 
   Future<void> _maybeSendAlert() async {
@@ -159,7 +179,11 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       appBar: AppBar(
         backgroundColor: wild.shell,
         foregroundColor: wild.onShell,
-        title: const Text('Checking photo'),
+        title: Text(
+          'Checking photo',
+          // The theme's title colour is for light backgrounds.
+          style: TextStyle(color: wild.onShell),
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -274,6 +298,14 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
               sliver: SliverList.list(
                 children: [
+                  if (_outcome?.isOffline ?? false) ...[
+                    _note(
+                      wild,
+                      Icons.signal_wifi_off,
+                      'No connection: identified on this phone.',
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   if (_outcome?.isDemo ?? false) ...[
                     _note(
                       wild,
@@ -637,7 +669,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   }
 
   Widget _savedLine(WildColors wild) {
-    final location = _record?.location ?? _location;
+    final location = _record?.location;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -666,9 +698,11 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                location == null
-                    ? 'No location (turn on GPS to add it)'
-                    : LocationService.format(location),
+                location != null
+                    ? LocationService.format(location)
+                    : _locating
+                    ? 'Finding location…'
+                    : 'No location (turn on GPS to add it)',
                 style: GoogleFonts.anekLatin(fontSize: 15, color: wild.muted),
               ),
             ),

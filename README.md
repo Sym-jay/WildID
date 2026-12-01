@@ -16,7 +16,8 @@ communities reporting a catch. See [PRODUCT.md](PRODUCT.md) for the product brie
 
 - **Identify**: camera or gallery photo → full-width verdict band (red Schedule I, orange
   Schedule II, amber "can't tell, retake", green not listed), the matched species with
-  confidence, and other likely matches.
+  confidence, and other likely matches. With an offline model in the build (see below), photos
+  are identified on the phone when there is no signal.
 - **Reports**: every identification is saved on the phone (SQLite) with the photo and GPS
   location; add where it was found, whether it was alive, depth and notes; export as CSV.
 - **Species**: search and filter the 65 species by name or schedule, with protection advice
@@ -25,7 +26,7 @@ communities reporting a catch. See [PRODUCT.md](PRODUCT.md) for the product brie
 - **Accounts**: email and password (PBKDF2-hashed, on the device), SMS one-time code via the
   backend, or guest mode.
 - Light and dark themes, large touch targets, screen-reader labels; works at sea without
-  signal except for identification itself (see Limitations).
+  signal; identification itself needs an offline model in the build (see below).
 
 ## Repository layout
 
@@ -60,6 +61,7 @@ flutter run --dart-define=ZSI_API_KEY=<key> [--dart-define=ZSI_API_BASE_URL=http
 | `ZSI_API_KEY` | Key the app sends as `X-API-Key` (no default) |
 | `ZSI_API_BASE_URL` | API address; defaults to the Cloud Run service |
 | `ZSI_DEMO=true` | Sample results without a server (presentations, tests) |
+| `ZSI_ALLOW_STAND_IN_MODEL=true` | Tests only: accept an offline model with random weights |
 
 ## Backend
 
@@ -77,6 +79,28 @@ The trained weights are not in git; copy them into `Backend/ZSI_Backend/models/`
 Deploying to Cloud Run, secrets and SMS setup: [DEPLOY.md](Backend/ZSI_Backend/DEPLOY.md).
 Training: [README_TRAINING.md](Backend/ZSI_Backend/README_TRAINING.md) and
 [ENSEMBLE_TRAINING_GUIDE.md](Backend/ZSI_Backend/ENSEMBLE_TRAINING_GUIDE.md).
+
+## Offline identification
+
+The Android app can carry the model and identify photos on the phone when the server
+cannot be reached, is failing, or takes more than 10 seconds. The result screen says so. iOS is
+untested and needs iOS 16 or later. The model is not in git. Once you have the trained weights, one
+command adds it to the app:
+
+```bash
+cd Backend/ZSI_Backend
+pip install -r requirements-server.txt "onnx<2" "onnxruntime<2"
+python export_onnx.py                 # reads models/zsi_wildlife_model.pth
+```
+
+It writes the model and `offline_model.json` into `Frontend/ZSI_Frontend/assets/ml/`, and only if
+it reproduces PyTorch's probabilities on sample photos. Then build the app as usual. Delete those
+two files to build without offline mode.
+
+The offline model is the single EfficientNet model behind `/predict`, so its answer can differ from
+the server's three-model ensemble. Measure its accuracy before relying on it in the field. It adds
+about 15 MB to the app, and the engine that runs it about 29 MB per processor type, whether or not
+a model is included; build with `--split-per-abi` to keep downloads small.
 
 ## 🧪 Testing
 
@@ -114,6 +138,21 @@ adb emu geo fix 76.27 9.96          # optional: put the emulator at Kochi
 patrol test -t integration_test/app_flow_test.dart --dart-define=ZSI_DEMO=true
 ```
 
+**Offline identification (Patrol, airplane mode).** Compares the phone's probabilities with
+Python's and identifies a photo with no network. `--stand-in` makes a model with random weights,
+so it can run without the trained ones; the app refuses such a model unless told otherwise.
+
+```bash
+cd Backend/ZSI_Backend
+python export_onnx.py --stand-in --reference ../../Frontend/ZSI_Frontend/assets/species_images/smooth_hammerhead_shark.jpg
+cd ../../Frontend/ZSI_Frontend
+adb shell cmd connectivity airplane-mode enable
+patrol test -t integration_test/offline_test.dart   --dart-define=ZSI_ALLOW_STAND_IN_MODEL=true --dart-define=ZSI_API_KEY=test
+adb shell cmd connectivity airplane-mode disable
+```
+
+Delete the generated files from `assets/ml/` (they are git-ignored) before building a release.
+
 Requirements: Android SDK (API 34+ image), JDK 17. The Android project uses Gradle 9.5,
 Android Gradle Plugin 9.3.1 and Kotlin 2.4 as required by current Flutter. On Windows, if
 Gradle fails with "Unable to establish loopback connection", set
@@ -122,14 +161,14 @@ Gradle fails with "Unable to establish loopback connection", set
 **Backend:** `python -m unittest discover -s tests` in `Backend/ZSI_Backend` (the server
 smoke test runs when the server requirements are installed).
 
-**CI** runs the Flutter tests, Playwright (without pixel comparisons), an Android debug
-build and the backend tests on every pull request.
+**CI** runs the Flutter tests, Playwright (without pixel comparisons), Android debug
+and release builds and the backend tests on every pull request.
 
 ## Building a release
 
 ```bash
 cd Frontend/ZSI_Frontend
-flutter build apk --release --dart-define=ZSI_API_KEY=<key>
+flutter build apk --release --split-per-abi --dart-define=ZSI_API_KEY=<key>
 ```
 
 Without `android/key.properties` the release build is signed with the debug key; it is not
@@ -137,7 +176,8 @@ ready for the Play Store yet (see Limitations).
 
 ## Limitations
 
-- Identification needs a network connection; there is no on-device model yet.
+- Offline identification is built and tested with a stand-in model; the trained weights still
+  have to be exported. Without them, identification needs a network connection.
 - Accounts exist only on the phone they were created on; there is no user server.
 - The API key is built into the app, so it limits casual misuse, not a determined attacker.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no

@@ -73,7 +73,7 @@ jobs:
           retention-days: 7
 
   android-build:
-    name: Android debug build
+    name: Android debug and release builds
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -94,6 +94,8 @@ jobs:
       - run: flutter pub get
       # Catches Gradle / plugin breakage like the one fixed in #2.
       - run: flutter build apk --debug --dart-define=ZSI_DEMO=true
+      # Release adds R8 and can break on its own.
+      - run: flutter build apk --release --target-platform android-arm64 --dart-define=ZSI_DEMO=true
 
   backend:
     name: Backend tests (incl. server smoke test)

@@ -71,7 +71,9 @@ void main() {
       expect($('Reef Manta Ray'), findsWidgets);
       expect($('Giant Devil Ray'), findsOneWidget); // scientific label resolved
       // GPS fix from the emulator, formatted like "37.42° N, 122.08° W".
-      expect(find.textContaining('°'), findsOneWidget);
+      await $(find.textContaining('°')).waitUntilVisible(
+        timeout: const Duration(seconds: 50),
+      );
 
       // Report details update the same record.
       await $('Add details for ZSI').tap();

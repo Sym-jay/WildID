@@ -5,13 +5,13 @@ import 'package:geolocator/geolocator.dart';
 
 import '../../shared/models/index.dart';
 
-/// Best-effort GPS fix for a sighting. Never throws and never blocks for long:
-/// a report without coordinates is better than no report.
+/// Best-effort GPS fix for a sighting. Never throws. Nothing on screen waits
+/// for it, so it allows for a cold GPS start without network assistance.
 class LocationService {
   LocationService._();
 
   static Future<LocationData?> currentLocation({
-    Duration timeout = const Duration(seconds: 8),
+    Duration timeout = const Duration(seconds: 45),
   }) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) return null;

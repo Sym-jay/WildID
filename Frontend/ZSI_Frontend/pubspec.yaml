@@ -36,6 +36,8 @@ dependencies:
   # v10 migrates data saved by v9; v11 drops that migration, so move to v11
   # only after installs have run a v10 build.
   flutter_secure_storage: ^10.3.4 # accounts and session
+  # Exact: newer releases were under two weeks old when this was added.
+  flutter_onnxruntime: 1.9.0      # offline identification
   flutter_riverpod: ^3.5.0
   geolocator: ^12.0.0             # GPS for reports (13+ needs win32 6, see share_plus)
   google_fonts: ^8.2.1            # bundled Anek Latin (9.x needs the material_ui migration)
@@ -78,7 +80,7 @@ flutter:
     - assets/images/logo.jpg
     - assets/google_fonts/
     - assets/species_data.json
-    - assets/ml/zsi_class_mapping.json
+    - assets/ml/
     - assets/species_images/
 
 

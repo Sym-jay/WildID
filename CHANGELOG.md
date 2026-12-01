@@ -14,6 +14,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 - Backend deployable on Cloud Run: CPU-only image, `api_extended:app`, weights from `models/`.
 
 ### Fixed
+- The result waited for the location permission answer and the GPS fix, up to half a minute
+  without signal. It is now shown straight away and the location is added when it arrives.
+- Release builds failed (Android lint crashed under JDK 17) after the AGP 9.3 update; CI now
+  builds a release too.
+- The "Checking photo" title was dark on dark green.
 - Species information was missing for 35 of the model's labels.
 - Reports were lost on restart, duplicated when details were added, and verify/delete did not
   update the list.
@@ -25,6 +30,8 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
   API keys.
 
 ### Added
+- Offline identification on the phone (ONNX Runtime) when there is no connection. The model is
+  exported with `export_onnx.py`; builds without one work as before.
 - Tests: Playwright phone-size tests for the web build, Patrol native Android test, backend
   server smoke test; GitHub Actions CI.
 

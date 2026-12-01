@@ -39,6 +39,12 @@ android {
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
 
+    lint {
+        // AGP 9.3's release lint calls a Java 21 method and crashes under
+        // JDK 17 while reading plugins' Java files. Remove once fixed.
+        checkReleaseBuilds = false
+    }
+
     testOptions {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
