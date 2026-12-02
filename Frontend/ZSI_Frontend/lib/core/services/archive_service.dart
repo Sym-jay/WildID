@@ -118,6 +118,13 @@ class ArchiveService {
     await _save(record);
   }
 
+  /// Add a location that arrived after the sighting was saved.
+  static Future<void> attachLocation(String id, LocationData location) async {
+    final record = getById(id);
+    if (record == null) return;
+    await updateRecord(record.copyWith(location: location));
+  }
+
   static Future<void> deleteRecord(String id) async {
     final index = _records.indexWhere((r) => r.id == id);
     if (index == -1) return;

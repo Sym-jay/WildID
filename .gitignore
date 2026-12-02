@@ -116,3 +116,8 @@ Frontend/ZSI_Frontend/e2e/playwright-report/
 
 # Patrol (generated)
 Frontend/ZSI_Frontend/patrol_test/
+
+# Offline model, written by Backend/ZSI_Backend/export_onnx.py
+Frontend/ZSI_Frontend/assets/ml/wildid-*.onnx
+Frontend/ZSI_Frontend/assets/ml/offline_model.json
+Frontend/ZSI_Frontend/assets/ml/offline_reference.*
