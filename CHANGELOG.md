@@ -5,6 +5,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Changed
+- App 13 MB smaller: the 12 largest species photos are scaled to 1600 px (no visible
+  change at phone size) and an unused duplicate photo is removed. `tool/shrink_photos.py`
+  does the same for new photos.
 - New "Sea-warning" design: colour-coded protection verdict (Schedule I, Schedule II, unsure,
   not listed), bottom navigation (Identify, Species, History, Profile), light and dark themes,
   bundled Anek Latin font.
