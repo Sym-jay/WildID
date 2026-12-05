@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/services/feedback_service.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/identification_service.dart';
+import 'core/services/locale_service.dart';
 import 'app.dart';
 
 void main() async {
@@ -38,6 +39,8 @@ Future<void> bootstrap({
 
   // Initialize feedback service
   await FeedbackService.initialize();
+
+  await LocaleService.initialize();
 
   // Initialize auth service (load persisted credentials)
   await AuthService.initialize();

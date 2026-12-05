@@ -14,6 +14,7 @@ import '../core/services/location_service.dart';
 import '../core/services/sms_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'metadata_form_screen.dart';
@@ -81,17 +82,11 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         _working = false;
       });
       unawaited(_maybeSendAlert());
-    } on AppException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = e.message;
-        _working = false;
-      });
     } catch (e) {
       debugPrint('Identification failed: $e');
       if (!mounted) return;
       setState(() {
-        _error = 'Something went wrong while checking the photo. Try again.';
+        _error = _errorMessage(context.l10n, e);
         _working = false;
       });
     }
@@ -114,6 +109,17 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       }
     });
   }
+
+  /// The user's language, whatever the error's own (English) message says.
+  static String _errorMessage(AppLocalizations l, Object e) => switch (e) {
+    NotConfiguredError() => l.errorNotSetUp,
+    NetworkException() => l.errorNoConnection,
+    AuthException() => l.errorNotAuthorised,
+    PhotoTooLargeError() => l.errorPhotoTooLarge,
+    ValidationException() => l.errorPhotoUnreadable,
+    AppError() => l.errorServer,
+    _ => l.errorGeneric,
+  };
 
   Future<void> _maybeSendAlert() async {
     final top = _outcome?.top;
@@ -140,7 +146,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     if (updated != null && mounted) {
       setState(() => _record = updated);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Details saved to this report')),
+        SnackBar(content: Text(context.l10n.detailsSaved)),
       );
     }
   }
@@ -180,7 +186,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         backgroundColor: wild.shell,
         foregroundColor: wild.onShell,
         title: Text(
-          'Checking photo',
+          context.l10n.checkingPhoto,
           // The theme's title colour is for light backgrounds.
           style: TextStyle(color: wild.onShell),
         ),
@@ -201,12 +207,12 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
               ),
               const SizedBox(height: 14),
               Text(
-                "Checking against India's protected species…",
+                context.l10n.checkingAgainst,
                 style: GoogleFonts.anekLatin(fontSize: 17, color: wild.onShell),
               ),
               const SizedBox(height: 4),
               Text(
-                'This usually takes a few seconds.',
+                context.l10n.usuallySeconds,
                 style: GoogleFonts.anekLatin(
                   fontSize: 15,
                   color: wild.shellMuted,
@@ -233,7 +239,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                 bytes,
                 fit: fit,
                 gaplessPlayback: true,
-                semanticLabel: 'Your photo',
+                semanticLabel: context.l10n.yourPhoto,
               ),
       ),
     );
@@ -243,7 +249,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
 
   Widget _failure(WildColors wild) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Could not check photo')),
+      appBar: AppBar(title: Text(context.l10n.couldNotCheck)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -265,12 +271,12 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
             FilledButton.icon(
               onPressed: _run,
               icon: const Icon(Icons.refresh),
-              label: const Text('Try again'),
+              label: Text(context.l10n.tryAgain),
             ),
             const SizedBox(height: 10),
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Back'),
+              child: Text(context.l10n.back),
             ),
           ],
         ),
@@ -302,7 +308,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     _note(
                       wild,
                       Icons.signal_wifi_off,
-                      'No connection: identified on this phone.',
+                      context.l10n.offlineNote,
                     ),
                     const SizedBox(height: 12),
                   ],
@@ -310,7 +316,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     _note(
                       wild,
                       Icons.science_outlined,
-                      'Demo result: this build does not contact the server.',
+                      context.l10n.demoNote,
                     ),
                     const SizedBox(height: 12),
                   ],
@@ -338,15 +344,15 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                   icon: const Icon(Icons.edit_note),
                   label: Text(
                     (_record?.habitatType != null)
-                        ? 'Edit report details'
-                        : 'Add details for ZSI',
+                        ? context.l10n.editReportDetails
+                        : context.l10n.addDetailsForZsi,
                   ),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   onPressed: _retake,
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Retake photo'),
+                  label: Text(context.l10n.retakePhoto),
                 ),
               ],
             ),
@@ -359,26 +365,27 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   Widget _band(ProtectionStatus status) {
     final topInset = MediaQuery.paddingOf(context).top;
     final fg = status.onColor;
+    final l = context.l10n;
     final (eyebrow, headline, body) = switch (status) {
       ProtectionStatus.scheduleI => (
-        'SCHEDULE I',
-        'PROTECTED.\nDO NOT KEEP.',
-        'Release it alive if you can. Catching, keeping or selling this species is an offence.',
+        l.schedIEyebrow,
+        l.schedIHeadline,
+        l.schedIBody,
       ),
       ProtectionStatus.scheduleII => (
-        'SCHEDULE II',
-        'PROTECTED.\nRELEASE IT.',
-        'Catching or trading this species is controlled by law. Release it alive if you can.',
+        l.schedIIEyebrow,
+        l.schedIIHeadline,
+        l.schedIIBody,
       ),
       ProtectionStatus.unsure => (
-        'UNSURE',
-        "CAN'T TELL.\nRETAKE.",
-        'The match is not strong enough. Photograph the whole animal in daylight, from the side or top.',
+        l.unsureEyebrow,
+        l.unsureHeadline,
+        l.unsureBody,
       ),
       ProtectionStatus.notListed => (
-        'NOT LISTED',
-        'NOT ON THE\nPROTECTED LIST.',
-        "This species is not in WildID's protected list. Local fishing rules still apply.",
+        l.notListedEyebrow,
+        l.notListedHeadline,
+        l.notListedBody,
       ),
     };
     final isSchedule =
@@ -394,7 +401,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
           IconButton(
             onPressed: () => Navigator.of(context).pop(),
             icon: Icon(Icons.arrow_back, color: fg),
-            tooltip: 'Back',
+            tooltip: l.back,
           ),
           // Read the verdict as one announcement, but keep Back reachable.
           Semantics(
@@ -419,7 +426,15 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(headline, style: AppTheme.display(48, fg)),
+                  // Shrinks rather than breaking a long word mid-way.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      headline,
+                      style: AppTheme.display(48, fg, locale: l.localeName),
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     body,
@@ -433,7 +448,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                   if (isSchedule) ...[
                     const SizedBox(height: 8),
                     Text(
-                      "Listed under India's Wildlife (Protection) Act, 1972.",
+                      l.listedUnderAct,
                       style: GoogleFonts.anekLatin(
                         fontSize: 14,
                         color: fg.withValues(alpha: 0.9),
@@ -472,16 +487,17 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   }
 
   Widget _matchCard(WildColors wild, IdentificationResult? top) {
+    final l = context.l10n;
     final animal = _topAnimal;
-    final name = animal?.name ?? top?.label ?? 'Not recognised';
+    final name = animal?.name ?? top?.label ?? l.notRecognised;
     final confidence = top?.confidence ?? 0;
     final label = top == null
-        ? 'No species matched'
+        ? l.noSpeciesMatched
         : confidence >= 0.8
-        ? 'High confidence match'
+        ? l.highConfidence
         : confidence >= kConfidentMatch
-        ? 'Likely match, check the details'
-        : 'Best guess only';
+        ? l.likelyMatch
+        : l.bestGuess;
 
     final percent = (confidence * 100).round();
     return Semantics(
@@ -489,9 +505,9 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       button: animal != null,
       label: [
         name,
-        if (top != null) '$percent percent match',
+        if (top != null) l.percentMatch(percent),
         label,
-        if (animal != null) 'Opens species details',
+        if (animal != null) l.opensSpeciesDetails,
       ].join('. '),
       excludeSemantics: true,
       child: Material(
@@ -541,8 +557,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                         children: [
                           Expanded(
                             child: Semantics(
-                              label:
-                                  '${(confidence * 100).round()} percent match',
+                              label: l.percentMatch(percent),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(4),
                                 child: LinearProgressIndicator(
@@ -579,7 +594,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     ),
                     if (animal != null)
                       Text(
-                        'About this species ›',
+                        l.aboutThisSpecies,
                         style: GoogleFonts.anekLatin(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -621,7 +636,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ALSO POSSIBLE',
+            context.l10n.alsoPossible,
             style: GoogleFonts.anekLatin(
               fontSize: 13,
               fontWeight: FontWeight.w800,
@@ -659,7 +674,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
           if (sameAdvice) ...[
             const SizedBox(height: 10),
             Text(
-              'These are also protected, so the advice stays the same.',
+              context.l10n.sameAdvice,
               style: GoogleFonts.anekLatin(fontSize: 14, color: wild.muted),
             ),
           ],
@@ -684,8 +699,8 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
             Expanded(
               child: Text(
                 (_record?.needsVerification ?? false)
-                    ? 'Saved to your reports and marked for expert review'
-                    : 'Saved to your reports',
+                    ? context.l10n.savedForReview
+                    : context.l10n.saved,
                 style: GoogleFonts.anekLatin(fontSize: 15, color: wild.ink),
               ),
             ),
@@ -701,8 +716,8 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                 location != null
                     ? LocationService.format(location)
                     : _locating
-                    ? 'Finding location…'
-                    : 'No location (turn on GPS to add it)',
+                    ? context.l10n.findingLocation
+                    : context.l10n.noLocation,
                 style: GoogleFonts.anekLatin(fontSize: 15, color: wild.muted),
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:fish_id_india/core/services/archive_service.dart';
 import 'package:fish_id_india/core/services/identification_service.dart';
 import 'package:fish_id_india/core/services/species_lookup_service.dart';
 import 'package:fish_id_india/core/theme/app_theme.dart';
+import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/shared/models/index.dart';
 import 'package:fish_id_india/widgets/wild_widgets.dart';
 import 'package:flutter/material.dart';
@@ -124,6 +125,8 @@ void main() {
 
     testWidgets('StatusTag shows the short label', (tester) async {
       await tester.pumpWidget(const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: StatusTag(ProtectionStatus.scheduleI)),
       ));
       // The bundled Anek Latin loads asynchronously; let it finish.

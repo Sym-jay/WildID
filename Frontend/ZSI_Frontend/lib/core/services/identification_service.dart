@@ -34,6 +34,11 @@ class NotConfiguredError extends AppError {
   NotConfiguredError(super.message);
 }
 
+/// The server refused the photo for its size (413).
+class PhotoTooLargeError extends ValidationException {
+  PhotoTooLargeError(super.message);
+}
+
 /// The server answered but could not do the work (5xx).
 class ServerUnavailableError extends AppError {
   ServerUnavailableError(super.message);
@@ -197,7 +202,7 @@ class IdentificationService {
       case 401:
         throw AuthException('This app version is not authorised to use the server.');
       case 413:
-        throw ValidationException('The photo is too large. Try again with a smaller one.');
+        throw PhotoTooLargeError('The photo is too large. Try again with a smaller one.');
       case 400:
         throw ValidationException('The photo could not be read. Use a JPG or PNG.');
       case >= 500:

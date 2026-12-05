@@ -7,6 +7,7 @@ import '../core/services/archive_service.dart';
 import '../core/services/identification_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'browse_species_screen.dart';
@@ -27,9 +28,9 @@ ProtectionStatus statusForRecord(UploadRecord record) {
 }
 
 /// Display name for a sighting's species (common name when we know it).
-String speciesNameForRecord(UploadRecord record) {
+String speciesNameForRecord(UploadRecord record, [AppLocalizations? l]) {
   final label = record.verifiedSpecies ?? record.identifiedSpecies;
-  if (label == null) return 'Not recognised';
+  if (label == null) return (l ?? englishL10n).notRecognised;
   return SpeciesLookupService.lookupLoaded(label)?.name ?? label;
 }
 
@@ -54,27 +55,31 @@ class _HomeScreenState extends State<HomeScreen> {
       const UploadHistoryScreen(),
       const ProfileScreen(),
     ];
+    final l = context.l10n;
     return Scaffold(
       body: IndexedStack(index: _tab, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.photo_camera_outlined),
-            selectedIcon: Icon(Icons.photo_camera),
-            label: 'Identify',
+            icon: const Icon(Icons.photo_camera_outlined),
+            selectedIcon: const Icon(Icons.photo_camera),
+            label: l.navIdentify,
           ),
           NavigationDestination(
-            icon: Icon(Icons.set_meal_outlined),
-            selectedIcon: Icon(Icons.set_meal),
-            label: 'Species',
+            icon: const Icon(Icons.set_meal_outlined),
+            selectedIcon: const Icon(Icons.set_meal),
+            label: l.navSpecies,
           ),
-          NavigationDestination(icon: Icon(Icons.history), label: 'History'),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.history),
+            label: l.navHistory,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: l.navProfile,
           ),
         ],
       ),
@@ -88,6 +93,7 @@ Future<void> startIdentification(
   ImageSource source,
 ) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l = context.l10n;
   final navigator = Navigator.of(context);
   try {
     final image = await ImagePicker().pickImage(
@@ -101,13 +107,17 @@ Future<void> startIdentification(
       MaterialPageRoute(builder: (_) => IdentificationScreen(image: image)),
     );
   } on PlatformException catch (e) {
-    final what = source == ImageSource.camera ? 'camera' : 'photos';
+    final camera = source == ImageSource.camera;
+    final denied = e.code.contains('denied');
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          e.code.contains('denied')
-              ? 'WildID needs access to your $what. Allow it in your phone settings.'
-              : 'Could not open the $what. Try again.',
+          switch ((camera, denied)) {
+            (true, true) => l.cameraDenied,
+            (true, false) => l.cameraFailed,
+            (false, true) => l.photosDenied,
+            (false, false) => l.photosFailed,
+          },
         ),
       ),
     );
@@ -136,6 +146,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     final topInset = MediaQuery.paddingOf(context).top;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -155,16 +166,25 @@ class _IdentifyTabState extends State<IdentifyTab> {
                     const SizedBox(height: 22),
                     Semantics(
                       header: true,
-                      child: Text(
-                        'IS IT\nPROTECTED?',
-                        style: AppTheme.display(46, wild.onShell),
+                      // Shrinks rather than breaking a long word mid-way.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l.homeHeadline,
+                          style: AppTheme.display(
+                            46,
+                            wild.onShell,
+                            locale: l.localeName,
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 320),
                       child: Text(
-                        'Photograph the animal. You get its protection status in seconds.',
+                        l.homeIntro,
                         style: GoogleFonts.anekLatin(
                           fontSize: 17,
                           height: 1.4,
@@ -190,7 +210,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
                               ),
                             ),
                             icon: const Icon(Icons.photo_camera, size: 24),
-                            label: const Text('Take photo'),
+                            label: Text(l.takePhoto),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -211,9 +231,9 @@ class _IdentifyTabState extends State<IdentifyTab> {
                               ),
                               minimumSize: const Size(56, 56),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.photo_library_outlined,
-                              semanticLabel: 'Choose from gallery',
+                              semanticLabel: l.chooseFromGallery,
                             ),
                           ),
                         ),
@@ -240,6 +260,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
   }
 
   Widget _brandRow(WildColors wild) {
+    final l = context.l10n;
     return Row(
       children: [
         ClipRRect(
@@ -248,7 +269,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
             'assets/images/logo.jpg',
             width: 38,
             height: 38,
-            semanticLabel: 'ZSI logo',
+            semanticLabel: l.zsiLogo,
           ),
         ),
         const SizedBox(width: 10),
@@ -267,7 +288,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
               ),
               const SizedBox(height: 2),
               Text(
-                'ZOOLOGICAL SURVEY OF INDIA',
+                l.zsiName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.anekLatin(
@@ -288,7 +309,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
               borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
-              'Demo mode',
+              l.demoMode,
               style: GoogleFonts.anekLatin(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -302,12 +323,13 @@ class _IdentifyTabState extends State<IdentifyTab> {
 
   Widget _recent(BuildContext context, WildColors wild) {
     final records = ArchiveService.getUploadHistory();
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          'Your recent reports',
-          action: records.length > 3 ? 'See all' : null,
+          l.recentReports,
+          action: records.length > 3 ? l.seeAll : null,
           onAction: widget.onSeeHistory,
         ),
         const SizedBox(height: 8),
@@ -317,11 +339,10 @@ class _IdentifyTabState extends State<IdentifyTab> {
               color: wild.card,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const EmptyState(
+            child: EmptyState(
               icon: Icons.photo_camera_outlined,
-              title: 'No reports yet',
-              message:
-                  'Your identified animals appear here, with their protection status.',
+              title: l.noReportsTitle,
+              message: l.noReportsBody,
             ),
           )
         else
@@ -358,14 +379,19 @@ class SightingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     final status = statusForRecord(record);
+    final habitat = record.habitatType;
     final place =
         record.location?.address ??
-        record.habitatType ??
-        (record.location?.latitude != null ? 'Location saved' : null);
-    final when = friendlyTime(record.observationDateTime ?? record.timestamp);
+        (habitat == null ? null : placeName(l, habitat)) ??
+        (record.location?.latitude != null ? l.locationSaved : null);
+    final when = friendlyTime(
+      record.observationDateTime ?? record.timestamp,
+      l10n: l,
+    );
     final subtitle = [
-      if (record.status == 'verified') 'Verified',
+      if (record.status == 'verified') l.verified,
       if (place != null) place,
       when,
     ].join(' · ');
@@ -386,7 +412,7 @@ class SightingRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      speciesNameForRecord(record),
+                      speciesNameForRecord(record, l),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.anekLatin(

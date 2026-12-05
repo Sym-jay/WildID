@@ -1,5 +1,6 @@
 import 'package:fish_id_india/core/services/archive_service.dart';
 import 'package:fish_id_india/core/theme/app_theme.dart';
+import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/screens/metadata_form_screen.dart';
 import 'package:fish_id_india/shared/models/index.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MetadataFormScreen(record: record),
       ),
     );

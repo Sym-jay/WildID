@@ -6,6 +6,7 @@ import '../core/services/archive_service.dart';
 import '../core/services/auth_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
 
@@ -66,14 +67,14 @@ class _SplashScreenState extends State<SplashScreen> {
                     'assets/images/logo.jpg',
                     width: 72,
                     height: 72,
-                    semanticLabel: 'ZSI logo',
+                    semanticLabel: context.l10n.zsiLogo,
                   ),
                 ),
                 const SizedBox(height: 24),
                 Text('WILDID', style: AppTheme.display(56, wild.onShell)),
                 const SizedBox(height: 6),
                 Text(
-                  'Protected marine species of India',
+                  context.l10n.splashTagline,
                   style: GoogleFonts.anekLatin(
                     fontSize: 18,
                     color: wild.shellMuted,
@@ -81,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 const Spacer(),
                 Text(
-                  'ZOOLOGICAL SURVEY OF INDIA',
+                  context.l10n.zsiName,
                   style: GoogleFonts.anekLatin(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,

@@ -4,9 +4,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../core/services/archive_service.dart';
 import '../core/services/auth_service.dart';
+import '../core/services/locale_service.dart';
 import '../core/theme/app_theme.dart';
 import '../dialogs/about_screen.dart';
 import '../dialogs/help_center_screen.dart';
+import '../l10n/l10n.dart';
 import 'login_screen.dart';
 import 'verification_queue_screen.dart';
 
@@ -19,8 +21,51 @@ class ProfileScreen extends StatelessWidget {
   static const _email = 'zsi@gov.in';
   static const _phone = '+91-33-2400-1893';
 
+  void _showLanguages(BuildContext context) {
+    final l = context.l10n;
+    final current = LocaleService.locale.value?.languageCode;
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: RadioGroup<String?>(
+          groupValue: current,
+          onChanged: (code) {
+            LocaleService.set(code);
+            Navigator.pop(sheetContext);
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l.language,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              RadioListTile<String?>(value: null, title: Text(l.languagePhone)),
+              for (final MapEntry(key: code, value: name)
+                  in LocaleService.languages.entries)
+                RadioListTile<String?>(value: code, title: Text(name)),
+              if (l.localeName != 'en')
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text(
+                    l.draftTranslation,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _showContact(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     showModalBottomSheet<void>(
       context: context,
       builder: (sheetContext) => SafeArea(
@@ -31,7 +76,7 @@ class ProfileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Contact ZSI',
+                l.contactZsi,
                 style: GoogleFonts.anekLatin(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -52,13 +97,13 @@ class ProfileScreen extends StatelessWidget {
                     style: GoogleFonts.anekLatin(fontSize: 16, color: wild.ink),
                   ),
                   trailing: IconButton(
-                    tooltip: 'Copy',
+                    tooltip: l.copy,
                     icon: const Icon(Icons.copy, size: 20),
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: value));
                       ScaffoldMessenger.of(
                         context,
-                      ).showSnackBar(const SnackBar(content: Text('Copied')));
+                      ).showSnackBar(SnackBar(content: Text(l.copied)));
                     },
                   ),
                 ),
@@ -70,19 +115,20 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Future<void> _signOut(BuildContext context) async {
+    final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
       builder: (d) => AlertDialog(
-        title: const Text('Sign out?'),
-        content: const Text('Your reports stay on this phone.'),
+        title: Text(l.signOutQuestion),
+        content: Text(l.reportsStayOnPhone),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(d, false),
-            child: const Text('Cancel'),
+            child: Text(l.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(d, true),
-            child: const Text('Sign out'),
+            child: Text(l.signOut),
           ),
         ],
       ),
@@ -100,9 +146,10 @@ class ProfileScreen extends StatelessWidget {
     final wild = WildColors.of(context);
     final user = AuthService.currentUser;
     final phone = AuthService.currentUserPhone;
+    final l = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: Text(l.profile)),
       body: ValueListenableBuilder<int>(
         valueListenable: ArchiveService.changes,
         builder: (context, _, __) {
@@ -137,7 +184,7 @@ class ProfileScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            user ?? 'Guest',
+                            user ?? l.guest,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.anekLatin(
@@ -149,8 +196,8 @@ class ProfileScreen extends StatelessWidget {
                           Text(
                             phone ??
                                 (user == null
-                                    ? 'Sign in to get SMS alerts'
-                                    : 'No phone number'),
+                                    ? l.signInForSms
+                                    : l.noPhoneNumber),
                             style: GoogleFonts.anekLatin(
                               fontSize: 15,
                               color: wild.shellMuted,
@@ -165,11 +212,11 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _stat(wild, '${stats['total']}', 'Reports'),
+                  _stat(wild, '${stats['total']}', l.statReports),
                   const SizedBox(width: 10),
-                  _stat(wild, '${stats['verified']}', 'Verified'),
+                  _stat(wild, '${stats['verified']}', l.statVerified),
                   const SizedBox(width: 10),
-                  _stat(wild, '$review', 'Need review'),
+                  _stat(wild, '$review', l.statNeedReview),
                 ],
               ),
               const SizedBox(height: 16),
@@ -184,8 +231,8 @@ class ProfileScreen extends StatelessWidget {
                     _tile(
                       context,
                       Icons.fact_check_outlined,
-                      'Expert review queue',
-                      review == 0 ? 'Nothing waiting' : '$review waiting',
+                      l.expertQueue,
+                      review == 0 ? l.nothingWaiting : l.nWaiting(review),
                       () => Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => const VerificationQueueScreen(),
@@ -195,8 +242,20 @@ class ProfileScreen extends StatelessWidget {
                     const Divider(indent: 56),
                     _tile(
                       context,
+                      Icons.translate,
+                      l.language,
+                      LocaleService.languages[LocaleService
+                              .locale
+                              .value
+                              ?.languageCode] ??
+                          l.languagePhone,
+                      () => _showLanguages(context),
+                    ),
+                    const Divider(indent: 56),
+                    _tile(
+                      context,
                       Icons.help_outline,
-                      'Help and photo tips',
+                      l.helpAndTips,
                       null,
                       () => Navigator.of(context).push(
                         MaterialPageRoute(
@@ -208,7 +267,7 @@ class ProfileScreen extends StatelessWidget {
                     _tile(
                       context,
                       Icons.support_agent_outlined,
-                      'Contact ZSI',
+                      l.contactZsi,
                       null,
                       () => _showContact(context),
                     ),
@@ -216,7 +275,7 @@ class ProfileScreen extends StatelessWidget {
                     _tile(
                       context,
                       Icons.info_outline,
-                      'About WildID',
+                      l.aboutWildid,
                       null,
                       () => Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const AboutScreen()),
@@ -231,13 +290,13 @@ class ProfileScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const LoginScreen()),
                   ),
-                  child: const Text('Sign in or create account'),
+                  child: Text(l.signInOrCreate),
                 )
               else
                 OutlinedButton.icon(
                   onPressed: () => _signOut(context),
                   icon: const Icon(Icons.logout),
-                  label: const Text('Sign out'),
+                  label: Text(l.signOut),
                 ),
             ],
           );
@@ -266,9 +325,15 @@ class ProfileScreen extends StatelessWidget {
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
-            Text(
-              label,
-              style: GoogleFonts.anekLatin(fontSize: 14, color: wild.muted),
+            // Shrinks to one line: long words must not split mid-word.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: GoogleFonts.anekLatin(fontSize: 14, color: wild.muted),
+              ),
             ),
           ],
         ),

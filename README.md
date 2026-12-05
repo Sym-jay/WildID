@@ -25,6 +25,9 @@ communities reporting a catch. See [PRODUCT.md](PRODUCT.md) for the product brie
 - **Expert review**: confirm or correct uncertain reports.
 - **Accounts**: email and password (PBKDF2-hashed, on the device), SMS one-time code via the
   backend, or guest mode.
+- **Languages**: English, Malayalam, Tamil and Hindi, following the phone's language or chosen
+  in Profile. The Indian-language text is an unreviewed draft; see
+  [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 - Light and dark themes, large touch targets, screen-reader labels; works at sea without
   signal; identification itself needs an offline model in the build (see below).
 
@@ -182,6 +185,10 @@ ready for the Play Store yet (see Limitations).
 - The API key is built into the app, so it limits casual misuse, not a determined attacker.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no
   release signing key.
+- Malayalam, Tamil and Hindi translations have not been checked by native speakers, the
+  legal advice on the result screen first of all ([docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
+  Sign-up, SMS sign-in, history, the species pages and expert review are still in English,
+  as are species names and error messages from sign-in.
 - Species data has been corrected against FishBase and IUCN but should be checked by a ZSI
   expert; "Bull Ray" (*Aetomyleus milvus*) in particular could not be matched to a valid name.
 - Model accuracy figures in the archived reports have not been re-measured.

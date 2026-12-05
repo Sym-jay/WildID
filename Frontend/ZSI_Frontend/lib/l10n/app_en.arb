@@ -1,0 +1,214 @@
+{
+  "@@locale": "en",
+  "navIdentify": "Identify",
+  "navSpecies": "Species",
+  "navHistory": "History",
+  "navProfile": "Profile",
+  "homeHeadline": "IS IT\nPROTECTED?",
+  "homeIntro": "Photograph the animal. You get its protection status in seconds.",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "zsiLogo": "ZSI logo",
+  "zsiName": "ZOOLOGICAL SURVEY OF INDIA",
+  "splashTagline": "Protected marine species of India",
+  "demoMode": "Demo mode",
+  "recentReports": "Your recent reports",
+  "seeAll": "See all",
+  "noReportsTitle": "No reports yet",
+  "noReportsBody": "Your identified animals appear here, with their protection status.",
+  "locationSaved": "Location saved",
+  "verified": "Verified",
+  "notRecognised": "Not recognised",
+  "cameraDenied": "WildID needs access to your camera. Allow it in your phone settings.",
+  "photosDenied": "WildID needs access to your photos. Allow it in your phone settings.",
+  "cameraFailed": "Could not open the camera. Try again.",
+  "photosFailed": "Could not open the photos. Try again.",
+  "checkingPhoto": "Checking photo",
+  "checkingAgainst": "Checking against India's protected species…",
+  "usuallySeconds": "This usually takes a few seconds.",
+  "yourPhoto": "Your photo",
+  "couldNotCheck": "Could not check photo",
+  "tryAgain": "Try again",
+  "back": "Back",
+  "offlineNote": "No connection: identified on this phone.",
+  "demoNote": "Demo result: this build does not contact the server.",
+  "editReportDetails": "Edit report details",
+  "addDetailsForZsi": "Add details for ZSI",
+  "retakePhoto": "Retake photo",
+  "detailsSaved": "Details saved to this report",
+  "schedIEyebrow": "SCHEDULE I",
+  "@schedIEyebrow": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "schedIHeadline": "PROTECTED.\nDO NOT KEEP.",
+  "@schedIHeadline": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "schedIBody": "Release it alive if you can. Catching, keeping or selling this species is an offence.",
+  "@schedIBody": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "schedIIEyebrow": "SCHEDULE II",
+  "@schedIIEyebrow": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "schedIIHeadline": "PROTECTED.\nRELEASE IT.",
+  "@schedIIHeadline": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "schedIIBody": "Catching or trading this species is controlled by law. Release it alive if you can.",
+  "@schedIIBody": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "unsureEyebrow": "UNSURE",
+  "@unsureEyebrow": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "unsureHeadline": "CAN'T TELL.\nRETAKE.",
+  "@unsureHeadline": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "unsureBody": "The match is not strong enough. Photograph the whole animal in daylight, from the side or top.",
+  "@unsureBody": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "notListedEyebrow": "NOT LISTED",
+  "@notListedEyebrow": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "notListedHeadline": "NOT ON THE\nPROTECTED LIST.",
+  "@notListedHeadline": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "notListedBody": "This species is not in WildID's protected list. Local fishing rules still apply.",
+  "@notListedBody": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "listedUnderAct": "Listed under India's Wildlife (Protection) Act, 1972.",
+  "@listedUnderAct": {
+    "description": "Legal advice on the result screen. Translations must be checked by a native speaker."
+  },
+  "noSpeciesMatched": "No species matched",
+  "highConfidence": "High confidence match",
+  "likelyMatch": "Likely match, check the details",
+  "bestGuess": "Best guess only",
+  "percentMatch": "{percent} percent match",
+  "@percentMatch": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "opensSpeciesDetails": "Opens species details",
+  "aboutThisSpecies": "About this species ›",
+  "alsoPossible": "ALSO POSSIBLE",
+  "sameAdvice": "These are also protected, so the advice stays the same.",
+  "savedForReview": "Saved to your reports and marked for expert review",
+  "saved": "Saved to your reports",
+  "findingLocation": "Finding location…",
+  "noLocation": "No location (turn on GPS to add it)",
+  "errorGeneric": "Something went wrong while checking the photo. Try again.",
+  "errorNoConnection": "Could not reach the server. Check your signal and try again.",
+  "errorNotAuthorised": "This app version is not authorised to use the server.",
+  "errorPhotoTooLarge": "The photo is too large. Try again with a smaller one.",
+  "errorPhotoUnreadable": "The photo could not be read. Use a JPG or PNG.",
+  "errorServer": "The server had a problem. Try again later.",
+  "errorNotSetUp": "Identification is not set up in this build.",
+  "reportDetails": "Report details",
+  "reportDetailsIntro": "These details help ZSI researchers map where protected species are found. Everything is optional.",
+  "whereFound": "Where was it found?",
+  "wasAlive": "Was the animal alive?",
+  "whenSeen": "When did you see it?",
+  "depthLabel": "Water depth in metres (if known)",
+  "depthInvalid": "Enter a depth in metres, like 12",
+  "notes": "Notes",
+  "notesHint": "Size, number of animals, gear used, anything unusual",
+  "saving": "Saving…",
+  "saveDetails": "Save details",
+  "placeAtSea": "At sea",
+  "placeBeach": "Beach or coast",
+  "placeEstuary": "Estuary or backwater",
+  "placeLandingCentre": "Fish landing centre",
+  "placeMarket": "Fish market",
+  "placeRiver": "River or lake",
+  "placeOther": "Other",
+  "conditionAlive": "Alive",
+  "conditionDead": "Dead",
+  "conditionNotSure": "Not sure",
+  "tagSchedI": "SCH. I",
+  "tagSchedII": "SCH. II",
+  "tagUnsure": "UNSURE",
+  "tagNotListed": "NOT LISTED",
+  "statusSchedI": "Schedule I, protected",
+  "statusSchedII": "Schedule II, protected",
+  "statusUnsure": "Unsure",
+  "statusNotListed": "Not listed",
+  "keyRelease": "Release",
+  "keyProtected": "Protected",
+  "keyRetake": "Retake",
+  "keyLocalRules": "Local rules",
+  "justNow": "Just now",
+  "minutesAgo": "{n} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yesterday": "Yesterday",
+  "signIn": "Sign in",
+  "signInIntro": "Sign in to keep your reports and get SMS alerts. You can also continue as a guest.",
+  "email": "Email",
+  "enterEmail": "Enter your email",
+  "enterValidEmail": "Enter a valid email, like name@example.com",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "enterPassword": "Enter your password",
+  "wrongEmailPassword": "That email and password do not match.",
+  "signingIn": "Signing in…",
+  "signInWithSms": "Sign in with a code by SMS",
+  "newToWildid": "New to WildID?",
+  "createAccount": "Create account",
+  "continueAsGuest": "Continue as guest",
+  "profile": "Profile",
+  "guest": "Guest",
+  "signInForSms": "Sign in to get SMS alerts",
+  "noPhoneNumber": "No phone number",
+  "statReports": "Reports",
+  "statVerified": "Verified",
+  "statNeedReview": "Need review",
+  "expertQueue": "Expert review queue",
+  "nothingWaiting": "Nothing waiting",
+  "nWaiting": "{n} waiting",
+  "@nWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "helpAndTips": "Help and photo tips",
+  "contactZsi": "Contact ZSI",
+  "aboutWildid": "About WildID",
+  "signInOrCreate": "Sign in or create account",
+  "signOut": "Sign out",
+  "signOutQuestion": "Sign out?",
+  "reportsStayOnPhone": "Your reports stay on this phone.",
+  "cancel": "Cancel",
+  "copy": "Copy",
+  "copied": "Copied",
+  "language": "Language",
+  "languagePhone": "Phone's language",
+  "draftTranslation": "This translation is still being checked. If in doubt, read the English."
+}
