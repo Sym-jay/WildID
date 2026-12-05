@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/config/error_handler.dart';
 import '../core/services/auth_service.dart';
+import '../l10n/l10n.dart';
 import '../widgets/auth_scaffold.dart';
 import 'home_screen.dart';
 import 'otp_login_screen.dart';
@@ -51,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (success) {
         _goHome();
       } else {
-        setState(() => _error = 'That email and password do not match.');
+        setState(() => _error = context.l10n.wrongEmailPassword);
       }
     } on AppException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -63,10 +64,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final l = context.l10n;
     return AuthScaffold(
-      title: 'Sign in',
-      subtitle:
-          'Sign in to keep your reports and get SMS alerts. You can also continue as a guest.',
+      title: l.signIn,
+      subtitle: l.signInIntro,
       child: Form(
         key: _formKey,
         child: AutofillGroup(
@@ -78,15 +79,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.mail_outline),
+                decoration: InputDecoration(
+                  labelText: l.email,
+                  prefixIcon: const Icon(Icons.mail_outline),
                 ),
                 validator: (value) {
-                  if (value == null || value.trim().isEmpty)
-                    return 'Enter your email';
-                  if (!value.contains('@'))
-                    return 'Enter a valid email, like name@example.com';
+                  if (value == null || value.trim().isEmpty) {
+                    return l.enterEmail;
+                  }
+                  if (!value.contains('@')) return l.enterValidEmail;
                   return null;
                 },
               ),
@@ -98,12 +99,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 autofillHints: const [AutofillHints.password],
                 onFieldSubmitted: (_) => _handleLogin(),
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: l.password,
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     tooltip: _obscurePassword
-                        ? 'Show password'
-                        : 'Hide password',
+                        ? l.showPassword
+                        : l.hidePassword,
                     icon: Icon(
                       _obscurePassword
                           ? Icons.visibility_outlined
@@ -114,7 +115,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 validator: (value) => (value == null || value.isEmpty)
-                    ? 'Enter your password'
+                    ? l.enterPassword
                     : null,
               ),
               if (_error != null) ...[
@@ -127,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 20),
               FilledButton(
                 onPressed: _isLoading ? null : _handleLogin,
-                child: Text(_isLoading ? 'Signing in…' : 'Sign in'),
+                child: Text(_isLoading ? l.signingIn : l.signIn),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(
@@ -135,25 +136,25 @@ class _LoginScreenState extends State<LoginScreen> {
                   MaterialPageRoute(builder: (_) => const OTPLoginScreen()),
                 ),
                 icon: const Icon(Icons.sms_outlined),
-                label: const Text('Sign in with a code by SMS'),
+                label: Text(l.signInWithSms),
               ),
               const SizedBox(height: 18),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Flexible(child: Text('New to WildID?')),
+                  Flexible(child: Text(l.newToWildid)),
                   TextButton(
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const RegisterScreen()),
                     ),
-                    child: const Text('Create account'),
+                    child: Text(l.createAccount),
                   ),
                 ],
               ),
               const Divider(height: 24),
               TextButton(
                 onPressed: _goHome,
-                child: const Text('Continue as guest'),
+                child: Text(l.continueAsGuest),
               ),
             ],
           ),

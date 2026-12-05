@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 
 /// Shared layout for sign-in screens: sea-green band with a condensed title,
 /// then the form on the page ground.
@@ -46,7 +47,7 @@ class AuthScaffold extends StatelessWidget {
                     IconButton(
                       onPressed: () => Navigator.of(context).maybePop(),
                       icon: Icon(Icons.arrow_back, color: wild.onShell),
-                      tooltip: 'Back',
+                      tooltip: context.l10n.back,
                     )
                   else
                     ClipRRect(
@@ -55,7 +56,7 @@ class AuthScaffold extends StatelessWidget {
                         'assets/images/logo.jpg',
                         width: 48,
                         height: 48,
-                        semanticLabel: 'ZSI logo',
+                        semanticLabel: context.l10n.zsiLogo,
                       ),
                     ),
                   Padding(

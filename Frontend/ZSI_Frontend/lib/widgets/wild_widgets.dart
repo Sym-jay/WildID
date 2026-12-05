@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 
 /// Small coloured block naming a protection status ("SCH. I").
 class StatusTag extends StatelessWidget {
@@ -15,12 +17,13 @@ class StatusTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Semantics(
       label: switch (status) {
-        ProtectionStatus.scheduleI => 'Schedule I, protected',
-        ProtectionStatus.scheduleII => 'Schedule II, protected',
-        ProtectionStatus.unsure => 'Unsure',
-        ProtectionStatus.notListed => 'Not listed',
+        ProtectionStatus.scheduleI => l.statusSchedI,
+        ProtectionStatus.scheduleII => l.statusSchedII,
+        ProtectionStatus.unsure => l.statusUnsure,
+        ProtectionStatus.notListed => l.statusNotListed,
       },
       excludeSemantics: true,
       child: Container(
@@ -33,7 +36,7 @@ class StatusTag extends StatelessWidget {
           borderRadius: BorderRadius.circular(compact ? 5 : 6),
         ),
         child: Text(
-          status.tag,
+          status.tag(l),
           style: GoogleFonts.anekLatin(
             fontSize: compact ? 11 : 12,
             fontWeight: FontWeight.w800,
@@ -52,11 +55,12 @@ class StatusKey extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const items = [
-      (ProtectionStatus.scheduleI, 'Sch. I', 'Release'),
-      (ProtectionStatus.scheduleII, 'Sch. II', 'Protected'),
-      (ProtectionStatus.unsure, 'Unsure', 'Retake'),
-      (ProtectionStatus.notListed, 'Not listed', 'Local rules'),
+    final l = context.l10n;
+    final items = [
+      (ProtectionStatus.scheduleI, l.tagSchedI, l.keyRelease),
+      (ProtectionStatus.scheduleII, l.tagSchedII, l.keyProtected),
+      (ProtectionStatus.unsure, l.tagUnsure, l.keyRetake),
+      (ProtectionStatus.notListed, l.tagNotListed, l.keyLocalRules),
     ];
     return Row(
       children: [
@@ -68,10 +72,8 @@ class StatusKey extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  _OneLine(
+                    title,
                     style: GoogleFonts.anekLatin(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -79,10 +81,8 @@ class StatusKey extends StatelessWidget {
                       color: status.onColor,
                     ),
                   ),
-                  Text(
+                  _OneLine(
                     hint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.anekLatin(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -251,34 +251,37 @@ class EmptyState extends StatelessWidget {
   }
 }
 
+/// One line of text that shrinks to fit instead of being cut off.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(text, maxLines: 1, style: style),
+  );
+}
+
 /// Relative date like "2 h ago", "Yesterday", "12 Nov".
-String friendlyTime(DateTime time, {DateTime? now}) {
+String friendlyTime(DateTime time, {DateTime? now, AppLocalizations? l10n}) {
+  final l = l10n ?? englishL10n;
   final current = now ?? DateTime.now();
   final diff = current.difference(time);
-  if (diff.inMinutes < 1) return 'Just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes} min ago';
-  if (diff.inHours < 24 && current.day == time.day)
-    return '${diff.inHours} h ago';
+  if (diff.inMinutes < 1) return l.justNow;
+  if (diff.inMinutes < 60) return l.minutesAgo(diff.inMinutes);
+  if (diff.inHours < 24 && current.day == time.day) {
+    return l.hoursAgo(diff.inHours);
+  }
   final yesterday = DateTime(current.year, current.month, current.day - 1);
   if (time.year == yesterday.year &&
       time.month == yesterday.month &&
       time.day == yesterday.day) {
-    return 'Yesterday';
+    return l.yesterday;
   }
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  final label = '${time.day} ${months[time.month - 1]}';
-  return time.year == current.year ? label : '$label ${time.year}';
+  final pattern = time.year == current.year ? 'd MMM' : 'd MMM y';
+  return DateFormat(pattern, l.localeName).format(time);
 }

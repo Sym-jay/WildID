@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../l10n/l10n.dart';
+
 /// Protection status used across the app. Colours follow the coastal
 /// colour-coded warning convention fishers already read at a glance.
 enum ProtectionStatus { scheduleI, scheduleII, unsure, notListed }
@@ -18,11 +20,11 @@ extension ProtectionStatusX on ProtectionStatus {
       : Colors.white;
 
   /// Short tag text, e.g. on list rows.
-  String get tag => switch (this) {
-        ProtectionStatus.scheduleI => 'SCH. I',
-        ProtectionStatus.scheduleII => 'SCH. II',
-        ProtectionStatus.unsure => 'UNSURE',
-        ProtectionStatus.notListed => 'NOT LISTED',
+  String tag(AppLocalizations l) => switch (this) {
+        ProtectionStatus.scheduleI => l.tagSchedI,
+        ProtectionStatus.scheduleII => l.tagSchedII,
+        ProtectionStatus.unsure => l.tagUnsure,
+        ProtectionStatus.notListed => l.tagNotListed,
       };
 
   static ProtectionStatus fromSchedule(int? schedule) => switch (schedule) {
@@ -146,14 +148,20 @@ class AppTheme {
   static const Color dividerColor = Color(0xFFDDE5DF);
   static const Color errorColor = Color(0xFFC62828);
 
-  /// Condensed display style for verdicts and big headings.
-  static TextStyle display(double size, Color color) => GoogleFonts.anekLatin(
+  /// Anek for Malayalam, Tamil and Hindi, bundled in assets/fonts. Styles
+  /// without their own fallback inherit it from the theme.
+  static const scriptFallback = ['AnekMalayalam', 'AnekTamil', 'AnekDevanagari'];
+
+  /// Condensed display style for verdicts and big headings. Indian scripts
+  /// need taller lines: their vowel signs reach above and below the letters.
+  static TextStyle display(double size, Color color, {String locale = 'en'}) =>
+      GoogleFonts.anekLatin(
         fontSize: size,
-        height: 0.95,
+        height: locale == 'en' ? 0.95 : 1.25,
         fontWeight: FontWeight.w800,
         letterSpacing: -0.2,
         color: color,
-      );
+      ).copyWith(fontFamilyFallback: scriptFallback);
 
   static ThemeData get theme => _build(Brightness.light);
   static ThemeData get darkTheme => _build(Brightness.dark);
@@ -190,10 +198,14 @@ class AppTheme {
     final text = GoogleFonts.anekLatinTextTheme(base.textTheme).apply(
       bodyColor: wild.ink,
       displayColor: wild.ink,
+      fontFamilyFallback: scriptFallback,
     );
 
     final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(28));
-    final label = GoogleFonts.anekLatin(fontSize: 16, fontWeight: FontWeight.w700);
+    final label = GoogleFonts.anekLatin(
+      fontSize: 16,
+      fontWeight: FontWeight.w700,
+    ).copyWith(fontFamilyFallback: scriptFallback);
 
     return base.copyWith(
       textTheme: text.copyWith(
@@ -212,7 +224,7 @@ class AppTheme {
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: wild.ink,
-        ),
+        ).copyWith(fontFamilyFallback: scriptFallback),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -281,7 +293,8 @@ class AppTheme {
         backgroundColor: wild.card,
         selectedColor: scheme.secondaryContainer,
         side: BorderSide(color: wild.line),
-        labelStyle: GoogleFonts.anekLatin(fontSize: 14, fontWeight: FontWeight.w600, color: wild.ink),
+        labelStyle: GoogleFonts.anekLatin(fontSize: 14, fontWeight: FontWeight.w600, color: wild.ink)
+            .copyWith(fontFamilyFallback: scriptFallback),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       navigationBarTheme: NavigationBarThemeData(
@@ -290,13 +303,15 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         height: 80,
         labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.anekLatin(fontSize: 12, fontWeight: FontWeight.w600, color: wild.ink),
+          GoogleFonts.anekLatin(fontSize: 12, fontWeight: FontWeight.w600, color: wild.ink)
+              .copyWith(fontFamilyFallback: scriptFallback),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: wild.ink,
-        contentTextStyle: GoogleFonts.anekLatin(fontSize: 15, color: wild.ground),
+        contentTextStyle: GoogleFonts.anekLatin(fontSize: 15, color: wild.ground)
+            .copyWith(fontFamilyFallback: scriptFallback),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       dividerTheme: DividerThemeData(color: wild.line, thickness: 1, space: 1),

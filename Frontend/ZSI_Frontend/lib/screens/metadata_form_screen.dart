@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../core/services/archive_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 
 /// Adds field details to an existing sighting. Returns the updated record.
@@ -11,11 +12,7 @@ class MetadataFormScreen extends StatefulWidget {
 
   final UploadRecord record;
 
-  @override
-  State<MetadataFormScreen> createState() => _MetadataFormScreenState();
-}
-
-class _MetadataFormScreenState extends State<MetadataFormScreen> {
+  // Stored in English; shown with placeName / conditionName.
   static const places = [
     'At sea',
     'Beach or coast',
@@ -26,6 +23,12 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
     'Other',
   ];
   static const conditions = ['Alive', 'Dead', 'Not sure'];
+
+  @override
+  State<MetadataFormScreen> createState() => _MetadataFormScreenState();
+}
+
+class _MetadataFormScreenState extends State<MetadataFormScreen> {
 
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _depth;
@@ -39,7 +42,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
   void initState() {
     super.initState();
     final r = widget.record;
-    _place = places.contains(r.habitatType) ? r.habitatType : null;
+    _place = MetadataFormScreen.places.contains(r.habitatType) ? r.habitatType : null;
     final parsed = _splitNotes(r.behaviors);
     _condition = parsed.$1;
     _notes = TextEditingController(text: parsed.$2);
@@ -122,16 +125,17 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
       color: wild.ink,
     );
     final loc = MaterialLocalizations.of(context);
+    final l = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Report details')),
+      appBar: AppBar(title: Text(l.reportDetails)),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
           children: [
             Text(
-              'These details help ZSI researchers map where protected species are found. Everything is optional.',
+              l.reportDetailsIntro,
               style: GoogleFonts.anekLatin(
                 fontSize: 15,
                 height: 1.4,
@@ -139,36 +143,36 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
               ),
             ),
             const SizedBox(height: 22),
-            Text('Where was it found?', style: labelStyle),
+            Text(l.whereFound, style: labelStyle),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final p in places)
+                for (final p in MetadataFormScreen.places)
                   ChoiceChip(
-                    label: Text(p),
+                    label: Text(placeName(l, p)),
                     selected: _place == p,
                     onSelected: (on) => setState(() => _place = on ? p : null),
                   ),
               ],
             ),
             const SizedBox(height: 22),
-            Text('Was the animal alive?', style: labelStyle),
+            Text(l.wasAlive, style: labelStyle),
             const SizedBox(height: 10),
             SegmentedButton<String>(
               emptySelectionAllowed: true,
               showSelectedIcon: false,
               segments: [
-                for (final c in conditions)
-                  ButtonSegment(value: c, label: Text(c)),
+                for (final c in MetadataFormScreen.conditions)
+                  ButtonSegment(value: c, label: Text(conditionName(l, c))),
               ],
               selected: {if (_condition != null) _condition!},
               onSelectionChanged: (s) =>
                   setState(() => _condition = s.isEmpty ? null : s.first),
             ),
             const SizedBox(height: 22),
-            Text('When did you see it?', style: labelStyle),
+            Text(l.whenSeen, style: labelStyle),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _pickWhen,
@@ -183,15 +187,14 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'Water depth in metres (if known)',
-              ),
+              decoration: InputDecoration(labelText: l.depthLabel),
               validator: (v) {
                 final text = v?.trim() ?? '';
                 if (text.isEmpty) return null;
                 final value = double.tryParse(text);
-                if (value == null || value < 0 || value > 11000)
-                  return 'Enter a depth in metres, like 12';
+                if (value == null || value < 0 || value > 11000) {
+                  return l.depthInvalid;
+                }
                 return null;
               },
             ),
@@ -201,10 +204,9 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
               maxLines: 4,
               maxLength: 500,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Notes',
-                hintText:
-                    'Size, number of animals, gear used, anything unusual',
+              decoration: InputDecoration(
+                labelText: l.notes,
+                hintText: l.notesHint,
                 alignLabelWithHint: true,
               ),
             ),
@@ -216,7 +218,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: FilledButton(
             onPressed: _saving ? null : _save,
-            child: Text(_saving ? 'Saving…' : 'Save details'),
+            child: Text(_saving ? l.saving : l.saveDetails),
           ),
         ),
       ),
