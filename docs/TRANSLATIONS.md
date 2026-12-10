@@ -7,9 +7,9 @@ WildID's Malayalam, Tamil and Hindi text was drafted without a native speaker an
 - Headlines shrink to fit the screen, but shorter is better. Check changes on a phone: `npx playwright test tests/languages.spec.ts` in `e2e/` saves screenshots of each language.
 - After review, remove the notice shown in the language picker (`draftTranslation`).
 
-## 1. Legal advice on the result and species screens (check first)
+## 1. Legal and safety advice (check first)
 
-These tell a fisher what the law says. A mistake here could get someone fined, or a protected animal kept. Check them against the Wildlife (Protection) Act wording ZSI uses in each language.
+These tell a fisher what the law says, or what to do with a live animal. A mistake here could get someone fined, or a protected animal kept or harmed. Check them against the Wildlife (Protection) Act wording ZSI uses in each language.
 
 | Key | English | Malayalam | Tamil | Hindi |
 |---|---|---|---|---|
@@ -30,6 +30,9 @@ These tell a fisher what the law says. A mistake here could get someone fined, o
 | `detailSchedI` | Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can. | ഷെഡ്യൂൾ I. ഇതിനെ പിടിക്കുന്നതും കൈവശം വയ്ക്കുന്നതും വിൽക്കുന്നതും ഉപദ്രവിക്കുന്നതും കുറ്റകരമാണ്. കഴിയുമെങ്കിൽ ജീവനോടെ തിരികെ വിടുക. | அட்டவணை I. இதைப் பிடிப்பது, வைத்திருப்பது, விற்பது அல்லது துன்புறுத்துவது குற்றமாகும். முடிந்தால் உயிருடன் விடுவியுங்கள். | अनुसूची I. इसे पकड़ना, रखना, बेचना या नुकसान पहुँचाना अपराध है। हो सके तो इसे ज़िंदा छोड़ दें। |
 | `detailSchedII` | Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can. | ഷെഡ്യൂൾ II. സംരക്ഷിതം; ഇതിനെ പിടിക്കുന്നതും വ്യാപാരം ചെയ്യുന്നതും നിയമം നിയന്ത്രിക്കുന്നു. കഴിയുമെങ്കിൽ ജീവനോടെ തിരികെ വിടുക. | அட்டவணை II. பாதுகாக்கப்பட்டது; இதைப் பிடிப்பதும் வணிகம் செய்வதும் சட்டத்தால் கட்டுப்படுத்தப்படுகிறது. முடிந்தால் உயிருடன் விடுவியுங்கள். | अनुसूची II. संरक्षित; इसे पकड़ना या इसका व्यापार करना कानून द्वारा नियंत्रित है। हो सके तो इसे ज़िंदा छोड़ दें। |
 | `detailNotListed` | Not on the protected list. Local fishing rules still apply. | സംരക്ഷിത പട്ടികയിലില്ല. പ്രാദേശിക മത്സ്യബന്ധന നിയമങ്ങൾ ഇപ്പോഴും ബാധകമാണ്. | பாதுகாப்புப் பட்டியலில் இல்லை. உள்ளூர் மீன்பிடி விதிகள் இன்னும் பொருந்தும். | संरक्षित सूची में नहीं। मछली पकड़ने के स्थानीय नियम फिर भी लागू होते हैं। |
+| `aboutWhat` | WildID tells you, from a photo, whether a marine animal is protected under India's Wildlife (Protection) Act, 1972. | ഒരു സമുദ്രജീവി 1972-ലെ ഇന്ത്യൻ വന്യജീവി (സംരക്ഷണ) നിയമപ്രകാരം സംരക്ഷിതമാണോ എന്ന് ഒരു ഫോട്ടോയിൽ നിന്ന് WildID പറഞ്ഞുതരും. | ஒரு கடல் உயிரினம் இந்திய வனவிலங்கு (பாதுகாப்பு) சட்டம், 1972-இன் கீழ் பாதுகாக்கப்பட்டதா என்பதை ஒரு புகைப்படத்திலிருந்து WildID சொல்லும். | WildID एक फ़ोटो से बताता है कि कोई समुद्री जीव भारत के वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत संरक्षित है या नहीं। |
+| `aboutCaution` | WildID can be wrong. If the result is unsure, or the animal looks protected, release it. | WildID-ന് തെറ്റ് പറ്റാം. ഫലം ഉറപ്പില്ലെങ്കിലോ ജീവി സംരക്ഷിതമായി തോന്നിയാലോ അതിനെ തിരികെ വിടുക. | WildID தவறாக இருக்கலாம். முடிவு உறுதியில்லாவிட்டால், அல்லது உயிரினம் பாதுகாக்கப்பட்டதாகத் தோன்றினால், அதை விடுவியுங்கள். | WildID गलत भी हो सकता है। नतीजा पक्का न हो, या जीव संरक्षित लगे, तो उसे छोड़ दें। |
+| `helpTipSafe` | If it is alive, keep it in the water if you can. Take the photo quickly, then release it. | ജീവനുണ്ടെങ്കിൽ കഴിയുമെങ്കിൽ വെള്ളത്തിൽ തന്നെ നിർത്തുക. വേഗം ഫോട്ടോ എടുത്ത് തിരികെ വിടുക. | உயிருடன் இருந்தால், முடிந்தவரை தண்ணீரிலேயே வைத்திருங்கள். விரைவாகப் புகைப்படம் எடுத்து, பிறகு விடுவியுங்கள். | अगर ज़िंदा है, तो हो सके तो पानी में ही रखें। जल्दी फ़ोटो लें, फिर छोड़ दें। |
 
 ## 2. Everything else
 
@@ -247,3 +250,19 @@ These tell a fisher what the law says. A mistake here could get someone fined, o
 | `couldNotOpenIucn` | Could not open the IUCN Red List page. | IUCN റെഡ് ലിസ്റ്റ് പേജ് തുറക്കാനായില്ല. | IUCN சிவப்புப் பட்டியல் பக்கத்தைத் திறக்க முடியவில்லை. | IUCN रेड लिस्ट का पेज नहीं खुला। |
 | `seeOnIucn` | See it on the IUCN Red List | IUCN റെഡ് ലിസ്റ്റിൽ കാണുക | IUCN சிவப்புப் பட்டியலில் பார் | IUCN रेड लिस्ट पर देखें |
 | `matchShort` | {percent}% match | {percent}% പൊരുത്തം | {percent}% பொருத்தம் | {percent}% मिलान |
+| `helpPhotoTitle` | Take a good photo | നല്ല ഫോട്ടോ എടുക്കാൻ | நல்ல புகைப்படம் எடுக்க | अच्छी फ़ोटो कैसे लें |
+| `helpTipWhole` | Get the whole animal in the photo, head to tail. | ജീവിയെ തല മുതൽ വാൽ വരെ മുഴുവനായി ഫോട്ടോയിൽ ഉൾപ്പെടുത്തുക. | உயிரினத்தைத் தலை முதல் வால் வரை முழுமையாகப் புகைப்படத்தில் கொண்டுவாருங்கள். | जीव को सिर से पूँछ तक पूरा फ़ोटो में लें। |
+| `helpTipLight` | Use daylight. Move out of dark shade. | പകൽവെളിച്ചം ഉപയോഗിക്കുക. ഇരുണ്ട തണലിൽ നിന്ന് മാറുക. | பகல் வெளிச்சத்தைப் பயன்படுத்துங்கள். இருண்ட நிழலிலிருந்து விலகுங்கள். | दिन की रोशनी में लें। गहरी छाँव से हट जाएँ। |
+| `helpTipAngle` | Shoot sharks and fish from the side, rays from the top. | സ്രാവുകളെയും മത്സ്യങ്ങളെയും വശത്തുനിന്നും തിരണ്ടികളെ മുകളിൽനിന്നും എടുക്കുക. | சுறாக்களையும் மீன்களையும் பக்கவாட்டிலிருந்தும், திருக்கைகளை மேலிருந்தும் எடுங்கள். | शार्क और मछली की फ़ोटो बगल से लें, रे मछली की ऊपर से। |
+| `helpTipOne` | One animal per photo, filling most of the picture. | ഒരു ഫോട്ടോയിൽ ഒരു ജീവി മാത്രം, ചിത്രത്തിന്റെ ഭൂരിഭാഗവും നിറയുന്ന വിധം. | ஒரு புகைப்படத்தில் ஒரே ஒரு உயிரினம், படத்தின் பெரும்பகுதியை நிரப்பும்படி. | एक फ़ोटो में एक ही जीव, जो तस्वीर का ज़्यादातर हिस्सा भरे। |
+| `helpResultTitle` | What the result means | ഫലത്തിന്റെ അർത്ഥം | முடிவின் பொருள் | नतीजे का मतलब |
+| `helpReportsTitle` | Your reports | നിങ്ങളുടെ റിപ്പോർട്ടുകൾ | உங்கள் அறிக்கைகள் | आपकी रिपोर्टें |
+| `helpReportsBody` | Every check is saved in History on this phone. Add where and when you found the animal, so ZSI can map protected species. From History you can share all your reports as a CSV file. | ഓരോ പരിശോധനയും ഈ ഫോണിലെ ചരിത്രത്തിൽ സംരക്ഷിക്കപ്പെടും. ജീവിയെ എവിടെ, എപ്പോൾ കണ്ടു എന്ന് ചേർക്കുക; സംരക്ഷിത ഇനങ്ങൾ എവിടെയെന്ന് ZSI-ക്ക് അടയാളപ്പെടുത്താൻ ഇത് സഹായിക്കും. ചരിത്രത്തിൽ നിന്ന് എല്ലാ റിപ്പോർട്ടുകളും CSV ഫയലായി പങ്കിടാം. | ஒவ்வொரு சரிபார்ப்பும் இந்தத் தொலைபேசியின் வரலாற்றில் சேமிக்கப்படும். உயிரினத்தை எங்கே, எப்போது கண்டீர்கள் என்பதைச் சேர்த்தால், பாதுகாக்கப்பட்ட இனங்கள் எங்குள்ளன என்பதை ZSI வரைபடமாக்க முடியும். வரலாற்றிலிருந்து எல்லா அறிக்கைகளையும் CSV கோப்பாகப் பகிரலாம். | हर जाँच इस फ़ोन पर इतिहास में सहेजी जाती है। जीव कहाँ और कब मिला, यह जोड़ें, ताकि ZSI संरक्षित प्रजातियों का नक्शा बना सके। इतिहास से आप अपनी सारी रिपोर्टें CSV फ़ाइल के रूप में भेज सकते हैं। |
+| `aboutWhy` | Many protected sharks and rays are caught by accident. Knowing in time means the animal can go back alive. | സംരക്ഷിതമായ പല സ്രാവുകളും തിരണ്ടികളും അബദ്ധത്തിൽ പിടിക്കപ്പെടുന്നു. സമയത്ത് അറിഞ്ഞാൽ ജീവിയെ ജീവനോടെ തിരികെ വിടാം. | பாதுகாக்கப்பட்ட பல சுறாக்களும் திருக்கைகளும் தற்செயலாகப் பிடிபடுகின்றன. சரியான நேரத்தில் தெரிந்தால், உயிரினத்தை உயிருடன் திருப்பி விடலாம். | कई संरक्षित शार्क और रे मछलियाँ गलती से पकड़ी जाती हैं। समय पर पता चले तो जीव को ज़िंदा वापस छोड़ा जा सकता है। |
+| `aboutMadeBy` | Made by | നിർമ്മിച്ചത് | உருவாக்கியவர் | निर्माता |
+| `aboutZsi` | Zoological Survey of India | സുവോളജിക്കൽ സർവേ ഓഫ് ഇന്ത്യ | இந்திய விலங்கியல் ஆய்வகம் | भारतीय प्राणी सर्वेक्षण |
+| `aboutMinistry` | Ministry of Environment, Forest and Climate Change | പരിസ്ഥിതി, വനം, കാലാവസ്ഥാ വ്യതിയാന മന്ത്രാലയം | சுற்றுச்சூழல், வனம் மற்றும் காலநிலை மாற்ற அமைச்சகம் | पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय |
+| `aboutGovt` | Government of India | ഭാരത സർക്കാർ | இந்திய அரசு | भारत सरकार |
+| `aboutVisitZsi` | Visit the ZSI website | ZSI വെബ്സൈറ്റ് സന്ദർശിക്കുക | ZSI இணையதளத்தைப் பார்வையிடு | ZSI की वेबसाइट देखें |
+| `aboutLinkFailed` | Could not open the website. | വെബ്സൈറ്റ് തുറക്കാനായില്ല. | இணையதளத்தைத் திறக்க முடியவில்லை. | वेबसाइट नहीं खुली। |
+| `helpTitle` | Help | സഹായം | உதவி | मदद |

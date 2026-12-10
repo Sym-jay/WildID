@@ -774,4 +774,71 @@ class AppLocalizationsTa extends AppLocalizations {
   String matchShort(int percent) {
     return '$percent% பொருத்தம்';
   }
+
+  @override
+  String get helpPhotoTitle => 'நல்ல புகைப்படம் எடுக்க';
+
+  @override
+  String get helpTipWhole =>
+      'உயிரினத்தைத் தலை முதல் வால் வரை முழுமையாகப் புகைப்படத்தில் கொண்டுவாருங்கள்.';
+
+  @override
+  String get helpTipLight =>
+      'பகல் வெளிச்சத்தைப் பயன்படுத்துங்கள். இருண்ட நிழலிலிருந்து விலகுங்கள்.';
+
+  @override
+  String get helpTipAngle =>
+      'சுறாக்களையும் மீன்களையும் பக்கவாட்டிலிருந்தும், திருக்கைகளை மேலிருந்தும் எடுங்கள்.';
+
+  @override
+  String get helpTipOne =>
+      'ஒரு புகைப்படத்தில் ஒரே ஒரு உயிரினம், படத்தின் பெரும்பகுதியை நிரப்பும்படி.';
+
+  @override
+  String get helpTipSafe =>
+      'உயிருடன் இருந்தால், முடிந்தவரை தண்ணீரிலேயே வைத்திருங்கள். விரைவாகப் புகைப்படம் எடுத்து, பிறகு விடுவியுங்கள்.';
+
+  @override
+  String get helpResultTitle => 'முடிவின் பொருள்';
+
+  @override
+  String get helpReportsTitle => 'உங்கள் அறிக்கைகள்';
+
+  @override
+  String get helpReportsBody =>
+      'ஒவ்வொரு சரிபார்ப்பும் இந்தத் தொலைபேசியின் வரலாற்றில் சேமிக்கப்படும். உயிரினத்தை எங்கே, எப்போது கண்டீர்கள் என்பதைச் சேர்த்தால், பாதுகாக்கப்பட்ட இனங்கள் எங்குள்ளன என்பதை ZSI வரைபடமாக்க முடியும். வரலாற்றிலிருந்து எல்லா அறிக்கைகளையும் CSV கோப்பாகப் பகிரலாம்.';
+
+  @override
+  String get aboutWhat =>
+      'ஒரு கடல் உயிரினம் இந்திய வனவிலங்கு (பாதுகாப்பு) சட்டம், 1972-இன் கீழ் பாதுகாக்கப்பட்டதா என்பதை ஒரு புகைப்படத்திலிருந்து WildID சொல்லும்.';
+
+  @override
+  String get aboutWhy =>
+      'பாதுகாக்கப்பட்ட பல சுறாக்களும் திருக்கைகளும் தற்செயலாகப் பிடிபடுகின்றன. சரியான நேரத்தில் தெரிந்தால், உயிரினத்தை உயிருடன் திருப்பி விடலாம்.';
+
+  @override
+  String get aboutCaution =>
+      'WildID தவறாக இருக்கலாம். முடிவு உறுதியில்லாவிட்டால், அல்லது உயிரினம் பாதுகாக்கப்பட்டதாகத் தோன்றினால், அதை விடுவியுங்கள்.';
+
+  @override
+  String get aboutMadeBy => 'உருவாக்கியவர்';
+
+  @override
+  String get aboutZsi => 'இந்திய விலங்கியல் ஆய்வகம்';
+
+  @override
+  String get aboutMinistry =>
+      'சுற்றுச்சூழல், வனம் மற்றும் காலநிலை மாற்ற அமைச்சகம்';
+
+  @override
+  String get aboutGovt => 'இந்திய அரசு';
+
+  @override
+  String get aboutVisitZsi => 'ZSI இணையதளத்தைப் பார்வையிடு';
+
+  @override
+  String get aboutLinkFailed => 'இணையதளத்தைத் திறக்க முடியவில்லை.';
+
+  @override
+  String get helpTitle => 'உதவி';
 }

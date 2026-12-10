@@ -33,8 +33,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
   API keys.
 
 ### Added
-- Malayalam, Tamil and Hindi for every screen except Help and About, with a language picker,
-  including sign-in errors; Anek fonts for those scripts are bundled. Species names and
+- Help now gives photo tips and explains each result; About says what WildID does, that it
+  can be wrong, and who made it. They replace pages that used an old name and had buttons
+  that did nothing.
+- Malayalam, Tamil and Hindi for every screen, with a language picker, including sign-in
+  errors; Anek fonts for those scripts are bundled. Species names and
   descriptions stay in English. Drafts awaiting native review:
   [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 - Offline identification on the phone (ONNX Runtime) when there is no connection. The model is

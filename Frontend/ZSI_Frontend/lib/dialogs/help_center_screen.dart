@@ -1,112 +1,67 @@
-import 'package:flutter/material.dart' hide Badge;
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../core/theme/app_theme.dart';
-import 'about_screen.dart';
+import '../l10n/l10n.dart';
+import '../widgets/wild_widgets.dart';
 
-
+/// Profile › Help and photo tips: how to get a good result and what it means.
 class HelpCenterScreen extends StatelessWidget {
   const HelpCenterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final tips = [
+      (Icons.crop_free, l.helpTipWhole),
+      (Icons.wb_sunny_outlined, l.helpTipLight),
+      (Icons.flip_outlined, l.helpTipAngle),
+      (Icons.center_focus_strong_outlined, l.helpTipOne),
+      (Icons.water_outlined, l.helpTipSafe),
+    ];
+    final results = [
+      (ProtectionStatus.scheduleI, l.schedIBody),
+      (ProtectionStatus.scheduleII, l.schedIIBody),
+      (ProtectionStatus.unsure, l.unsureBody),
+      (ProtectionStatus.notListed, l.notListedBody),
+    ];
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Help Center'),
-      ),
+      appBar: AppBar(title: Text(l.helpTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          _buildMenuItem(
-            context,
-            icon: Icons.info_outline,
-            title: 'About',
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const AboutScreen()),
-            ),
+          _Section(
+            title: l.helpPhotoTitle,
+            children: [
+              for (final (icon, text) in tips)
+                _Row(leading: Icon(icon, size: 24), text: text),
+            ],
           ),
-          _buildMenuItem(
-            context,
-            icon: Icons.help_outline,
-            title: 'FAQ',
-            onTap: () {
-              // Navigate to FAQ screen
-            },
+          _Section(
+            title: l.helpResultTitle,
+            children: [
+              for (final (status, text) in results)
+                _Row(
+                  leading: SizedBox(
+                    width: 84,
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: StatusTag(status),
+                    ),
+                  ),
+                  text: text,
+                ),
+            ],
           ),
-          _buildMenuItem(
-            context,
-            icon: Icons.privacy_tip_outlined,
-            title: 'Privacy Policy',
-            onTap: () {
-              // Navigate to Privacy Policy
-            },
-          ),
-          _buildMenuItem(
-            context,
-            icon: Icons.description_outlined,
-            title: 'Terms of Service',
-            onTap: () {
-              // Navigate to Terms
-            },
-          ),
-          _buildMenuItem(
-            context,
-            icon: Icons.support_agent,
-            title: 'Contact Support',
-            onTap: () => _showContactDialog(context),
-          ),
-          const SizedBox(height: 32),
-          const Center(
-            child: Text(
-              'Version: 1.0.0',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMenuItem(
-    BuildContext context, {
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-  }) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: Icon(icon, color: AppTheme.primaryColor),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
-      ),
-    );
-  }
-
-  void _showContactDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Contact Support'),
-        content: const Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Email: support@zsi.gov.in'),
-            SizedBox(height: 8),
-            Text('Phone: +91-33-2400-1893'),
-            SizedBox(height: 16),
-            Text(
-              'For technical issues, please email with screenshots and device details.',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+          _Section(
+            title: l.helpReportsTitle,
+            children: [
+              _Row(
+                leading: const Icon(Icons.history, size: 24),
+                text: l.helpReportsBody,
+              ),
+            ],
           ),
         ],
       ),
@@ -114,3 +69,82 @@ class HelpCenterScreen extends StatelessWidget {
   }
 }
 
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final wild = WildColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            container: true,
+            header: true,
+            child: Text(
+              title,
+              style: GoogleFonts.anekLatin(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: wild.ink,
+              ).copyWith(fontFamilyFallback: AppTheme.scriptFallback),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: wild.card,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(children: children),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.leading, required this.text});
+
+  final Widget leading;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final wild = WildColors.of(context);
+    // One screen-reader item per row, not one per card.
+    return Semantics(
+      container: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IconTheme.merge(
+              data: IconThemeData(color: wild.muted),
+              child: leading,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                text,
+                style: GoogleFonts.anekLatin(
+                  fontSize: 16,
+                  height: 1.4,
+                  color: wild.ink,
+                ).copyWith(fontFamilyFallback: AppTheme.scriptFallback),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

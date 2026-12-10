@@ -761,4 +761,70 @@ class AppLocalizationsMl extends AppLocalizations {
   String matchShort(int percent) {
     return '$percent% പൊരുത്തം';
   }
+
+  @override
+  String get helpPhotoTitle => 'നല്ല ഫോട്ടോ എടുക്കാൻ';
+
+  @override
+  String get helpTipWhole =>
+      'ജീവിയെ തല മുതൽ വാൽ വരെ മുഴുവനായി ഫോട്ടോയിൽ ഉൾപ്പെടുത്തുക.';
+
+  @override
+  String get helpTipLight =>
+      'പകൽവെളിച്ചം ഉപയോഗിക്കുക. ഇരുണ്ട തണലിൽ നിന്ന് മാറുക.';
+
+  @override
+  String get helpTipAngle =>
+      'സ്രാവുകളെയും മത്സ്യങ്ങളെയും വശത്തുനിന്നും തിരണ്ടികളെ മുകളിൽനിന്നും എടുക്കുക.';
+
+  @override
+  String get helpTipOne =>
+      'ഒരു ഫോട്ടോയിൽ ഒരു ജീവി മാത്രം, ചിത്രത്തിന്റെ ഭൂരിഭാഗവും നിറയുന്ന വിധം.';
+
+  @override
+  String get helpTipSafe =>
+      'ജീവനുണ്ടെങ്കിൽ കഴിയുമെങ്കിൽ വെള്ളത്തിൽ തന്നെ നിർത്തുക. വേഗം ഫോട്ടോ എടുത്ത് തിരികെ വിടുക.';
+
+  @override
+  String get helpResultTitle => 'ഫലത്തിന്റെ അർത്ഥം';
+
+  @override
+  String get helpReportsTitle => 'നിങ്ങളുടെ റിപ്പോർട്ടുകൾ';
+
+  @override
+  String get helpReportsBody =>
+      'ഓരോ പരിശോധനയും ഈ ഫോണിലെ ചരിത്രത്തിൽ സംരക്ഷിക്കപ്പെടും. ജീവിയെ എവിടെ, എപ്പോൾ കണ്ടു എന്ന് ചേർക്കുക; സംരക്ഷിത ഇനങ്ങൾ എവിടെയെന്ന് ZSI-ക്ക് അടയാളപ്പെടുത്താൻ ഇത് സഹായിക്കും. ചരിത്രത്തിൽ നിന്ന് എല്ലാ റിപ്പോർട്ടുകളും CSV ഫയലായി പങ്കിടാം.';
+
+  @override
+  String get aboutWhat =>
+      'ഒരു സമുദ്രജീവി 1972-ലെ ഇന്ത്യൻ വന്യജീവി (സംരക്ഷണ) നിയമപ്രകാരം സംരക്ഷിതമാണോ എന്ന് ഒരു ഫോട്ടോയിൽ നിന്ന് WildID പറഞ്ഞുതരും.';
+
+  @override
+  String get aboutWhy =>
+      'സംരക്ഷിതമായ പല സ്രാവുകളും തിരണ്ടികളും അബദ്ധത്തിൽ പിടിക്കപ്പെടുന്നു. സമയത്ത് അറിഞ്ഞാൽ ജീവിയെ ജീവനോടെ തിരികെ വിടാം.';
+
+  @override
+  String get aboutCaution =>
+      'WildID-ന് തെറ്റ് പറ്റാം. ഫലം ഉറപ്പില്ലെങ്കിലോ ജീവി സംരക്ഷിതമായി തോന്നിയാലോ അതിനെ തിരികെ വിടുക.';
+
+  @override
+  String get aboutMadeBy => 'നിർമ്മിച്ചത്';
+
+  @override
+  String get aboutZsi => 'സുവോളജിക്കൽ സർവേ ഓഫ് ഇന്ത്യ';
+
+  @override
+  String get aboutMinistry => 'പരിസ്ഥിതി, വനം, കാലാവസ്ഥാ വ്യതിയാന മന്ത്രാലയം';
+
+  @override
+  String get aboutGovt => 'ഭാരത സർക്കാർ';
+
+  @override
+  String get aboutVisitZsi => 'ZSI വെബ്സൈറ്റ് സന്ദർശിക്കുക';
+
+  @override
+  String get aboutLinkFailed => 'വെബ്സൈറ്റ് തുറക്കാനായില്ല.';
+
+  @override
+  String get helpTitle => 'സഹായം';
 }

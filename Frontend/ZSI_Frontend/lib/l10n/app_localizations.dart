@@ -1475,6 +1475,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}% match'**
   String matchShort(int percent);
+
+  /// No description provided for @helpPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a good photo'**
+  String get helpPhotoTitle;
+
+  /// No description provided for @helpTipWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the whole animal in the photo, head to tail.'**
+  String get helpTipWhole;
+
+  /// No description provided for @helpTipLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Use daylight. Move out of dark shade.'**
+  String get helpTipLight;
+
+  /// No description provided for @helpTipAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot sharks and fish from the side, rays from the top.'**
+  String get helpTipAngle;
+
+  /// No description provided for @helpTipOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One animal per photo, filling most of the picture.'**
+  String get helpTipOne;
+
+  /// No description provided for @helpTipSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is alive, keep it in the water if you can. Take the photo quickly, then release it.'**
+  String get helpTipSafe;
+
+  /// No description provided for @helpResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the result means'**
+  String get helpResultTitle;
+
+  /// No description provided for @helpReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reports'**
+  String get helpReportsTitle;
+
+  /// No description provided for @helpReportsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every check is saved in History on this phone. Add where and when you found the animal, so ZSI can map protected species. From History you can share all your reports as a CSV file.'**
+  String get helpReportsBody;
+
+  /// No description provided for @aboutWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'WildID tells you, from a photo, whether a marine animal is protected under India\'s Wildlife (Protection) Act, 1972.'**
+  String get aboutWhat;
+
+  /// No description provided for @aboutWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Many protected sharks and rays are caught by accident. Knowing in time means the animal can go back alive.'**
+  String get aboutWhy;
+
+  /// No description provided for @aboutCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'WildID can be wrong. If the result is unsure, or the animal looks protected, release it.'**
+  String get aboutCaution;
+
+  /// No description provided for @aboutMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get aboutMadeBy;
+
+  /// No description provided for @aboutZsi.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoological Survey of India'**
+  String get aboutZsi;
+
+  /// No description provided for @aboutMinistry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Environment, Forest and Climate Change'**
+  String get aboutMinistry;
+
+  /// No description provided for @aboutGovt.
+  ///
+  /// In en, this message translates to:
+  /// **'Government of India'**
+  String get aboutGovt;
+
+  /// No description provided for @aboutVisitZsi.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the ZSI website'**
+  String get aboutVisitZsi;
+
+  /// No description provided for @aboutLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the website.'**
+  String get aboutLinkFailed;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
 }
 
 class _AppLocalizationsDelegate

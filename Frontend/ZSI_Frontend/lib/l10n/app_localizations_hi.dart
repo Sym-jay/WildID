@@ -759,4 +759,68 @@ class AppLocalizationsHi extends AppLocalizations {
   String matchShort(int percent) {
     return '$percent% मिलान';
   }
+
+  @override
+  String get helpPhotoTitle => 'अच्छी फ़ोटो कैसे लें';
+
+  @override
+  String get helpTipWhole => 'जीव को सिर से पूँछ तक पूरा फ़ोटो में लें।';
+
+  @override
+  String get helpTipLight => 'दिन की रोशनी में लें। गहरी छाँव से हट जाएँ।';
+
+  @override
+  String get helpTipAngle =>
+      'शार्क और मछली की फ़ोटो बगल से लें, रे मछली की ऊपर से।';
+
+  @override
+  String get helpTipOne =>
+      'एक फ़ोटो में एक ही जीव, जो तस्वीर का ज़्यादातर हिस्सा भरे।';
+
+  @override
+  String get helpTipSafe =>
+      'अगर ज़िंदा है, तो हो सके तो पानी में ही रखें। जल्दी फ़ोटो लें, फिर छोड़ दें।';
+
+  @override
+  String get helpResultTitle => 'नतीजे का मतलब';
+
+  @override
+  String get helpReportsTitle => 'आपकी रिपोर्टें';
+
+  @override
+  String get helpReportsBody =>
+      'हर जाँच इस फ़ोन पर इतिहास में सहेजी जाती है। जीव कहाँ और कब मिला, यह जोड़ें, ताकि ZSI संरक्षित प्रजातियों का नक्शा बना सके। इतिहास से आप अपनी सारी रिपोर्टें CSV फ़ाइल के रूप में भेज सकते हैं।';
+
+  @override
+  String get aboutWhat =>
+      'WildID एक फ़ोटो से बताता है कि कोई समुद्री जीव भारत के वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत संरक्षित है या नहीं।';
+
+  @override
+  String get aboutWhy =>
+      'कई संरक्षित शार्क और रे मछलियाँ गलती से पकड़ी जाती हैं। समय पर पता चले तो जीव को ज़िंदा वापस छोड़ा जा सकता है।';
+
+  @override
+  String get aboutCaution =>
+      'WildID गलत भी हो सकता है। नतीजा पक्का न हो, या जीव संरक्षित लगे, तो उसे छोड़ दें।';
+
+  @override
+  String get aboutMadeBy => 'निर्माता';
+
+  @override
+  String get aboutZsi => 'भारतीय प्राणी सर्वेक्षण';
+
+  @override
+  String get aboutMinistry => 'पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय';
+
+  @override
+  String get aboutGovt => 'भारत सरकार';
+
+  @override
+  String get aboutVisitZsi => 'ZSI की वेबसाइट देखें';
+
+  @override
+  String get aboutLinkFailed => 'वेबसाइट नहीं खुली।';
+
+  @override
+  String get helpTitle => 'मदद';
 }
