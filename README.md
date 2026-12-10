@@ -186,9 +186,9 @@ ready for the Play Store yet (see Limitations).
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no
   release signing key.
 - Malayalam, Tamil and Hindi translations have not been checked by native speakers, the
-  legal advice on the result screen first of all ([docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)).
-  Sign-up, SMS sign-in, history, the species pages and expert review are still in English,
-  as are species names and error messages from sign-in.
+  legal advice on the result and species screens first of all
+  ([docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)). Species names and descriptions, and the
+  old Help and About pages, are still in English only.
 - Species data has been corrected against FishBase and IUCN but should be checked by a ZSI
   expert; "Bull Ray" (*Aetomyleus milvus*) in particular could not be matched to a valid name.
 - Model accuracy figures in the archived reports have not been re-measured.

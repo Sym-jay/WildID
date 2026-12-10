@@ -44,5 +44,5 @@ test('OTP sign-in explains when the build has no API key', async ({ page }) => {
   await typeInto(page.getByRole('textbox', { name: 'Mobile number' }), '98765 43210');
   await page.getByRole('button', { name: 'Send code' }).click();
   // No account with this number exists in a fresh browser.
-  await expect(page.getByText('Phone number not registered').first()).toBeVisible();
+  await expect(page.getByText('No account on this phone uses that number. Create an account first.').first()).toBeVisible();
 });

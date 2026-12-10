@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/config/error_handler.dart';
 import '../core/services/auth_service.dart';
+import '../l10n/l10n.dart';
 import '../widgets/auth_scaffold.dart';
 import 'home_screen.dart';
 
@@ -49,14 +50,14 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
         // devCode only comes from a backend running with ZSI_OTP_DEV_ECHO=1.
         _show(
           result.devCode == null
-              ? 'We sent a 6-digit code by SMS. It works for 5 minutes.'
-              : 'Test server code: ${result.devCode}',
+              ? context.l10n.codeSent
+              : context.l10n.testServerCode(result.devCode!),
         );
       } else {
-        _show('Could not send the code. Try again.', error: true);
+        _show(context.l10n.codeNotSent, error: true);
       }
     } on AppException catch (e) {
-      if (mounted) _show(e.message, error: true);
+      if (mounted) _show(authErrorMessage(context.l10n, e), error: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -64,7 +65,7 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
 
   Future<void> _handleVerifyOTP() async {
     if (_otpController.text.trim().length != 6) {
-      _show('Enter the 6-digit code from the SMS.', error: true);
+      _show(context.l10n.enterSixDigitCode, error: true);
       return;
     }
     setState(() => _isLoading = true);
@@ -80,13 +81,10 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
           (_) => false,
         );
       } else {
-        _show(
-          'That code is not right. Check the SMS and try again.',
-          error: true,
-        );
+        _show(context.l10n.wrongCode, error: true);
       }
     } on AppException catch (e) {
-      if (mounted) _show(e.message, error: true);
+      if (mounted) _show(authErrorMessage(context.l10n, e), error: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -95,10 +93,10 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final l = context.l10n;
     return AuthScaffold(
-      title: 'Sign in by SMS',
-      subtitle:
-          'Use the mobile number on your WildID account. We text you a one-time code.',
+      title: l.smsSignInTitle,
+      subtitle: l.smsSignInIntro,
       showBack: true,
       child: Form(
         key: _formKey,
@@ -110,16 +108,17 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
               keyboardType: TextInputType.phone,
               enabled: !_otpSent,
               autofillHints: const [AutofillHints.telephoneNumber],
-              decoration: const InputDecoration(
-                labelText: 'Mobile number',
-                prefixIcon: Icon(Icons.phone_outlined),
+              decoration: InputDecoration(
+                labelText: l.mobileNumber,
+                prefixIcon: const Icon(Icons.phone_outlined),
                 hintText: '98765 43210',
               ),
               validator: (v) {
                 final digits = AuthService.normalizePhone(v ?? '');
-                if (digits.isEmpty) return 'Enter your mobile number';
-                if (!RegExp(r'^[6-9]\d{9}$').hasMatch(digits))
-                  return 'Enter a 10-digit Indian mobile number';
+                if (digits.isEmpty) return l.enterMobile;
+                if (!RegExp(r'^[6-9]\d{9}$').hasMatch(digits)) {
+                  return l.enterIndianMobile;
+                }
                 return null;
               },
             ),
@@ -133,9 +132,9 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
                 maxLength: 6,
                 autofocus: true,
                 onFieldSubmitted: (_) => _handleVerifyOTP(),
-                decoration: const InputDecoration(
-                  labelText: '6-digit code',
-                  prefixIcon: Icon(Icons.pin_outlined),
+                decoration: InputDecoration(
+                  labelText: l.sixDigitCode,
+                  prefixIcon: const Icon(Icons.pin_outlined),
                   counterText: '',
                 ),
               ),
@@ -159,10 +158,10 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
                   : (_otpSent ? _handleVerifyOTP : _handleSendOTP),
               child: Text(
                 _isLoading
-                    ? 'Please wait…'
+                    ? l.pleaseWait
                     : _otpSent
-                    ? 'Sign in'
-                    : 'Send code',
+                    ? l.signIn
+                    : l.sendCode,
               ),
             ),
             if (_otpSent) ...[
@@ -173,7 +172,7 @@ class _OTPLoginScreenState extends State<OTPLoginScreen> {
                   _otpController.clear();
                   _message = null;
                 }),
-                child: const Text('Use a different number'),
+                child: Text(l.differentNumber),
               ),
             ],
           ],

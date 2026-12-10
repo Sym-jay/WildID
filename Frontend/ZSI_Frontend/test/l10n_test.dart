@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fish_id_india/core/config/error_handler.dart';
+import 'package:fish_id_india/core/services/auth_service.dart';
 import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/screens/metadata_form_screen.dart';
 import 'package:fish_id_india/widgets/wild_widgets.dart';
@@ -69,5 +71,20 @@ void main() {
       '12 Nov',
       reason: 'English stays the default',
     );
+  });
+
+  test('sign-in errors are shown in the chosen language', () {
+    final hi = lookupAppLocalizations(const Locale('hi'));
+    for (final problem in AuthProblem.values) {
+      final message = authErrorMessage(hi, AuthFailure(problem, 'English'));
+      expect(message, isNot('English'), reason: '$problem');
+      expect(message, isNot(englishL10n.authFailed), reason: '$problem');
+    }
+    expect(
+      authErrorMessage(hi, NetworkException('offline')),
+      hi.errorNoConnection,
+    );
+    // Messages from the server are English; the user gets their own language.
+    expect(authErrorMessage(hi, AuthException('Bad key')), hi.errorServer);
   });
 }

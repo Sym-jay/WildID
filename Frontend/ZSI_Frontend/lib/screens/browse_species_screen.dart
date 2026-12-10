@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'species_detail_screen.dart';
@@ -45,17 +46,17 @@ class _BrowseSpeciesScreenState extends State<BrowseSpeciesScreen> {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Protected species')),
+      appBar: AppBar(title: Text(l.protectedSpecies)),
       body: FutureBuilder<List<Animal>>(
         future: _species,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const EmptyState(
+            return EmptyState(
               icon: Icons.error_outline,
-              title: 'Could not load species',
-              message:
-                  'Restart the app. If this keeps happening, reinstall it.',
+              title: l.couldNotLoadSpecies,
+              message: l.restartApp,
             );
           }
           if (!snapshot.hasData) {
@@ -79,12 +80,12 @@ class _BrowseSpeciesScreenState extends State<BrowseSpeciesScreen> {
                         onChanged: (v) => setState(() => _query = v),
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
-                          hintText: 'Search by common or scientific name',
+                          hintText: l.searchHint,
                           prefixIcon: const Icon(Icons.search),
                           suffixIcon: _query.isEmpty
                               ? null
                               : IconButton(
-                                  tooltip: 'Clear search',
+                                  tooltip: l.clearSearch,
                                   icon: const Icon(Icons.close),
                                   onPressed: () => setState(() {
                                     _search.clear();
@@ -98,17 +99,17 @@ class _BrowseSpeciesScreenState extends State<BrowseSpeciesScreen> {
                         spacing: 8,
                         children: [
                           ChoiceChip(
-                            label: Text('All ${all.length}'),
+                            label: Text(l.filterAll(all.length)),
                             selected: _schedule == null,
                             onSelected: (_) => setState(() => _schedule = null),
                           ),
                           ChoiceChip(
-                            label: Text('Schedule I · $count1'),
+                            label: Text(l.scheduleICount(count1)),
                             selected: _schedule == 1,
                             onSelected: (_) => setState(() => _schedule = 1),
                           ),
                           ChoiceChip(
-                            label: Text('Schedule II · $count2'),
+                            label: Text(l.scheduleIICount(count2)),
                             selected: _schedule == 2,
                             onSelected: (_) => setState(() => _schedule = 2),
                           ),
@@ -122,8 +123,8 @@ class _BrowseSpeciesScreenState extends State<BrowseSpeciesScreen> {
                 SliverToBoxAdapter(
                   child: EmptyState(
                     icon: Icons.search_off,
-                    title: 'No species match "$_query"',
-                    message: 'Try a shorter name, or the scientific name.',
+                    title: l.noSpeciesMatch(_query),
+                    message: l.tryShorterName,
                   ),
                 )
               else

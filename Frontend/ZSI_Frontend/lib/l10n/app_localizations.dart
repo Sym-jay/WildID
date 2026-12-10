@@ -965,6 +965,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This translation is still being checked. If in doubt, read the English.'**
   String get draftTranslation;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reports'**
+  String get historyTitle;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get exportCsv;
+
+  /// No description provided for @nothingToExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export yet.'**
+  String get nothingToExport;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export. Try again.'**
+  String get exportFailed;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String filterAll(int count);
+
+  /// No description provided for @filterProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get filterProtected;
+
+  /// No description provided for @filterNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get filterNeedsReview;
+
+  /// No description provided for @filterVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get filterVerified;
+
+  /// No description provided for @noReportsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get noReportsYet;
+
+  /// No description provided for @noReportsYetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo on the Identify tab. Every check is saved here.'**
+  String get noReportsYetBody;
+
+  /// No description provided for @nothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get nothingHere;
+
+  /// No description provided for @noFilterMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports match this filter.'**
+  String get noFilterMatch;
+
+  /// No description provided for @deleteReportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this report?'**
+  String get deleteReportQuestion;
+
+  /// No description provided for @deleteReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo and details are removed from this phone. This cannot be undone.'**
+  String get deleteReportBody;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @reportDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Report deleted'**
+  String get reportDeleted;
+
+  /// No description provided for @noLocationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No location saved'**
+  String get noLocationSaved;
+
+  /// No description provided for @depthMetres.
+  ///
+  /// In en, this message translates to:
+  /// **'{depth} m deep'**
+  String depthMetres(String depth);
+
+  /// No description provided for @verifiedByExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by an expert'**
+  String get verifiedByExpert;
+
+  /// No description provided for @verifiedByExpertNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by an expert: {notes}'**
+  String verifiedByExpertNotes(String notes);
+
+  /// No description provided for @rejectedByExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected by an expert'**
+  String get rejectedByExpert;
+
+  /// No description provided for @waitingForReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for expert review'**
+  String get waitingForReview;
+
+  /// No description provided for @notReviewedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reviewed yet'**
+  String get notReviewedYet;
+
+  /// No description provided for @editDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get editDetails;
+
+  /// No description provided for @aboutSpeciesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'About this species'**
+  String get aboutSpeciesButton;
+
+  /// No description provided for @deleteReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete report'**
+  String get deleteReport;
+
+  /// No description provided for @registerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number lets WildID text you when an expert checks your report.'**
+  String get registerIntro;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Welcome to WildID.'**
+  String get accountCreated;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumber;
+
+  /// No description provided for @enterMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number'**
+  String get enterMobile;
+
+  /// No description provided for @enterIndianMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit Indian mobile number'**
+  String get enterIndianMobile;
+
+  /// No description provided for @passwordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordHelper;
+
+  /// No description provided for @choosePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password'**
+  String get choosePassword;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @repeatPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat password'**
+  String get repeatPassword;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @creatingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating account…'**
+  String get creatingAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get haveAccount;
+
+  /// No description provided for @smsSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in by SMS'**
+  String get smsSignInTitle;
+
+  /// No description provided for @smsSignInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the mobile number on your WildID account. We text you a one-time code.'**
+  String get smsSignInIntro;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code by SMS. It works for 5 minutes.'**
+  String get codeSent;
+
+  /// No description provided for @testServerCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test server code: {code}'**
+  String testServerCode(String code);
+
+  /// No description provided for @codeNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code. Try again.'**
+  String get codeNotSent;
+
+  /// No description provided for @enterSixDigitCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from the SMS.'**
+  String get enterSixDigitCode;
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Check the SMS and try again.'**
+  String get wrongCode;
+
+  /// No description provided for @sixDigitCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get sixDigitCode;
+
+  /// No description provided for @pleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait…'**
+  String get pleaseWait;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @differentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get differentNumber;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Sign in instead.'**
+  String get authEmailTaken;
+
+  /// No description provided for @authLockedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong tries. Wait 15 minutes, then try again.'**
+  String get authLockedOut;
+
+  /// No description provided for @authPhoneNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'No account on this phone uses that number. Create an account first.'**
+  String get authPhoneNotRegistered;
+
+  /// No description provided for @authRequestNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code first.'**
+  String get authRequestNewCode;
+
+  /// No description provided for @authSmsNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS sign-in is not set up in this version of the app.'**
+  String get authSmsNotSetUp;
+
+  /// No description provided for @authFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get authFailed;
+
+  /// No description provided for @expertReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert review'**
+  String get expertReview;
+
+  /// No description provided for @reportRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Report rejected'**
+  String get reportRejected;
+
+  /// No description provided for @verifiedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified as {species}'**
+  String verifiedAs(String species);
+
+  /// No description provided for @nothingToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review'**
+  String get nothingToReview;
+
+  /// No description provided for @nothingToReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New reports appear here until an expert confirms or corrects them.'**
+  String get nothingToReviewBody;
+
+  /// No description provided for @aiPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'AI {percent}%'**
+  String aiPercent(int percent);
+
+  /// No description provided for @uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain'**
+  String get uncertain;
+
+  /// No description provided for @aiNotRecognised.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI did not recognise this animal.'**
+  String get aiNotRecognised;
+
+  /// No description provided for @aiSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestion: {species} ({percent}%)'**
+  String aiSuggestion(String species, int percent);
+
+  /// No description provided for @correctSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct species'**
+  String get correctSpecies;
+
+  /// No description provided for @howSure.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure are you? {percent}%'**
+  String howSure(int percent);
+
+  /// No description provided for @featuresChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Features you checked'**
+  String get featuresChecked;
+
+  /// No description provided for @confirmSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm species'**
+  String get confirmSpecies;
+
+  /// No description provided for @notUsablePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a usable photo'**
+  String get notUsablePhoto;
+
+  /// No description provided for @protectedSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected species'**
+  String get protectedSpecies;
+
+  /// No description provided for @couldNotLoadSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load species'**
+  String get couldNotLoadSpecies;
+
+  /// No description provided for @restartApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the app. If this keeps happening, reinstall it.'**
+  String get restartApp;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by common or scientific name'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @scheduleICount.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule I · {count}'**
+  String scheduleICount(int count);
+
+  /// No description provided for @scheduleIICount.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule II · {count}'**
+  String scheduleIICount(int count);
+
+  /// No description provided for @noSpeciesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No species match \"{query}\"'**
+  String noSpeciesMatch(String query);
+
+  /// No description provided for @tryShorterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter name, or the scientific name.'**
+  String get tryShorterName;
+
+  /// No description provided for @couldNotOpenIucn.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the IUCN Red List page.'**
+  String get couldNotOpenIucn;
+
+  /// No description provided for @protectedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PROTECTED'**
+  String get protectedBadge;
+
+  /// No description provided for @detailSchedI.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can.'**
+  String get detailSchedI;
+
+  /// No description provided for @detailSchedII.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can.'**
+  String get detailSchedII;
+
+  /// No description provided for @detailNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the protected list. Local fishing rules still apply.'**
+  String get detailNotListed;
+
+  /// No description provided for @seeOnIucn.
+  ///
+  /// In en, this message translates to:
+  /// **'See it on the IUCN Red List'**
+  String get seeOnIucn;
+
+  /// No description provided for @matchShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String matchShort(int percent);
 }
 
 class _AppLocalizationsDelegate

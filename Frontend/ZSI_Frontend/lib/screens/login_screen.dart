@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
         setState(() => _error = context.l10n.wrongEmailPassword);
       }
     } on AppException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = authErrorMessage(context.l10n, e));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -102,9 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: l.password,
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
-                    tooltip: _obscurePassword
-                        ? l.showPassword
-                        : l.hidePassword,
+                    tooltip: _obscurePassword ? l.showPassword : l.hidePassword,
                     icon: Icon(
                       _obscurePassword
                           ? Icons.visibility_outlined
@@ -114,9 +112,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         setState(() => _obscurePassword = !_obscurePassword),
                   ),
                 ),
-                validator: (value) => (value == null || value.isEmpty)
-                    ? l.enterPassword
-                    : null,
+                validator: (value) =>
+                    (value == null || value.isEmpty) ? l.enterPassword : null,
               ),
               if (_error != null) ...[
                 const SizedBox(height: 12),
@@ -152,10 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               const Divider(height: 24),
-              TextButton(
-                onPressed: _goHome,
-                child: Text(l.continueAsGuest),
-              ),
+              TextButton(onPressed: _goHome, child: Text(l.continueAsGuest)),
             ],
           ),
         ),

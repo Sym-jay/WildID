@@ -466,4 +466,297 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get draftTranslation =>
       'यह अनुवाद अभी जाँचा जा रहा है। संदेह हो तो अंग्रेज़ी देखें।';
+
+  @override
+  String get historyTitle => 'आपकी रिपोर्टें';
+
+  @override
+  String get exportCsv => 'CSV के रूप में भेजें';
+
+  @override
+  String get nothingToExport => 'भेजने के लिए अभी कुछ नहीं है।';
+
+  @override
+  String get exportFailed => 'भेजा नहीं जा सका। फिर से कोशिश करें।';
+
+  @override
+  String filterAll(int count) {
+    return 'सभी $count';
+  }
+
+  @override
+  String get filterProtected => 'संरक्षित';
+
+  @override
+  String get filterNeedsReview => 'जाँच बाकी';
+
+  @override
+  String get filterVerified => 'सत्यापित';
+
+  @override
+  String get noReportsYet => 'अभी कोई रिपोर्ट नहीं';
+
+  @override
+  String get noReportsYetBody =>
+      'पहचानें टैब पर फ़ोटो लें। हर जाँच यहाँ सहेजी जाती है।';
+
+  @override
+  String get nothingHere => 'यहाँ कुछ नहीं';
+
+  @override
+  String get noFilterMatch => 'इस फ़िल्टर में कोई रिपोर्ट नहीं।';
+
+  @override
+  String get deleteReportQuestion => 'यह रिपोर्ट हटाएँ?';
+
+  @override
+  String get deleteReportBody =>
+      'फ़ोटो और विवरण इस फ़ोन से हट जाएँगे। इसे वापस नहीं लाया जा सकता।';
+
+  @override
+  String get delete => 'हटाएँ';
+
+  @override
+  String get reportDeleted => 'रिपोर्ट हटा दी गई';
+
+  @override
+  String get noLocationSaved => 'स्थान सहेजा नहीं गया';
+
+  @override
+  String depthMetres(String depth) {
+    return '$depth मी. गहरा';
+  }
+
+  @override
+  String get verifiedByExpert => 'विशेषज्ञ ने पुष्टि की';
+
+  @override
+  String verifiedByExpertNotes(String notes) {
+    return 'विशेषज्ञ ने पुष्टि की: $notes';
+  }
+
+  @override
+  String get rejectedByExpert => 'विशेषज्ञ ने अस्वीकार किया';
+
+  @override
+  String get waitingForReview => 'विशेषज्ञ जाँच की प्रतीक्षा में';
+
+  @override
+  String get notReviewedYet => 'अभी जाँच नहीं हुई';
+
+  @override
+  String get editDetails => 'विवरण बदलें';
+
+  @override
+  String get aboutSpeciesButton => 'इस प्रजाति के बारे में';
+
+  @override
+  String get deleteReport => 'रिपोर्ट हटाएँ';
+
+  @override
+  String get registerIntro =>
+      'विशेषज्ञ के आपकी रिपोर्ट जाँचने पर WildID आपको SMS भेज सके, इसके लिए फ़ोन नंबर चाहिए।';
+
+  @override
+  String get accountCreated => 'खाता बन गया। WildID में आपका स्वागत है।';
+
+  @override
+  String get mobileNumber => 'मोबाइल नंबर';
+
+  @override
+  String get enterMobile => 'अपना मोबाइल नंबर लिखें';
+
+  @override
+  String get enterIndianMobile => '10 अंकों का भारतीय मोबाइल नंबर लिखें';
+
+  @override
+  String get passwordHelper => 'कम से कम 8 अक्षर';
+
+  @override
+  String get choosePassword => 'पासवर्ड चुनें';
+
+  @override
+  String get passwordTooShort => 'कम से कम 8 अक्षर रखें';
+
+  @override
+  String get repeatPassword => 'पासवर्ड दोबारा लिखें';
+
+  @override
+  String get passwordsDontMatch => 'दोनों पासवर्ड एक जैसे नहीं हैं';
+
+  @override
+  String get creatingAccount => 'खाता बन रहा है…';
+
+  @override
+  String get haveAccount => 'मेरा खाता पहले से है';
+
+  @override
+  String get smsSignInTitle => 'SMS से साइन इन';
+
+  @override
+  String get smsSignInIntro =>
+      'अपने WildID खाते वाला मोबाइल नंबर डालें। हम SMS से एक बार का कोड भेजेंगे।';
+
+  @override
+  String get codeSent =>
+      'हमने SMS से 6 अंकों का कोड भेजा है। यह 5 मिनट तक चलेगा।';
+
+  @override
+  String testServerCode(String code) {
+    return 'टेस्ट सर्वर कोड: $code';
+  }
+
+  @override
+  String get codeNotSent => 'कोड नहीं भेजा जा सका। फिर से कोशिश करें।';
+
+  @override
+  String get enterSixDigitCode => 'SMS में आया 6 अंकों का कोड लिखें।';
+
+  @override
+  String get wrongCode => 'यह कोड सही नहीं है। SMS देखकर फिर से कोशिश करें।';
+
+  @override
+  String get sixDigitCode => '6 अंकों का कोड';
+
+  @override
+  String get pleaseWait => 'कृपया रुकें…';
+
+  @override
+  String get sendCode => 'कोड भेजें';
+
+  @override
+  String get differentNumber => 'दूसरा नंबर डालें';
+
+  @override
+  String get authEmailTaken =>
+      'इस ईमेल से खाता पहले से बना है। उसी से साइन इन करें।';
+
+  @override
+  String get authLockedOut =>
+      'बहुत बार गलत कोशिश हुई। 15 मिनट बाद फिर से कोशिश करें।';
+
+  @override
+  String get authPhoneNotRegistered =>
+      'इस फ़ोन के किसी खाते में यह नंबर नहीं है। पहले खाता बनाएँ।';
+
+  @override
+  String get authRequestNewCode => 'पहले नया कोड भेजें।';
+
+  @override
+  String get authSmsNotSetUp =>
+      'ऐप के इस संस्करण में SMS से साइन इन चालू नहीं है।';
+
+  @override
+  String get authFailed => 'यह नहीं हो पाया। फिर से कोशिश करें।';
+
+  @override
+  String get expertReview => 'विशेषज्ञ जाँच';
+
+  @override
+  String get reportRejected => 'रिपोर्ट अस्वीकार की गई';
+
+  @override
+  String verifiedAs(String species) {
+    return '$species के रूप में पुष्टि हुई';
+  }
+
+  @override
+  String get nothingToReview => 'जाँचने को कुछ नहीं';
+
+  @override
+  String get nothingToReviewBody =>
+      'जब तक विशेषज्ञ पुष्टि या सुधार न करे, नई रिपोर्टें यहाँ दिखती हैं।';
+
+  @override
+  String aiPercent(int percent) {
+    return 'AI $percent%';
+  }
+
+  @override
+  String get uncertain => 'अनिश्चित';
+
+  @override
+  String get aiNotRecognised => 'AI इस जीव को नहीं पहचान पाया।';
+
+  @override
+  String aiSuggestion(String species, int percent) {
+    return 'AI का सुझाव: $species ($percent%)';
+  }
+
+  @override
+  String get correctSpecies => 'सही प्रजाति';
+
+  @override
+  String howSure(int percent) {
+    return 'आप कितने पक्के हैं? $percent%';
+  }
+
+  @override
+  String get featuresChecked => 'आपने कौन-सी पहचान देखी';
+
+  @override
+  String get confirmSpecies => 'प्रजाति की पुष्टि करें';
+
+  @override
+  String get notUsablePhoto => 'यह फ़ोटो काम का नहीं';
+
+  @override
+  String get protectedSpecies => 'संरक्षित प्रजातियाँ';
+
+  @override
+  String get couldNotLoadSpecies => 'प्रजातियाँ लोड नहीं हुईं';
+
+  @override
+  String get restartApp =>
+      'ऐप दोबारा खोलें। ऐसा होता रहे तो इसे फिर से इंस्टॉल करें।';
+
+  @override
+  String get searchHint => 'आम या वैज्ञानिक नाम से खोजें';
+
+  @override
+  String get clearSearch => 'खोज साफ़ करें';
+
+  @override
+  String scheduleICount(int count) {
+    return 'अनुसूची I · $count';
+  }
+
+  @override
+  String scheduleIICount(int count) {
+    return 'अनुसूची II · $count';
+  }
+
+  @override
+  String noSpeciesMatch(String query) {
+    return '\"$query\" से कोई प्रजाति नहीं मिली';
+  }
+
+  @override
+  String get tryShorterName => 'छोटा नाम या वैज्ञानिक नाम आज़माएँ।';
+
+  @override
+  String get couldNotOpenIucn => 'IUCN रेड लिस्ट का पेज नहीं खुला।';
+
+  @override
+  String get protectedBadge => 'संरक्षित';
+
+  @override
+  String get detailSchedI =>
+      'अनुसूची I. इसे पकड़ना, रखना, बेचना या नुकसान पहुँचाना अपराध है। हो सके तो इसे ज़िंदा छोड़ दें।';
+
+  @override
+  String get detailSchedII =>
+      'अनुसूची II. संरक्षित; इसे पकड़ना या इसका व्यापार करना कानून द्वारा नियंत्रित है। हो सके तो इसे ज़िंदा छोड़ दें।';
+
+  @override
+  String get detailNotListed =>
+      'संरक्षित सूची में नहीं। मछली पकड़ने के स्थानीय नियम फिर भी लागू होते हैं।';
+
+  @override
+  String get seeOnIucn => 'IUCN रेड लिस्ट पर देखें';
+
+  @override
+  String matchShort(int percent) {
+    return '$percent% मिलान';
+  }
 }

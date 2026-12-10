@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../core/services/archive_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'home_screen.dart' show speciesNameForRecord, statusForRecord;
@@ -29,9 +30,10 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
     );
     if (result == null || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
     if (result.reject) {
       await ArchiveService.rejectUpload(record.id, result.notes);
-      messenger.showSnackBar(const SnackBar(content: Text('Report rejected')));
+      messenger.showSnackBar(SnackBar(content: Text(l.reportRejected)));
     } else {
       await ArchiveService.verifyUpload(
         record.id,
@@ -40,7 +42,7 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
         expertConfidence: result.confidence,
       );
       messenger.showSnackBar(
-        SnackBar(content: Text('Verified as ${result.speciesName}')),
+        SnackBar(content: Text(l.verifiedAs(result.speciesName ?? ''))),
       );
     }
   }
@@ -48,8 +50,9 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Expert review')),
+      appBar: AppBar(title: Text(l.expertReview)),
       body: FutureBuilder<List<Animal>>(
         future: _species,
         builder: (context, snapshot) {
@@ -70,11 +73,10 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
                       return a.timestamp.compareTo(b.timestamp);
                     });
               if (pending.isEmpty) {
-                return const EmptyState(
+                return EmptyState(
                   icon: Icons.fact_check_outlined,
-                  title: 'Nothing to review',
-                  message:
-                      'New reports appear here until an expert confirms or corrects them.',
+                  title: l.nothingToReview,
+                  message: l.nothingToReviewBody,
                 );
               }
               return ListView.separated(
@@ -100,7 +102,7 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    speciesNameForRecord(r),
+                                    speciesNameForRecord(r, l),
                                     style: GoogleFonts.anekLatin(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w700,
@@ -110,9 +112,11 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
                                   Text(
                                     [
                                       if (r.confidence != null)
-                                        'AI ${(r.confidence! * 100).round()}%',
-                                      friendlyTime(r.timestamp),
-                                      if (r.needsVerification) 'Uncertain',
+                                        l.aiPercent(
+                                          (r.confidence! * 100).round(),
+                                        ),
+                                      friendlyTime(r.timestamp, l10n: l),
+                                      if (r.needsVerification) l.uncertain,
                                     ].join(' · '),
                                     style: GoogleFonts.anekLatin(
                                       fontSize: 14,
@@ -189,6 +193,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     final sorted = [...widget.species]
       ..sort((a, b) => a.name.compareTo(b.name));
     final r = widget.record;
@@ -211,15 +216,18 @@ class _ReviewSheetState extends State<_ReviewSheet> {
           const SizedBox(height: 12),
           Text(
             r.identifiedSpecies == null
-                ? 'The AI did not recognise this animal.'
-                : 'AI suggestion: ${speciesNameForRecord(r)} (${((r.confidence ?? 0) * 100).round()}%)',
+                ? l.aiNotRecognised
+                : l.aiSuggestion(
+                    speciesNameForRecord(r, l),
+                    ((r.confidence ?? 0) * 100).round(),
+                  ),
             style: GoogleFonts.anekLatin(fontSize: 16, color: wild.muted),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
             initialValue: _selected,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Correct species'),
+            decoration: InputDecoration(labelText: l.correctSpecies),
             items: [
               for (final a in sorted)
                 DropdownMenuItem(
@@ -236,7 +244,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
           ),
           const SizedBox(height: 16),
           Text(
-            'How sure are you? ${_confidence.round()}%',
+            l.howSure(_confidence.round()),
             style: GoogleFonts.anekLatin(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -254,9 +262,9 @@ class _ReviewSheetState extends State<_ReviewSheet> {
           TextField(
             controller: _notes,
             maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Notes',
-              hintText: 'Features you checked',
+            decoration: InputDecoration(
+              labelText: l.notes,
+              hintText: l.featuresChecked,
             ),
           ),
           const SizedBox(height: 16),
@@ -277,7 +285,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                       ),
                     );
                   },
-            child: const Text('Confirm species'),
+            child: Text(l.confirmSpecies),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -288,7 +296,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: const Text('Not a usable photo'),
+            child: Text(l.notUsablePhoto),
           ),
         ],
       ),
