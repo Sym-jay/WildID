@@ -9,6 +9,28 @@ import '../config/error_handler.dart';
 import 'password_hasher.dart';
 
 /// Result of asking the backend to send a one-time code.
+/// What went wrong, so screens can say it in the user's language.
+enum AuthProblem {
+  emailTaken,
+  lockedOut,
+  phoneNotRegistered,
+  requestNewCode,
+  smsNotSetUp,
+  failed,
+}
+
+/// An [AuthException] the screens can translate by [problem].
+class AuthFailure extends AuthException {
+  AuthFailure(
+    this.problem,
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
+
+  final AuthProblem problem;
+}
+
 class OtpRequestResult {
   const OtpRequestResult({required this.sent, this.devCode});
 
@@ -109,7 +131,7 @@ class AuthService {
         throw ValidationException('Password must be at least 8 characters');
       }
       if (_users.containsKey(email)) {
-        throw ValidationException('Email already registered');
+        throw AuthFailure(AuthProblem.emailTaken, 'Email already registered');
       }
       _users[email] = await compute(_hashInBackground, password);
       _userPhones[email] = phone.trim();
@@ -129,7 +151,8 @@ class AuthService {
     try {
       email = _normalizeEmail(email);
       if (_isLockedOut(email)) {
-        throw AuthException(
+        throw AuthFailure(
+          AuthProblem.lockedOut,
           'Too many failed attempts. Please try again later.',
         );
       }
@@ -154,7 +177,8 @@ class AuthService {
       if (attempts >= _maxLoginAttempts) {
         _loginLockout[email] = DateTime.now();
         AppLogger.logWarning('Account locked after failed login attempts');
-        throw AuthException(
+        throw AuthFailure(
+          AuthProblem.lockedOut,
           'Account locked due to too many failed attempts. Try again in 15 minutes.',
         );
       }
@@ -165,7 +189,8 @@ class AuthService {
     } catch (e, stackTrace) {
       if (e is AuthException) rethrow;
       AppLogger.logError('Login failed', e, stackTrace);
-      throw AuthException(
+      throw AuthFailure(
+        AuthProblem.failed,
         'Login failed. Please try again.',
         originalError: e,
         stackTrace: stackTrace,
@@ -192,7 +217,10 @@ class AuthService {
       throw ValidationException('Phone number is required');
     }
     if (_emailForPhone(phone) == null) {
-      throw AuthException('Phone number not registered');
+      throw AuthFailure(
+        AuthProblem.phoneNotRegistered,
+        'Phone number not registered',
+      );
     }
 
     final body = await _postJson('/api/auth/otp/request', {'phone': phone});
@@ -216,12 +244,15 @@ class AuthService {
     }
     final email = _emailForPhone(phone);
     if (email == null) {
-      throw AuthException('Phone number not registered');
+      throw AuthFailure(
+        AuthProblem.phoneNotRegistered,
+        'Phone number not registered',
+      );
     }
 
     final token = _otpTokens[normalizePhone(phone)];
     if (token == null) {
-      throw AuthException('Request a new code first');
+      throw AuthFailure(AuthProblem.requestNewCode, 'Request a new code first');
     }
 
     final body = await _postJson(
@@ -254,7 +285,8 @@ class AuthService {
     Set<int> allowStatuses = const {},
   }) async {
     if (_apiKey.isEmpty) {
-      throw AuthException(
+      throw AuthFailure(
+        AuthProblem.smsNotSetUp,
         'OTP login is not configured in this build (missing ZSI_API_KEY).',
       );
     }
@@ -263,10 +295,7 @@ class AuthService {
       response = await http
           .post(
             Uri.parse('$_apiBaseUrl$path'),
-            headers: {
-              'Content-Type': 'application/json',
-              'X-API-Key': _apiKey,
-            },
+            headers: {'Content-Type': 'application/json', 'X-API-Key': _apiKey},
             body: json.encode(payload),
           )
           .timeout(const Duration(seconds: 15));

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 
@@ -17,9 +18,9 @@ class SpeciesDetailScreen extends StatelessWidget {
         uri != null &&
         await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the IUCN Red List page.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.couldNotOpenIucn)));
     }
   }
 
@@ -27,12 +28,11 @@ class SpeciesDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
     final status = ProtectionStatusX.fromSchedule(animal.schedule);
+    final l = context.l10n;
     final advice = switch (status) {
-      ProtectionStatus.scheduleI =>
-        'Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can.',
-      ProtectionStatus.scheduleII =>
-        'Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can.',
-      _ => 'Not on the protected list. Local fishing rules still apply.',
+      ProtectionStatus.scheduleI => l.detailSchedI,
+      ProtectionStatus.scheduleII => l.detailSchedII,
+      _ => l.detailNotListed,
     };
     final showScientific =
         animal.scientificName.toLowerCase() != animal.name.toLowerCase();
@@ -84,8 +84,8 @@ class SpeciesDetailScreen extends StatelessWidget {
               children: [
                 Text(
                   status == ProtectionStatus.notListed
-                      ? 'NOT LISTED'
-                      : 'PROTECTED',
+                      ? l.notListedEyebrow
+                      : l.protectedBadge,
                   style: GoogleFonts.anekLatin(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -119,7 +119,7 @@ class SpeciesDetailScreen extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () => _openIucn(context),
               icon: const Icon(Icons.open_in_new),
-              label: const Text('See it on the IUCN Red List'),
+              label: Text(l.seeOnIucn),
             ),
           ],
         ],

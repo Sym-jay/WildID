@@ -3,11 +3,11 @@
 WildID's Malayalam, Tamil and Hindi text was drafted without a native speaker and has **not been reviewed**. Please check it before a release reaches fishers.
 
 - Edit the `.arb` files in `Frontend/ZSI_Frontend/lib/l10n/` (one per language), then run `flutter gen-l10n` or any `flutter` build.
-- Keep `{n}` and `{percent}` exactly as they are; a line break inside a headline is written `\n`.
+- Keep words in braces, like `{n}`, `{percent}` or `{species}`, exactly as they are; a line break inside a headline is written `\n`.
 - Headlines shrink to fit the screen, but shorter is better. Check changes on a phone: `npx playwright test tests/languages.spec.ts` in `e2e/` saves screenshots of each language.
 - After review, remove the notice shown in the language picker (`draftTranslation`).
 
-## 1. Legal advice on the result screen (check first)
+## 1. Legal advice on the result and species screens (check first)
 
 These tell a fisher what the law says. A mistake here could get someone fined, or a protected animal kept. Check them against the Wildlife (Protection) Act wording ZSI uses in each language.
 
@@ -26,6 +26,10 @@ These tell a fisher what the law says. A mistake here could get someone fined, o
 | `notListedHeadline` | NOT ON THE / PROTECTED LIST. | സംരക്ഷിത / പട്ടികയിലില്ല. | பாதுகாப்புப் / பட்டியலில் இல்லை. | संरक्षित सूची / में नहीं। |
 | `notListedBody` | This species is not in WildID's protected list. Local fishing rules still apply. | ഈ ഇനം WildID-ന്റെ സംരക്ഷിത പട്ടികയിലില്ല. പ്രാദേശിക മത്സ്യബന്ധന നിയമങ്ങൾ ഇപ്പോഴും ബാധകമാണ്. | இந்த இனம் WildID-இன் பாதுகாப்புப் பட்டியலில் இல்லை. உள்ளூர் மீன்பிடி விதிகள் இன்னும் பொருந்தும். | यह प्रजाति WildID की संरक्षित सूची में नहीं है। मछली पकड़ने के स्थानीय नियम फिर भी लागू होते हैं। |
 | `listedUnderAct` | Listed under India's Wildlife (Protection) Act, 1972. | 1972-ലെ ഇന്ത്യൻ വന്യജീവി (സംരക്ഷണ) നിയമപ്രകാരം പട്ടികപ്പെടുത്തിയത്. | இந்திய வனவிலங்கு (பாதுகாப்பு) சட்டம், 1972-இன் கீழ் பட்டியலிடப்பட்டது. | भारत के वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत सूचीबद्ध। |
+| `protectedBadge` | PROTECTED | സംരക്ഷിതം | பாதுகாக்கப்பட்டது | संरक्षित |
+| `detailSchedI` | Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can. | ഷെഡ്യൂൾ I. ഇതിനെ പിടിക്കുന്നതും കൈവശം വയ്ക്കുന്നതും വിൽക്കുന്നതും ഉപദ്രവിക്കുന്നതും കുറ്റകരമാണ്. കഴിയുമെങ്കിൽ ജീവനോടെ തിരികെ വിടുക. | அட்டவணை I. இதைப் பிடிப்பது, வைத்திருப்பது, விற்பது அல்லது துன்புறுத்துவது குற்றமாகும். முடிந்தால் உயிருடன் விடுவியுங்கள். | अनुसूची I. इसे पकड़ना, रखना, बेचना या नुकसान पहुँचाना अपराध है। हो सके तो इसे ज़िंदा छोड़ दें। |
+| `detailSchedII` | Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can. | ഷെഡ്യൂൾ II. സംരക്ഷിതം; ഇതിനെ പിടിക്കുന്നതും വ്യാപാരം ചെയ്യുന്നതും നിയമം നിയന്ത്രിക്കുന്നു. കഴിയുമെങ്കിൽ ജീവനോടെ തിരികെ വിടുക. | அட்டவணை II. பாதுகாக்கப்பட்டது; இதைப் பிடிப்பதும் வணிகம் செய்வதும் சட்டத்தால் கட்டுப்படுத்தப்படுகிறது. முடிந்தால் உயிருடன் விடுவியுங்கள். | अनुसूची II. संरक्षित; इसे पकड़ना या इसका व्यापार करना कानून द्वारा नियंत्रित है। हो सके तो इसे ज़िंदा छोड़ दें। |
+| `detailNotListed` | Not on the protected list. Local fishing rules still apply. | സംരക്ഷിത പട്ടികയിലില്ല. പ്രാദേശിക മത്സ്യബന്ധന നിയമങ്ങൾ ഇപ്പോഴും ബാധകമാണ്. | பாதுகாப்புப் பட்டியலில் இல்லை. உள்ளூர் மீன்பிடி விதிகள் இன்னும் பொருந்தும். | संरक्षित सूची में नहीं। मछली पकड़ने के स्थानीय नियम फिर भी लागू होते हैं। |
 
 ## 2. Everything else
 
@@ -162,3 +166,84 @@ These tell a fisher what the law says. A mistake here could get someone fined, o
 | `language` | Language | ഭാഷ | மொழி | भाषा |
 | `languagePhone` | Phone's language | ഫോണിന്റെ ഭാഷ | தொலைபேசியின் மொழி | फ़ोन की भाषा |
 | `draftTranslation` | This translation is still being checked. If in doubt, read the English. | ഈ വിവർത്തനം പരിശോധിച്ചുകൊണ്ടിരിക്കുന്നു. സംശയമുണ്ടെങ്കിൽ ഇംഗ്ലീഷ് നോക്കുക. | இந்த மொழிபெயர்ப்பு சரிபார்க்கப்பட்டு வருகிறது. சந்தேகம் இருந்தால் ஆங்கிலத்தைப் பாருங்கள். | यह अनुवाद अभी जाँचा जा रहा है। संदेह हो तो अंग्रेज़ी देखें। |
+| `historyTitle` | Your reports | നിങ്ങളുടെ റിപ്പോർട്ടുകൾ | உங்கள் அறிக்கைகள் | आपकी रिपोर्टें |
+| `exportCsv` | Export as CSV | CSV ആയി പങ്കിടുക | CSV ஆகப் பகிர் | CSV के रूप में भेजें |
+| `nothingToExport` | Nothing to export yet. | പങ്കിടാൻ ഇതുവരെ ഒന്നുമില്ല. | பகிர இன்னும் எதுவும் இல்லை. | भेजने के लिए अभी कुछ नहीं है। |
+| `exportFailed` | Could not export. Try again. | പങ്കിടാനായില്ല. വീണ്ടും ശ്രമിക്കുക. | பகிர முடியவில்லை. மீண்டும் முயலுங்கள். | भेजा नहीं जा सका। फिर से कोशिश करें। |
+| `filterAll` | All {count} | എല്ലാം {count} | அனைத்தும் {count} | सभी {count} |
+| `filterProtected` | Protected | സംരക്ഷിതം | பாதுகாக்கப்பட்டவை | संरक्षित |
+| `filterNeedsReview` | Needs review | പരിശോധിക്കാനുള്ളവ | சரிபார்க்க வேண்டியவை | जाँच बाकी |
+| `filterVerified` | Verified | സ്ഥിരീകരിച്ചവ | உறுதியானவை | सत्यापित |
+| `noReportsYet` | No reports yet | ഇതുവരെ റിപ്പോർട്ടുകളില്ല | இன்னும் அறிக்கைகள் இல்லை | अभी कोई रिपोर्ट नहीं |
+| `noReportsYetBody` | Take a photo on the Identify tab. Every check is saved here. | തിരിച്ചറിയുക ടാബിൽ ഒരു ഫോട്ടോ എടുക്കുക. ഓരോ പരിശോധനയും ഇവിടെ സംരക്ഷിക്കപ്പെടും. | அடையாளம் தாவலில் ஒரு புகைப்படம் எடுங்கள். ஒவ்வொரு சரிபார்ப்பும் இங்கே சேமிக்கப்படும். | पहचानें टैब पर फ़ोटो लें। हर जाँच यहाँ सहेजी जाती है। |
+| `nothingHere` | Nothing here | ഇവിടെ ഒന്നുമില്ല | இங்கே எதுவும் இல்லை | यहाँ कुछ नहीं |
+| `noFilterMatch` | No reports match this filter. | ഈ തിരഞ്ഞെടുപ്പിൽ റിപ്പോർട്ടുകളില്ല. | இந்த வடிகட்டியில் அறிக்கைகள் இல்லை. | इस फ़िल्टर में कोई रिपोर्ट नहीं। |
+| `deleteReportQuestion` | Delete this report? | ഈ റിപ്പോർട്ട് നീക്കം ചെയ്യണോ? | இந்த அறிக்கையை நீக்கவா? | यह रिपोर्ट हटाएँ? |
+| `deleteReportBody` | The photo and details are removed from this phone. This cannot be undone. | ഫോട്ടോയും വിവരങ്ങളും ഈ ഫോണിൽ നിന്ന് നീക്കം ചെയ്യും. ഇത് തിരികെ എടുക്കാനാവില്ല. | புகைப்படமும் விவரங்களும் இந்தத் தொலைபேசியிலிருந்து நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது. | फ़ोटो और विवरण इस फ़ोन से हट जाएँगे। इसे वापस नहीं लाया जा सकता। |
+| `delete` | Delete | നീക്കം ചെയ്യുക | நீக்கு | हटाएँ |
+| `reportDeleted` | Report deleted | റിപ്പോർട്ട് നീക്കം ചെയ്തു | அறிக்கை நீக்கப்பட்டது | रिपोर्ट हटा दी गई |
+| `noLocationSaved` | No location saved | സ്ഥലം സംരക്ഷിച്ചിട്ടില്ല | இருப்பிடம் சேமிக்கப்படவில்லை | स्थान सहेजा नहीं गया |
+| `depthMetres` | {depth} m deep | {depth} മീ. ആഴം | {depth} மீ. ஆழம் | {depth} मी. गहरा |
+| `verifiedByExpert` | Verified by an expert | വിദഗ്ധൻ സ്ഥിരീകരിച്ചു | நிபுணர் உறுதிசெய்தார் | विशेषज्ञ ने पुष्टि की |
+| `verifiedByExpertNotes` | Verified by an expert: {notes} | വിദഗ്ധൻ സ്ഥിരീകരിച്ചു: {notes} | நிபுணர் உறுதிசெய்தார்: {notes} | विशेषज्ञ ने पुष्टि की: {notes} |
+| `rejectedByExpert` | Rejected by an expert | വിദഗ്ധൻ തള്ളി | நிபுணர் நிராகரித்தார் | विशेषज्ञ ने अस्वीकार किया |
+| `waitingForReview` | Waiting for expert review | വിദഗ്ധ പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു | நிபுணர் சரிபார்ப்புக்குக் காத்திருக்கிறது | विशेषज्ञ जाँच की प्रतीक्षा में |
+| `notReviewedYet` | Not reviewed yet | ഇതുവരെ പരിശോധിച്ചിട്ടില്ല | இன்னும் சரிபார்க்கப்படவில்லை | अभी जाँच नहीं हुई |
+| `editDetails` | Edit details | വിവരങ്ങൾ തിരുത്തുക | விவரங்களைத் திருத்து | विवरण बदलें |
+| `aboutSpeciesButton` | About this species | ഈ ഇനത്തെക്കുറിച്ച് | இந்த இனத்தைப் பற்றி | इस प्रजाति के बारे में |
+| `deleteReport` | Delete report | റിപ്പോർട്ട് നീക്കം ചെയ്യുക | அறிக்கையை நீக்கு | रिपोर्ट हटाएँ |
+| `registerIntro` | Your phone number lets WildID text you when an expert checks your report. | ഒരു വിദഗ്ധൻ നിങ്ങളുടെ റിപ്പോർട്ട് പരിശോധിക്കുമ്പോൾ WildID നിങ്ങൾക്ക് SMS അയയ്ക്കാൻ ഫോൺ നമ്പർ സഹായിക്കും. | நிபுணர் உங்கள் அறிக்கையைச் சரிபார்க்கும்போது WildID உங்களுக்கு SMS அனுப்ப உங்கள் தொலைபேசி எண் உதவும். | विशेषज्ञ के आपकी रिपोर्ट जाँचने पर WildID आपको SMS भेज सके, इसके लिए फ़ोन नंबर चाहिए। |
+| `accountCreated` | Account created. Welcome to WildID. | അക്കൗണ്ട് ഉണ്ടാക്കി. WildID-ലേക്ക് സ്വാഗതം. | கணக்கு உருவாக்கப்பட்டது. WildID-க்கு வரவேற்கிறோம். | खाता बन गया। WildID में आपका स्वागत है। |
+| `mobileNumber` | Mobile number | മൊബൈൽ നമ്പർ | கைபேசி எண் | मोबाइल नंबर |
+| `enterMobile` | Enter your mobile number | നിങ്ങളുടെ മൊബൈൽ നമ്പർ നൽകുക | உங்கள் கைபேசி எண்ணை உள்ளிடுங்கள் | अपना मोबाइल नंबर लिखें |
+| `enterIndianMobile` | Enter a 10-digit Indian mobile number | 10 അക്ക ഇന്ത്യൻ മൊബൈൽ നമ്പർ നൽകുക | 10 இலக்க இந்திய கைபேசி எண்ணை உள்ளிடுங்கள் | 10 अंकों का भारतीय मोबाइल नंबर लिखें |
+| `passwordHelper` | At least 8 characters | കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ | குறைந்தது 8 எழுத்துகள் | कम से कम 8 अक्षर |
+| `choosePassword` | Choose a password | ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക | கடவுச்சொல்லைத் தேர்ந்தெடுங்கள் | पासवर्ड चुनें |
+| `passwordTooShort` | Use at least 8 characters | കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക | குறைந்தது 8 எழுத்துகளைப் பயன்படுத்துங்கள் | कम से कम 8 अक्षर रखें |
+| `repeatPassword` | Repeat password | പാസ്‌വേഡ് വീണ്ടും നൽകുക | மீண்டும் கடவுச்சொல் | पासवर्ड दोबारा लिखें |
+| `passwordsDontMatch` | The passwords do not match | പാസ്‌വേഡുകൾ ഒന്നല്ല | கடவுச்சொற்கள் பொருந்தவில்லை | दोनों पासवर्ड एक जैसे नहीं हैं |
+| `creatingAccount` | Creating account… | അക്കൗണ്ട് ഉണ്ടാക്കുന്നു… | கணக்கு உருவாக்கப்படுகிறது… | खाता बन रहा है… |
+| `haveAccount` | I already have an account | എനിക്ക് ഇതിനകം അക്കൗണ്ട് ഉണ്ട് | எனக்கு ஏற்கெனவே கணக்கு உள்ளது | मेरा खाता पहले से है |
+| `smsSignInTitle` | Sign in by SMS | SMS വഴി സൈൻ ഇൻ | SMS மூலம் உள்நுழை | SMS से साइन इन |
+| `smsSignInIntro` | Use the mobile number on your WildID account. We text you a one-time code. | നിങ്ങളുടെ WildID അക്കൗണ്ടിലെ മൊബൈൽ നമ്പർ ഉപയോഗിക്കുക. ഒറ്റത്തവണ കോഡ് SMS ആയി അയയ്ക്കും. | உங்கள் WildID கணக்கில் உள்ள கைபேசி எண்ணைப் பயன்படுத்துங்கள். ஒருமுறைக் குறியீட்டை SMS மூலம் அனுப்புவோம். | अपने WildID खाते वाला मोबाइल नंबर डालें। हम SMS से एक बार का कोड भेजेंगे। |
+| `codeSent` | We sent a 6-digit code by SMS. It works for 5 minutes. | 6 അക്ക കോഡ് SMS ആയി അയച്ചു. ഇത് 5 മിനിറ്റ് മാത്രം പ്രവർത്തിക്കും. | 6 இலக்கக் குறியீட்டை SMS மூலம் அனுப்பினோம். இது 5 நிமிடங்களுக்கு மட்டுமே செல்லும். | हमने SMS से 6 अंकों का कोड भेजा है। यह 5 मिनट तक चलेगा। |
+| `testServerCode` | Test server code: {code} | ടെസ്റ്റ് സെർവർ കോഡ്: {code} | சோதனை சர்வர் குறியீடு: {code} | टेस्ट सर्वर कोड: {code} |
+| `codeNotSent` | Could not send the code. Try again. | കോഡ് അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക. | குறியீட்டை அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள். | कोड नहीं भेजा जा सका। फिर से कोशिश करें। |
+| `enterSixDigitCode` | Enter the 6-digit code from the SMS. | SMS-ലെ 6 അക്ക കോഡ് നൽകുക. | SMS-இல் உள்ள 6 இலக்கக் குறியீட்டை உள்ளிடுங்கள். | SMS में आया 6 अंकों का कोड लिखें। |
+| `wrongCode` | That code is not right. Check the SMS and try again. | ആ കോഡ് ശരിയല്ല. SMS പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. | அந்தக் குறியீடு சரியில்லை. SMS-ஐச் சரிபார்த்து மீண்டும் முயலுங்கள். | यह कोड सही नहीं है। SMS देखकर फिर से कोशिश करें। |
+| `sixDigitCode` | 6-digit code | 6 അക്ക കോഡ് | 6 இலக்கக் குறியீடு | 6 अंकों का कोड |
+| `pleaseWait` | Please wait… | കാത്തിരിക്കുക… | காத்திருங்கள்… | कृपया रुकें… |
+| `sendCode` | Send code | കോഡ് അയയ്ക്കുക | குறியீட்டை அனுப்பு | कोड भेजें |
+| `differentNumber` | Use a different number | മറ്റൊരു നമ്പർ ഉപയോഗിക്കുക | வேறு எண்ணைப் பயன்படுத்து | दूसरा नंबर डालें |
+| `authEmailTaken` | An account with this email already exists. Sign in instead. | ഈ ഇമെയിലിൽ ഒരു അക്കൗണ്ട് ഇതിനകം ഉണ്ട്. പകരം സൈൻ ഇൻ ചെയ്യുക. | இந்த மின்னஞ்சலுடன் ஏற்கெனவே ஒரு கணக்கு உள்ளது. அதற்குப் பதிலாக உள்நுழையுங்கள். | इस ईमेल से खाता पहले से बना है। उसी से साइन इन करें। |
+| `authLockedOut` | Too many wrong tries. Wait 15 minutes, then try again. | തെറ്റായ ശ്രമങ്ങൾ കൂടുതലായി. 15 മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക. | தவறான முயற்சிகள் அதிகம். 15 நிமிடங்கள் கழித்து மீண்டும் முயலுங்கள். | बहुत बार गलत कोशिश हुई। 15 मिनट बाद फिर से कोशिश करें। |
+| `authPhoneNotRegistered` | No account on this phone uses that number. Create an account first. | ഈ ഫോണിലെ ഒരു അക്കൗണ്ടിലും ആ നമ്പറില്ല. ആദ്യം അക്കൗണ്ട് ഉണ്ടാക്കുക. | இந்தத் தொலைபேசியில் உள்ள எந்தக் கணக்கிலும் அந்த எண் இல்லை. முதலில் கணக்கை உருவாக்குங்கள். | इस फ़ोन के किसी खाते में यह नंबर नहीं है। पहले खाता बनाएँ। |
+| `authRequestNewCode` | Send a new code first. | ആദ്യം പുതിയ കോഡ് അയയ്ക്കുക. | முதலில் புதிய குறியீட்டை அனுப்புங்கள். | पहले नया कोड भेजें। |
+| `authSmsNotSetUp` | SMS sign-in is not set up in this version of the app. | ആപ്പിന്റെ ഈ പതിപ്പിൽ SMS സൈൻ ഇൻ ലഭ്യമല്ല. | செயலியின் இந்தப் பதிப்பில் SMS உள்நுழைவு அமைக்கப்படவில்லை. | ऐप के इस संस्करण में SMS से साइन इन चालू नहीं है। |
+| `authFailed` | That did not work. Try again. | അത് നടന്നില്ല. വീണ്ടും ശ്രമിക്കുക. | அது வேலை செய்யவில்லை. மீண்டும் முயலுங்கள். | यह नहीं हो पाया। फिर से कोशिश करें। |
+| `expertReview` | Expert review | വിദഗ്ധ പരിശോധന | நிபுணர் சரிபார்ப்பு | विशेषज्ञ जाँच |
+| `reportRejected` | Report rejected | റിപ്പോർട്ട് തള്ളി | அறிக்கை நிராகரிக்கப்பட்டது | रिपोर्ट अस्वीकार की गई |
+| `verifiedAs` | Verified as {species} | {species} ആയി സ്ഥിരീകരിച്ചു | {species} என உறுதிசெய்யப்பட்டது | {species} के रूप में पुष्टि हुई |
+| `nothingToReview` | Nothing to review | പരിശോധിക്കാൻ ഒന്നുമില്ല | சரிபார்க்க எதுவும் இல்லை | जाँचने को कुछ नहीं |
+| `nothingToReviewBody` | New reports appear here until an expert confirms or corrects them. | ഒരു വിദഗ്ധൻ സ്ഥിരീകരിക്കുകയോ തിരുത്തുകയോ ചെയ്യുന്നതുവരെ പുതിയ റിപ്പോർട്ടുകൾ ഇവിടെ കാണാം. | நிபுணர் உறுதிசெய்யும் வரை அல்லது திருத்தும் வரை புதிய அறிக்கைகள் இங்கே தோன்றும். | जब तक विशेषज्ञ पुष्टि या सुधार न करे, नई रिपोर्टें यहाँ दिखती हैं। |
+| `aiPercent` | AI {percent}% | AI {percent}% | AI {percent}% | AI {percent}% |
+| `uncertain` | Uncertain | ഉറപ്പില്ല | உறுதியில்லை | अनिश्चित |
+| `aiNotRecognised` | The AI did not recognise this animal. | AI-ക്ക് ഈ ജീവിയെ തിരിച്ചറിയാനായില്ല. | AI இந்த விலங்கை அடையாளம் காணவில்லை. | AI इस जीव को नहीं पहचान पाया। |
+| `aiSuggestion` | AI suggestion: {species} ({percent}%) | AI നിർദ്ദേശം: {species} ({percent}%) | AI பரிந்துரை: {species} ({percent}%) | AI का सुझाव: {species} ({percent}%) |
+| `correctSpecies` | Correct species | ശരിയായ ഇനം | சரியான இனம் | सही प्रजाति |
+| `howSure` | How sure are you? {percent}% | നിങ്ങൾക്ക് എത്ര ഉറപ്പുണ്ട്? {percent}% | நீங்கள் எவ்வளவு உறுதியாக இருக்கிறீர்கள்? {percent}% | आप कितने पक्के हैं? {percent}% |
+| `featuresChecked` | Features you checked | നിങ്ങൾ പരിശോധിച്ച സവിശേഷതകൾ | நீங்கள் சரிபார்த்த அம்சங்கள் | आपने कौन-सी पहचान देखी |
+| `confirmSpecies` | Confirm species | ഇനം സ്ഥിരീകരിക്കുക | இனத்தை உறுதிசெய் | प्रजाति की पुष्टि करें |
+| `notUsablePhoto` | Not a usable photo | ഉപയോഗിക്കാവുന്ന ഫോട്ടോ അല്ല | பயன்படுத்தக்கூடிய புகைப்படம் அல்ல | यह फ़ोटो काम का नहीं |
+| `protectedSpecies` | Protected species | സംരക്ഷിത ഇനങ്ങൾ | பாதுகாக்கப்பட்ட இனங்கள் | संरक्षित प्रजातियाँ |
+| `couldNotLoadSpecies` | Could not load species | ഇനങ്ങൾ ലോഡ് ചെയ്യാനായില്ല | இனங்களை ஏற்ற முடியவில்லை | प्रजातियाँ लोड नहीं हुईं |
+| `restartApp` | Restart the app. If this keeps happening, reinstall it. | ആപ്പ് വീണ്ടും തുറക്കുക. ഇത് തുടർന്നാൽ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക. | செயலியை மீண்டும் தொடங்குங்கள். இது தொடர்ந்தால் மீண்டும் நிறுவுங்கள். | ऐप दोबारा खोलें। ऐसा होता रहे तो इसे फिर से इंस्टॉल करें। |
+| `searchHint` | Search by common or scientific name | ഇനത്തിന്റെ പേര് തിരയുക | இனத்தின் பெயரைத் தேடுங்கள் | आम या वैज्ञानिक नाम से खोजें |
+| `clearSearch` | Clear search | തിരച്ചിൽ മായ്ക്കുക | தேடலை அழி | खोज साफ़ करें |
+| `scheduleICount` | Schedule I · {count} | ഷെഡ്യൂൾ I · {count} | அட்டவணை I · {count} | अनुसूची I · {count} |
+| `scheduleIICount` | Schedule II · {count} | ഷെഡ്യൂൾ II · {count} | அட்டவணை II · {count} | अनुसूची II · {count} |
+| `noSpeciesMatch` | No species match "{query}" | "{query}" എന്നതിന് ഇനങ്ങളില്ല | "{query}" உடன் பொருந்தும் இனம் இல்லை | "{query}" से कोई प्रजाति नहीं मिली |
+| `tryShorterName` | Try a shorter name, or the scientific name. | ചെറിയ പേരോ ശാസ്ത്രീയ നാമമോ ശ്രമിക്കുക. | சிறிய பெயர் அல்லது அறிவியல் பெயரை முயலுங்கள். | छोटा नाम या वैज्ञानिक नाम आज़माएँ। |
+| `couldNotOpenIucn` | Could not open the IUCN Red List page. | IUCN റെഡ് ലിസ്റ്റ് പേജ് തുറക്കാനായില്ല. | IUCN சிவப்புப் பட்டியல் பக்கத்தைத் திறக்க முடியவில்லை. | IUCN रेड लिस्ट का पेज नहीं खुला। |
+| `seeOnIucn` | See it on the IUCN Red List | IUCN റെഡ് ലിസ്റ്റിൽ കാണുക | IUCN சிவப்புப் பட்டியலில் பார் | IUCN रेड लिस्ट पर देखें |
+| `matchShort` | {percent}% match | {percent}% പൊരുത്തം | {percent}% பொருத்தம் | {percent}% मिलान |

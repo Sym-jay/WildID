@@ -33,9 +33,10 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
   API keys.
 
 ### Added
-- Malayalam, Tamil and Hindi for sign-in, identification, the verdict, report details and
-  Profile, with a language picker; Anek fonts for those scripts are bundled. Drafts awaiting
-  native review: [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
+- Malayalam, Tamil and Hindi for every screen except Help and About, with a language picker,
+  including sign-in errors; Anek fonts for those scripts are bundled. Species names and
+  descriptions stay in English. Drafts awaiting native review:
+  [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 - Offline identification on the phone (ONNX Runtime) when there is no connection. The model is
   exported with `export_onnx.py`; builds without one work as before.
 - Tests: Playwright phone-size tests for the web build, Patrol native Android test, backend

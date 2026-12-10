@@ -210,5 +210,177 @@
   "copied": "Copied",
   "language": "Language",
   "languagePhone": "Phone's language",
-  "draftTranslation": "This translation is still being checked. If in doubt, read the English."
+  "draftTranslation": "This translation is still being checked. If in doubt, read the English.",
+  "historyTitle": "Your reports",
+  "exportCsv": "Export as CSV",
+  "nothingToExport": "Nothing to export yet.",
+  "exportFailed": "Could not export. Try again.",
+  "filterAll": "All {count}",
+  "@filterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterProtected": "Protected",
+  "filterNeedsReview": "Needs review",
+  "filterVerified": "Verified",
+  "noReportsYet": "No reports yet",
+  "noReportsYetBody": "Take a photo on the Identify tab. Every check is saved here.",
+  "nothingHere": "Nothing here",
+  "noFilterMatch": "No reports match this filter.",
+  "deleteReportQuestion": "Delete this report?",
+  "deleteReportBody": "The photo and details are removed from this phone. This cannot be undone.",
+  "delete": "Delete",
+  "reportDeleted": "Report deleted",
+  "noLocationSaved": "No location saved",
+  "depthMetres": "{depth} m deep",
+  "@depthMetres": {
+    "placeholders": {
+      "depth": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedByExpert": "Verified by an expert",
+  "verifiedByExpertNotes": "Verified by an expert: {notes}",
+  "@verifiedByExpertNotes": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectedByExpert": "Rejected by an expert",
+  "waitingForReview": "Waiting for expert review",
+  "notReviewedYet": "Not reviewed yet",
+  "editDetails": "Edit details",
+  "aboutSpeciesButton": "About this species",
+  "deleteReport": "Delete report",
+  "registerIntro": "Your phone number lets WildID text you when an expert checks your report.",
+  "accountCreated": "Account created. Welcome to WildID.",
+  "mobileNumber": "Mobile number",
+  "enterMobile": "Enter your mobile number",
+  "enterIndianMobile": "Enter a 10-digit Indian mobile number",
+  "passwordHelper": "At least 8 characters",
+  "choosePassword": "Choose a password",
+  "passwordTooShort": "Use at least 8 characters",
+  "repeatPassword": "Repeat password",
+  "passwordsDontMatch": "The passwords do not match",
+  "creatingAccount": "Creating account…",
+  "haveAccount": "I already have an account",
+  "smsSignInTitle": "Sign in by SMS",
+  "smsSignInIntro": "Use the mobile number on your WildID account. We text you a one-time code.",
+  "codeSent": "We sent a 6-digit code by SMS. It works for 5 minutes.",
+  "testServerCode": "Test server code: {code}",
+  "@testServerCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNotSent": "Could not send the code. Try again.",
+  "enterSixDigitCode": "Enter the 6-digit code from the SMS.",
+  "wrongCode": "That code is not right. Check the SMS and try again.",
+  "sixDigitCode": "6-digit code",
+  "pleaseWait": "Please wait…",
+  "sendCode": "Send code",
+  "differentNumber": "Use a different number",
+  "authEmailTaken": "An account with this email already exists. Sign in instead.",
+  "authLockedOut": "Too many wrong tries. Wait 15 minutes, then try again.",
+  "authPhoneNotRegistered": "No account on this phone uses that number. Create an account first.",
+  "authRequestNewCode": "Send a new code first.",
+  "authSmsNotSetUp": "SMS sign-in is not set up in this version of the app.",
+  "authFailed": "That did not work. Try again.",
+  "expertReview": "Expert review",
+  "reportRejected": "Report rejected",
+  "verifiedAs": "Verified as {species}",
+  "@verifiedAs": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToReview": "Nothing to review",
+  "nothingToReviewBody": "New reports appear here until an expert confirms or corrects them.",
+  "aiPercent": "AI {percent}%",
+  "@aiPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertain": "Uncertain",
+  "aiNotRecognised": "The AI did not recognise this animal.",
+  "aiSuggestion": "AI suggestion: {species} ({percent}%)",
+  "@aiSuggestion": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "correctSpecies": "Correct species",
+  "howSure": "How sure are you? {percent}%",
+  "@howSure": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "featuresChecked": "Features you checked",
+  "confirmSpecies": "Confirm species",
+  "notUsablePhoto": "Not a usable photo",
+  "protectedSpecies": "Protected species",
+  "couldNotLoadSpecies": "Could not load species",
+  "restartApp": "Restart the app. If this keeps happening, reinstall it.",
+  "searchHint": "Search by common or scientific name",
+  "clearSearch": "Clear search",
+  "scheduleICount": "Schedule I · {count}",
+  "@scheduleICount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleIICount": "Schedule II · {count}",
+  "@scheduleIICount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noSpeciesMatch": "No species match \"{query}\"",
+  "@noSpeciesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "tryShorterName": "Try a shorter name, or the scientific name.",
+  "couldNotOpenIucn": "Could not open the IUCN Red List page.",
+  "protectedBadge": "PROTECTED",
+  "detailSchedI": "Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can.",
+  "detailSchedII": "Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can.",
+  "detailNotListed": "Not on the protected list. Local fishing rules still apply.",
+  "seeOnIucn": "See it on the IUCN Red List",
+  "matchShort": "{percent}% match",
+  "@matchShort": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -467,4 +467,298 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get draftTranslation =>
       'This translation is still being checked. If in doubt, read the English.';
+
+  @override
+  String get historyTitle => 'Your reports';
+
+  @override
+  String get exportCsv => 'Export as CSV';
+
+  @override
+  String get nothingToExport => 'Nothing to export yet.';
+
+  @override
+  String get exportFailed => 'Could not export. Try again.';
+
+  @override
+  String filterAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String get filterProtected => 'Protected';
+
+  @override
+  String get filterNeedsReview => 'Needs review';
+
+  @override
+  String get filterVerified => 'Verified';
+
+  @override
+  String get noReportsYet => 'No reports yet';
+
+  @override
+  String get noReportsYetBody =>
+      'Take a photo on the Identify tab. Every check is saved here.';
+
+  @override
+  String get nothingHere => 'Nothing here';
+
+  @override
+  String get noFilterMatch => 'No reports match this filter.';
+
+  @override
+  String get deleteReportQuestion => 'Delete this report?';
+
+  @override
+  String get deleteReportBody =>
+      'The photo and details are removed from this phone. This cannot be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get reportDeleted => 'Report deleted';
+
+  @override
+  String get noLocationSaved => 'No location saved';
+
+  @override
+  String depthMetres(String depth) {
+    return '$depth m deep';
+  }
+
+  @override
+  String get verifiedByExpert => 'Verified by an expert';
+
+  @override
+  String verifiedByExpertNotes(String notes) {
+    return 'Verified by an expert: $notes';
+  }
+
+  @override
+  String get rejectedByExpert => 'Rejected by an expert';
+
+  @override
+  String get waitingForReview => 'Waiting for expert review';
+
+  @override
+  String get notReviewedYet => 'Not reviewed yet';
+
+  @override
+  String get editDetails => 'Edit details';
+
+  @override
+  String get aboutSpeciesButton => 'About this species';
+
+  @override
+  String get deleteReport => 'Delete report';
+
+  @override
+  String get registerIntro =>
+      'Your phone number lets WildID text you when an expert checks your report.';
+
+  @override
+  String get accountCreated => 'Account created. Welcome to WildID.';
+
+  @override
+  String get mobileNumber => 'Mobile number';
+
+  @override
+  String get enterMobile => 'Enter your mobile number';
+
+  @override
+  String get enterIndianMobile => 'Enter a 10-digit Indian mobile number';
+
+  @override
+  String get passwordHelper => 'At least 8 characters';
+
+  @override
+  String get choosePassword => 'Choose a password';
+
+  @override
+  String get passwordTooShort => 'Use at least 8 characters';
+
+  @override
+  String get repeatPassword => 'Repeat password';
+
+  @override
+  String get passwordsDontMatch => 'The passwords do not match';
+
+  @override
+  String get creatingAccount => 'Creating account…';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String get smsSignInTitle => 'Sign in by SMS';
+
+  @override
+  String get smsSignInIntro =>
+      'Use the mobile number on your WildID account. We text you a one-time code.';
+
+  @override
+  String get codeSent =>
+      'We sent a 6-digit code by SMS. It works for 5 minutes.';
+
+  @override
+  String testServerCode(String code) {
+    return 'Test server code: $code';
+  }
+
+  @override
+  String get codeNotSent => 'Could not send the code. Try again.';
+
+  @override
+  String get enterSixDigitCode => 'Enter the 6-digit code from the SMS.';
+
+  @override
+  String get wrongCode =>
+      'That code is not right. Check the SMS and try again.';
+
+  @override
+  String get sixDigitCode => '6-digit code';
+
+  @override
+  String get pleaseWait => 'Please wait…';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get differentNumber => 'Use a different number';
+
+  @override
+  String get authEmailTaken =>
+      'An account with this email already exists. Sign in instead.';
+
+  @override
+  String get authLockedOut =>
+      'Too many wrong tries. Wait 15 minutes, then try again.';
+
+  @override
+  String get authPhoneNotRegistered =>
+      'No account on this phone uses that number. Create an account first.';
+
+  @override
+  String get authRequestNewCode => 'Send a new code first.';
+
+  @override
+  String get authSmsNotSetUp =>
+      'SMS sign-in is not set up in this version of the app.';
+
+  @override
+  String get authFailed => 'That did not work. Try again.';
+
+  @override
+  String get expertReview => 'Expert review';
+
+  @override
+  String get reportRejected => 'Report rejected';
+
+  @override
+  String verifiedAs(String species) {
+    return 'Verified as $species';
+  }
+
+  @override
+  String get nothingToReview => 'Nothing to review';
+
+  @override
+  String get nothingToReviewBody =>
+      'New reports appear here until an expert confirms or corrects them.';
+
+  @override
+  String aiPercent(int percent) {
+    return 'AI $percent%';
+  }
+
+  @override
+  String get uncertain => 'Uncertain';
+
+  @override
+  String get aiNotRecognised => 'The AI did not recognise this animal.';
+
+  @override
+  String aiSuggestion(String species, int percent) {
+    return 'AI suggestion: $species ($percent%)';
+  }
+
+  @override
+  String get correctSpecies => 'Correct species';
+
+  @override
+  String howSure(int percent) {
+    return 'How sure are you? $percent%';
+  }
+
+  @override
+  String get featuresChecked => 'Features you checked';
+
+  @override
+  String get confirmSpecies => 'Confirm species';
+
+  @override
+  String get notUsablePhoto => 'Not a usable photo';
+
+  @override
+  String get protectedSpecies => 'Protected species';
+
+  @override
+  String get couldNotLoadSpecies => 'Could not load species';
+
+  @override
+  String get restartApp =>
+      'Restart the app. If this keeps happening, reinstall it.';
+
+  @override
+  String get searchHint => 'Search by common or scientific name';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String scheduleICount(int count) {
+    return 'Schedule I · $count';
+  }
+
+  @override
+  String scheduleIICount(int count) {
+    return 'Schedule II · $count';
+  }
+
+  @override
+  String noSpeciesMatch(String query) {
+    return 'No species match \"$query\"';
+  }
+
+  @override
+  String get tryShorterName => 'Try a shorter name, or the scientific name.';
+
+  @override
+  String get couldNotOpenIucn => 'Could not open the IUCN Red List page.';
+
+  @override
+  String get protectedBadge => 'PROTECTED';
+
+  @override
+  String get detailSchedI =>
+      'Schedule I. Catching, keeping, selling or harming it is an offence. Release it alive if you can.';
+
+  @override
+  String get detailSchedII =>
+      'Schedule II. Protected; catching or trading it is controlled by law. Release it alive if you can.';
+
+  @override
+  String get detailNotListed =>
+      'Not on the protected list. Local fishing rules still apply.';
+
+  @override
+  String get seeOnIucn => 'See it on the IUCN Red List';
+
+  @override
+  String matchShort(int percent) {
+    return '$percent% match';
+  }
 }

@@ -8,6 +8,7 @@ import '../core/services/archive_service.dart';
 import '../core/services/location_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'home_screen.dart'
@@ -48,10 +49,9 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
 
   Future<void> _export() async {
     final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
     if (ArchiveService.getUploadHistory().isEmpty) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Nothing to export yet.')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l.nothingToExport)));
       return;
     }
     try {
@@ -71,21 +71,20 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
         ),
       );
     } catch (e) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Could not export. Try again.')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l.exportFailed)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
+    final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your reports'),
+        title: Text(l.historyTitle),
         actions: [
           IconButton(
-            tooltip: 'Export as CSV',
+            tooltip: l.exportCsv,
             onPressed: _export,
             icon: const Icon(Icons.ios_share),
           ),
@@ -105,18 +104,14 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final (f, label) in const [
-                        (_HistoryFilter.all, 'All'),
-                        (_HistoryFilter.protected, 'Protected'),
-                        (_HistoryFilter.review, 'Needs review'),
-                        (_HistoryFilter.verified, 'Verified'),
+                      for (final (f, label) in [
+                        (_HistoryFilter.all, l.filterAll(all.length)),
+                        (_HistoryFilter.protected, l.filterProtected),
+                        (_HistoryFilter.review, l.filterNeedsReview),
+                        (_HistoryFilter.verified, l.filterVerified),
                       ])
                         ChoiceChip(
-                          label: Text(
-                            f == _HistoryFilter.all
-                                ? '$label ${all.length}'
-                                : label,
-                          ),
+                          label: Text(label),
                           selected: _filter == f,
                           onSelected: (_) => setState(() => _filter = f),
                         ),
@@ -128,10 +123,8 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
                 SliverToBoxAdapter(
                   child: EmptyState(
                     icon: Icons.history,
-                    title: all.isEmpty ? 'No reports yet' : 'Nothing here',
-                    message: all.isEmpty
-                        ? 'Take a photo on the Identify tab. Every check is saved here.'
-                        : 'No reports match this filter.',
+                    title: all.isEmpty ? l.noReportsYet : l.nothingHere,
+                    message: all.isEmpty ? l.noReportsYetBody : l.noFilterMatch,
                   ),
                 )
               else
@@ -176,24 +169,23 @@ class _SightingSheet extends StatelessWidget {
   final String recordId;
 
   Future<void> _delete(BuildContext context) async {
+    final l = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete this report?'),
-        content: const Text(
-          'The photo and details are removed from this phone. This cannot be undone.',
-        ),
+        title: Text(l.deleteReportQuestion),
+        content: Text(l.deleteReportBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(l.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Delete'),
+            child: Text(l.delete),
           ),
         ],
       ),
@@ -202,7 +194,7 @@ class _SightingSheet extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
     await ArchiveService.deleteRecord(recordId);
-    messenger.showSnackBar(const SnackBar(content: Text('Report deleted')));
+    messenger.showSnackBar(SnackBar(content: Text(l.reportDeleted)));
   }
 
   @override
@@ -219,6 +211,7 @@ class _SightingSheet extends StatelessWidget {
             ? null
             : SpeciesLookupService.lookupLoaded(label);
         final loc = MaterialLocalizations.of(context);
+        final l = context.l10n;
         final when = record.observationDateTime ?? record.timestamp;
 
         final facts = <(IconData, String)>[
@@ -229,29 +222,31 @@ class _SightingSheet extends StatelessWidget {
           (
             Icons.place_outlined,
             record.location == null
-                ? 'No location saved'
+                ? l.noLocationSaved
                 : LocationService.format(record.location!),
           ),
           if (record.confidence != null)
             (
               Icons.analytics_outlined,
-              '${(record.confidence! * 100).round()}% match',
+              l.matchShort((record.confidence! * 100).round()),
             ),
           if (record.habitatType != null)
-            (Icons.water_outlined, record.habitatType!),
+            (Icons.water_outlined, placeName(l, record.habitatType!)),
           if (record.waterDepth != null)
-            (Icons.straighten, '${record.waterDepth} m deep'),
+            (Icons.straighten, l.depthMetres('${record.waterDepth}')),
           if (record.behaviors != null) (Icons.notes, record.behaviors!),
           (
             Icons.verified_outlined,
             switch (record.status) {
               'verified' =>
-                'Verified by an expert${record.adminNotes?.isNotEmpty == true ? ': ${record.adminNotes}' : ''}',
-              'rejected' => 'Rejected by an expert',
+                record.adminNotes?.isNotEmpty == true
+                    ? l.verifiedByExpertNotes(record.adminNotes!)
+                    : l.verifiedByExpert,
+              'rejected' => l.rejectedByExpert,
               _ =>
                 record.needsVerification
-                    ? 'Waiting for expert review'
-                    : 'Not reviewed yet',
+                    ? l.waitingForReview
+                    : l.notReviewedYet,
             },
           ),
         ];
@@ -275,7 +270,7 @@ class _SightingSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    speciesNameForRecord(record),
+                    speciesNameForRecord(record, l),
                     style: GoogleFonts.anekLatin(
                       fontSize: 26,
                       height: 1.1,
@@ -329,7 +324,7 @@ class _SightingSheet extends StatelessWidget {
                 ),
               ),
               icon: const Icon(Icons.edit_note),
-              label: const Text('Edit details'),
+              label: Text(l.editDetails),
             ),
             if (animal != null) ...[
               const SizedBox(height: 8),
@@ -339,7 +334,7 @@ class _SightingSheet extends StatelessWidget {
                     builder: (_) => SpeciesDetailScreen(animal: animal),
                   ),
                 ),
-                child: const Text('About this species'),
+                child: Text(l.aboutSpeciesButton),
               ),
             ],
             const SizedBox(height: 8),
@@ -349,7 +344,7 @@ class _SightingSheet extends StatelessWidget {
                 foregroundColor: Theme.of(context).colorScheme.error,
               ),
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Delete report'),
+              label: Text(l.deleteReport),
             ),
           ],
         );
