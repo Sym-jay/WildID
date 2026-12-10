@@ -382,5 +382,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "helpPhotoTitle": "Take a good photo",
+  "helpTipWhole": "Get the whole animal in the photo, head to tail.",
+  "helpTipLight": "Use daylight. Move out of dark shade.",
+  "helpTipAngle": "Shoot sharks and fish from the side, rays from the top.",
+  "helpTipOne": "One animal per photo, filling most of the picture.",
+  "helpTipSafe": "If it is alive, keep it in the water if you can. Take the photo quickly, then release it.",
+  "helpResultTitle": "What the result means",
+  "helpReportsTitle": "Your reports",
+  "helpReportsBody": "Every check is saved in History on this phone. Add where and when you found the animal, so ZSI can map protected species. From History you can share all your reports as a CSV file.",
+  "aboutWhat": "WildID tells you, from a photo, whether a marine animal is protected under India's Wildlife (Protection) Act, 1972.",
+  "aboutWhy": "Many protected sharks and rays are caught by accident. Knowing in time means the animal can go back alive.",
+  "aboutCaution": "WildID can be wrong. If the result is unsure, or the animal looks protected, release it.",
+  "aboutMadeBy": "Made by",
+  "aboutZsi": "Zoological Survey of India",
+  "aboutMinistry": "Ministry of Environment, Forest and Climate Change",
+  "aboutGovt": "Government of India",
+  "aboutVisitZsi": "Visit the ZSI website",
+  "aboutLinkFailed": "Could not open the website.",
+  "helpTitle": "Help"
 }

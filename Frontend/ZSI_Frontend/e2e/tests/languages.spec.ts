@@ -117,5 +117,25 @@ for (const [lang, locale] of [['ml', 'ml-IN'], ['ta', 'ta-IN'], ['hi', 'hi-IN']]
       await expect(page.getByText(t.enterMobile).first()).toBeVisible();
       await shot('sms');
     });
+    test('help and about are translated', async ({ page }, info) => {
+      test.skip(info.project.name !== 'pixel7-light', 'one phone size is enough');
+      const t = arb(lang);
+      const shot = async (name: string) =>
+        page.screenshot({ path: info.outputPath(`${lang}-${name}.png`) });
+
+      await page.goto('/');
+      await page.getByRole('button', { name: t.continueAsGuest }).click();
+      await page.getByRole('tab', { name: t.navProfile }).click();
+      await page.getByRole('button', { name: new RegExp(t.helpAndTips) }).click();
+      await expect(page.getByRole('heading', { name: t.helpPhotoTitle })).toBeVisible();
+      await expect(page.getByText(t.helpTipSafe)).toBeVisible();
+      await shot('help');
+      await page.getByRole('button').first().click();
+
+      await page.getByRole('button', { name: new RegExp(t.aboutWildid) }).click();
+      await expect(page.getByText(t.aboutCaution)).toBeVisible();
+      await expect(page.getByRole('button', { name: t.aboutVisitZsi })).toBeVisible();
+      await shot('about');
+    });
   });
 }

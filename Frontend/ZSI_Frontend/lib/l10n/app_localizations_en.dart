@@ -761,4 +761,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String matchShort(int percent) {
     return '$percent% match';
   }
+
+  @override
+  String get helpPhotoTitle => 'Take a good photo';
+
+  @override
+  String get helpTipWhole => 'Get the whole animal in the photo, head to tail.';
+
+  @override
+  String get helpTipLight => 'Use daylight. Move out of dark shade.';
+
+  @override
+  String get helpTipAngle =>
+      'Shoot sharks and fish from the side, rays from the top.';
+
+  @override
+  String get helpTipOne => 'One animal per photo, filling most of the picture.';
+
+  @override
+  String get helpTipSafe =>
+      'If it is alive, keep it in the water if you can. Take the photo quickly, then release it.';
+
+  @override
+  String get helpResultTitle => 'What the result means';
+
+  @override
+  String get helpReportsTitle => 'Your reports';
+
+  @override
+  String get helpReportsBody =>
+      'Every check is saved in History on this phone. Add where and when you found the animal, so ZSI can map protected species. From History you can share all your reports as a CSV file.';
+
+  @override
+  String get aboutWhat =>
+      'WildID tells you, from a photo, whether a marine animal is protected under India\'s Wildlife (Protection) Act, 1972.';
+
+  @override
+  String get aboutWhy =>
+      'Many protected sharks and rays are caught by accident. Knowing in time means the animal can go back alive.';
+
+  @override
+  String get aboutCaution =>
+      'WildID can be wrong. If the result is unsure, or the animal looks protected, release it.';
+
+  @override
+  String get aboutMadeBy => 'Made by';
+
+  @override
+  String get aboutZsi => 'Zoological Survey of India';
+
+  @override
+  String get aboutMinistry =>
+      'Ministry of Environment, Forest and Climate Change';
+
+  @override
+  String get aboutGovt => 'Government of India';
+
+  @override
+  String get aboutVisitZsi => 'Visit the ZSI website';
+
+  @override
+  String get aboutLinkFailed => 'Could not open the website.';
+
+  @override
+  String get helpTitle => 'Help';
 }
