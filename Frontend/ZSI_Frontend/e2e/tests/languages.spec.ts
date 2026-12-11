@@ -56,7 +56,7 @@ for (const [lang, locale] of [['ml', 'ml-IN'], ['ta', 'ta-IN'], ['hi', 'hi-IN']]
       await expect(page.getByRole('button', { name: new RegExp(t.language) })).toBeVisible();
       await shot('profile');
     });
-    test('history, review, species and sign-up screens are translated', async ({ page }, info) => {
+    test('history, species and sign-up screens are translated', async ({ page }, info) => {
       test.skip(info.project.name !== 'pixel7-light', 'one phone size is enough');
       const t = arb(lang);
       const shot = async (name: string) =>
@@ -81,17 +81,6 @@ for (const [lang, locale] of [['ml', 'ml-IN'], ['ta', 'ta-IN'], ['hi', 'hi-IN']]
       await expect(page.getByRole('button', { name: t.deleteReport })).toBeVisible();
       await shot('history-sheet');
       await closeSheet(page.getByRole('button', { name: t.deleteReport }));
-
-      await page.getByRole('tab', { name: t.navProfile }).click();
-      await page.getByRole('button', { name: new RegExp(t.expertQueue) }).click();
-      await expect(page.getByRole('heading', { name: t.expertReview })).toBeVisible();
-      await page.getByRole('button', { name: /^Reef Manta Ray/ }).first().click();
-      await expect(page.getByRole('button', { name: t.confirmSpecies })).toBeVisible();
-      await expect(page.getByText(startsWith(t.howSure)).first()).toBeVisible();
-      await shot('review');
-      await closeSheet(page.getByRole('button', { name: t.confirmSpecies }));
-      // Flutter's own back arrow, named by Flutter's translations, not ours.
-      await page.getByRole('button').first().click();
 
       await page.getByRole('tab', { name: t.navSpecies }).click();
       await expect(page.getByRole('heading', { name: t.protectedSpecies })).toBeVisible();

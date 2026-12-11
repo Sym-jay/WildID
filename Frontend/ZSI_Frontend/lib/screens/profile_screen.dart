@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../core/config/build_flags.dart';
 import '../core/services/archive_service.dart';
 import '../core/services/auth_service.dart';
 import '../core/services/locale_service.dart';
@@ -228,18 +229,21 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    _tile(
-                      context,
-                      Icons.fact_check_outlined,
-                      l.expertQueue,
-                      review == 0 ? l.nothingWaiting : l.nWaiting(review),
-                      () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const VerificationQueueScreen(),
+                    // Only in the expert build: see BuildFlags.expert.
+                    if (BuildFlags.expert) ...[
+                      _tile(
+                        context,
+                        Icons.fact_check_outlined,
+                        l.expertQueue,
+                        review == 0 ? l.nothingWaiting : l.nWaiting(review),
+                        () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const VerificationQueueScreen(),
+                          ),
                         ),
                       ),
-                    ),
-                    const Divider(indent: 56),
+                      const Divider(indent: 56),
+                    ],
                     _tile(
                       context,
                       Icons.translate,
