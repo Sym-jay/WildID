@@ -29,6 +29,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 - Expert review screen crashed; status bar and screen-reader issues; unbuildable Android project.
 
 ### Security
+- Anyone could open Expert review and mark their own report "Verified by an expert", which the
+  CSV export then sent to ZSI as verified. Expert review is now only in the expert build
+  (`--dart-define=ZSI_EXPERT=true`).
 - Salted PBKDF2 password hashing; OTP codes generated and checked by the server; no default
   API keys.
 

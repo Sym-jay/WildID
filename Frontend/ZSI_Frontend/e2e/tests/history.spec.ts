@@ -30,15 +30,14 @@ test('history lists, filters, opens and deletes a report', async ({ page }) => {
   await expect(page.getByText('No reports yet').first()).toBeVisible();
 });
 
-test('expert review verifies a report', async ({ page }) => {
+test('fishers cannot verify their own reports', async ({ page }) => {
+  // Expert review is only in the expert build (ZSI_EXPERT=true); this is the
+  // normal build. The expert flow is covered by test/expert_build_test.dart.
   await openAsGuest(page);
   await identifyPhoto(page);
   await backToHome(page);
 
   await page.getByRole('tab', { name: 'Profile' }).click();
-  await page.getByRole('button', { name: /Expert review queue/ }).click();
-  await page.getByRole('button', { name: /^Reef Manta Ray/ }).first().click();
-  await page.getByRole('button', { name: 'Confirm species' }).dispatchEvent('click');
-  await expect(page.getByText('Verified as Reef Manta Ray').first()).toBeVisible();
-  await expect(page.getByText('Nothing to review').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Help and photo tips/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Expert review queue/ })).toHaveCount(0);
 });

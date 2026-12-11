@@ -1,6 +1,7 @@
 // Native end-to-end test on an Android emulator or phone (Patrol).
 //
-//   patrol test -t integration_test/app_flow_test.dart --dart-define=ZSI_DEMO=true
+//   patrol test -t integration_test/app_flow_test.dart --dart-define=ZSI_DEMO=true --dart-define=ZSI_EXPERT=true
+// (expert build: the test confirms a species in Expert review).
 //
 // Covers what the browser tests cannot: the Android location permission
 // dialog, GPS, the SQLite database and photo files on the device.

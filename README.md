@@ -22,7 +22,7 @@ communities reporting a catch. See [PRODUCT.md](PRODUCT.md) for the product brie
   location; add where it was found, whether it was alive, depth and notes; export as CSV.
 - **Species**: search and filter the 65 species by name or schedule, with protection advice
   and IUCN Red List links.
-- **Expert review**: confirm or correct uncertain reports.
+- **Expert review** (expert build only): confirm or correct uncertain reports.
 - **Accounts**: email and password (PBKDF2-hashed, on the device), SMS one-time code via the
   backend, or guest mode.
 - **Languages**: English, Malayalam, Tamil and Hindi, following the phone's language or chosen
@@ -64,6 +64,7 @@ flutter run --dart-define=ZSI_API_KEY=<key> [--dart-define=ZSI_API_BASE_URL=http
 | `ZSI_API_KEY` | Key the app sends as `X-API-Key` (no default) |
 | `ZSI_API_BASE_URL` | API address; defaults to the Cloud Run service |
 | `ZSI_DEMO=true` | Sample results without a server (presentations, tests) |
+| `ZSI_EXPERT=true` | Expert build for ZSI staff: adds Expert review to Profile. Leave it out of builds for fishers, or they could mark their own reports verified |
 | `ZSI_ALLOW_STAND_IN_MODEL=true` | Tests only: accept an offline model with random weights |
 
 ## Backend
@@ -138,7 +139,7 @@ dart pub global activate patrol_cli 4.8.0
 cd Frontend/ZSI_Frontend
 adb uninstall com.example.zsi_app   # remove any manually installed build first
 adb emu geo fix 76.27 9.96          # optional: put the emulator at Kochi
-patrol test -t integration_test/app_flow_test.dart --dart-define=ZSI_DEMO=true
+patrol test -t integration_test/app_flow_test.dart --dart-define=ZSI_DEMO=true --dart-define=ZSI_EXPERT=true
 ```
 
 **Offline identification (Patrol, airplane mode).** Compares the phone's probabilities with
@@ -181,7 +182,9 @@ ready for the Play Store yet (see Limitations).
 
 - Offline identification is built and tested with a stand-in model; the trained weights still
   have to be exported. Without them, identification needs a network connection.
-- Accounts exist only on the phone they were created on; there is no user server.
+- Accounts exist only on the phone they were created on; there is no user server. For the same
+  reason there are no expert accounts: experts use a separate build (`ZSI_EXPERT=true`), and
+  review only the reports on their own phone.
 - The API key is built into the app, so it limits casual misuse, not a determined attacker.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no
   release signing key.
