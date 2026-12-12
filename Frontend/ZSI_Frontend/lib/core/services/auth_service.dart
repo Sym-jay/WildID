@@ -362,6 +362,13 @@ class AuthService {
     AppLogger.logInfo('User logged out');
   }
 
+  /// Tests only: act as [email] (null for a guest) without a password.
+  @visibleForTesting
+  static void debugSignIn(String? email) {
+    _currentUser = email;
+    _currentUserPhone = null;
+  }
+
   static bool get isLoggedIn => _currentUser != null;
   static String? get currentUser => _currentUser;
   static String? get currentUserPhone => _currentUserPhone;

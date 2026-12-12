@@ -16,6 +16,7 @@ import base64
 import hashlib
 import hmac
 import json
+import os
 import secrets
 import threading
 import time
@@ -26,6 +27,9 @@ TTL_SECONDS = 5 * 60
 MAX_VERIFY_ATTEMPTS = 5
 RESEND_INTERVAL_SECONDS = 30
 MAX_SENDS_PER_HOUR = 5
+# Every code is a paid SMS. Without a total cap, a script could request codes
+# for thousands of different numbers. Set ZSI_OTP_MAX_SENDS_PER_HOUR to change.
+DEFAULT_GLOBAL_SENDS_PER_HOUR = 300
 
 
 class OtpError(Exception):
@@ -51,7 +55,7 @@ def normalize_phone(phone: str) -> Optional[str]:
 
 
 class OtpIssuer:
-    def __init__(self, secret: str, clock=time.time):
+    def __init__(self, secret: str, clock=time.time, global_sends_per_hour: Optional[int] = None):
         if not secret or len(secret) < 16:
             raise ValueError("OTP secret must be at least 16 characters")
         self._key = secret.encode("utf-8")
@@ -60,6 +64,10 @@ class OtpIssuer:
         self._sends: Dict[str, list] = {}      # phone -> send timestamps
         self._attempts: Dict[str, Tuple[int, float]] = {}  # nonce -> (failures, expiry)
         self._used: Dict[str, float] = {}      # nonce -> expiry (single use)
+        self._all_sends: list = []             # every send in the last hour
+        if global_sends_per_hour is None:
+            global_sends_per_hour = int(os.getenv('ZSI_OTP_MAX_SENDS_PER_HOUR', DEFAULT_GLOBAL_SENDS_PER_HOUR))
+        self._global_cap = global_sends_per_hour
 
     def _sign(self, payload_b64: str, code: str) -> str:
         mac = hmac.new(self._key, f"{payload_b64}.{code}".encode(), hashlib.sha256)
@@ -78,6 +86,7 @@ class OtpIssuer:
                 self._sends[phone] = recent
             else:
                 del self._sends[phone]
+        self._all_sends = [t for t in self._all_sends if now - t < 3600]
 
     def issue(self, phone: str) -> Tuple[str, str]:
         """Return (code, token) for a normalized phone. Raises OtpError on rate limit."""
@@ -89,7 +98,10 @@ class OtpIssuer:
                 raise OtpError("Please wait a few seconds before requesting another code.")
             if len(times) >= MAX_SENDS_PER_HOUR:
                 raise OtpError("Too many codes requested. Try again in an hour.")
+            if len(self._all_sends) >= self._global_cap:
+                raise OtpError("SMS sign-in is busy. Try again later, or sign in with email.")
             self._sends[phone] = times + [now]
+            self._all_sends.append(now)
 
         code = "".join(secrets.choice("0123456789") for _ in range(CODE_LENGTH))
         payload = {"p": phone, "e": int(now + TTL_SECONDS), "n": secrets.token_urlsafe(12)}

@@ -91,3 +91,15 @@ class OtpIssuerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GlobalSendCapTest(unittest.TestCase):
+    def test_total_sends_per_hour_are_capped(self):
+        clock = Clock()
+        issuer = OtpIssuer(SECRET, clock=clock, global_sends_per_hour=3)
+        for n in range(3):
+            issuer.issue(f"98765432{n:02d}")
+        with self.assertRaises(OtpError):
+            issuer.issue("9876543299")
+        clock.now += 3601
+        issuer.issue("9876543299")

@@ -5,6 +5,8 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Changed
+- The colour key on Home is larger and easier to read outdoors; its four boxes stay the same
+  height in every language. The splash screen fades out before the next screen appears.
 - App 13 MB smaller: the 12 largest species photos are scaled to 1600 px (no visible
   change at phone size) and an unused duplicate photo is removed. `tool/shrink_photos.py`
   does the same for new photos.
@@ -29,6 +31,18 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 - Expert review screen crashed; status bar and screen-reader issues; unbuildable Android project.
 
 ### Security
+- Two server endpoints (`/api/sms/endangered-alert`, `/api/sms/verification-alert`) texted any
+  number with any wording to anyone holding the API key, which ships inside the app. They are
+  removed; the app never used them.
+- Sign-in codes are capped at 300 SMS an hour in total, so a script cannot run up the SMS bill
+  by cycling through numbers.
+- The server refuses uploads over 10 MB before reading them, and images over 40 megapixels.
+- The CSV export prefixes notes that start with `=`, `+`, `-` or `@`, so they cannot run as
+  formulas when ZSI opens the file in Excel.
+- On a shared phone, reports made while signed in are no longer shown to guests or other
+  accounts (they include the GPS position of protected animals).
+- Photos sent for identification no longer keep their EXIF data, which can hold the phone's
+  location. The app no longer asks for storage permissions it did not use.
 - Anyone could open Expert review and mark their own report "Verified by an expert", which the
   CSV export then sent to ZSI as verified. Expert review is now only in the expert build
   (`--dart-define=ZSI_EXPERT=true`).

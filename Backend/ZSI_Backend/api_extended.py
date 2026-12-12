@@ -43,6 +43,8 @@ OTP_DEV_ECHO = os.getenv('ZSI_OTP_DEV_ECHO') == '1'
 
 # --- Initialize Flask App ---
 app = Flask(__name__)
+# Reject oversized uploads before Flask reads them into memory.
+app.config['MAX_CONTENT_LENGTH'] = MAX_FILE_SIZE + 64 * 1024
 CORS(app, origins=ALLOWED_ORIGINS)
 
 # Signing secret for OTP tokens. Must be the same on every instance and must
@@ -265,12 +267,10 @@ def predict_ensemble():
         with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as tmp:
             file.save(tmp.name)
             tmp_path = tmp.name
-
-        # Get ensemble prediction
-        result = ensemble_predictor.predict(tmp_path)
-        
-        # Clean up temp file
-        os.remove(tmp_path)
+        try:
+            result = ensemble_predictor.predict(tmp_path)
+        finally:
+            os.remove(tmp_path)
 
         if result.get('success'):
             return jsonify(_normalize_ensemble_response(result)), 200
@@ -343,111 +343,8 @@ def verify_otp():
     return jsonify({'verified': verified}), 200 if verified else 401
 
 
-# --- NEW: Send Endangered Species Alert ---
-@app.route('/api/sms/endangered-alert', methods=['POST'])
-@require_api_key
-def send_endangered_alert():
-    """
-    Send SMS alert when endangered species is identified
-    Endpoint: POST /api/sms/endangered-alert
-    Body: {
-        "expert_phone": "+919876543210",
-        "species_name": "Bengal Tiger",
-        "user_name": "user_john",
-        "location": "Kaziranga NP"
-    }
-    """
-    
-    if not SMS_AVAILABLE:
-        return jsonify({'error': 'SMS service not available'}), 503
-
-    data = request.get_json()
-    required_fields = ['expert_phone', 'species_name', 'user_name', 'location']
-    if not data or not all(field in data for field in required_fields):
-        return jsonify({'error': f'Missing required fields: {required_fields}'}), 400
-
-    result = sms_service.send_endangered_alert(
-        data['expert_phone'],
-        data['species_name'],
-        data['user_name'],
-        data['location']
-    )
-    
-    if result.get('success'):
-        return jsonify({
-            'success': True,
-            'message': 'Alert sent successfully',
-            'cost_inr': sms_service.sms_cost_per_message
-        }), 200
-    else:
-        return jsonify({
-            'success': False,
-            'error': result.get('message', 'Failed to send alert')
-        }), 500
-
-
-# --- NEW: Send Verification Alert ---
-@app.route('/api/sms/verification-alert', methods=['POST'])
-@require_api_key
-def send_verification_alert():
-    """
-    Notify user when their identification is verified
-    Endpoint: POST /api/sms/verification-alert
-    Body: {
-        "user_phone": "+919876543210",
-        "species_name": "Bengal Tiger",
-        "verified": true,
-        "expert_note": "Excellent photo!"
-    }
-    """
-    
-    if not SMS_AVAILABLE:
-        return jsonify({'error': 'SMS service not available'}), 503
-
-    data = request.get_json()
-    if not data or 'user_phone' not in data or 'species_name' not in data:
-        return jsonify({'error': 'Missing user_phone or species_name'}), 400
-
-    result = sms_service.send_verification_alert(
-        data['user_phone'],
-        data['species_name'],
-        data.get('verified', False),
-        data.get('expert_note', '')
-    )
-    
-    if result.get('success'):
-        return jsonify({
-            'success': True,
-            'message': 'Verification alert sent',
-            'cost_inr': sms_service.sms_cost_per_message
-        }), 200
-    else:
-        return jsonify({
-            'success': False,
-            'error': result.get('message', 'Failed to send alert')
-        }), 500
-
-
-# --- NEW: SMS Status and Logs ---
-@app.route('/api/sms/status', methods=['GET'])
-@require_api_key
-def sms_status():
-    """
-    Get SMS service status and cost info
-    Endpoint: GET /api/sms/status
-    """
-    
-    if not SMS_AVAILABLE:
-        return jsonify({'status': 'unavailable'}), 503
-
-    cost_info = sms_service.get_monthly_cost()
-    
-    return jsonify({
-        'status': 'available',
-        'provider': SMS_PROVIDER,
-        'sms_stats': cost_info,
-        'cost_per_message_inr': sms_service.sms_cost_per_message
-    }), 200
+# The SMS alert endpoints were removed: they texted any number with any
+# wording, guarded only by the API key that ships inside the app.
 
 
 # --- NEW: Ensemble Model Info ---
@@ -469,6 +366,11 @@ def ensemble_info():
 
 
 # --- Error Handlers ---
+@app.errorhandler(413)
+def too_large(error):
+    return jsonify({'error': f'File too large. Max size: {MAX_FILE_SIZE / 1024 / 1024:.0f}MB'}), 413
+
+
 @app.errorhandler(404)
 def not_found(error):
     return jsonify({

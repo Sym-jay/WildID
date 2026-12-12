@@ -126,6 +126,19 @@ class ServerSmokeTest(unittest.TestCase):
                                  json={'phone': '9876543210', 'otp': code, 'otp_token': token})
         self.assertEqual(again.status_code, 401, 'codes are single use')
 
+    def test_oversized_upload_is_refused(self):
+        big = io.BytesIO(b'\xff' * (11 * 1024 * 1024))
+        self.assertEqual(self._post_photo('/predict', data=big).status_code, 413)
+
+    def test_sms_alert_endpoints_are_gone(self):
+        # They texted any number with any text, guarded only by the app's key.
+        h = {'X-API-Key': API_KEY}
+        for path in ('/api/sms/endangered-alert', '/api/sms/verification-alert'):
+            r = self.client.post(path, headers=h, json={
+                'expert_phone': '9876543210', 'user_phone': '9876543210',
+                'species_name': 'x', 'user_name': 'x', 'location': 'x'})
+            self.assertEqual(r.status_code, 404, path)
+
     def test_otp_rejects_bad_numbers(self):
         r = self.client.post('/api/auth/otp/request', headers={'X-API-Key': API_KEY},
                              json={'phone': '12345'})
