@@ -145,7 +145,9 @@ class IdentificationService {
     );
   }
 
-  /// Shrink the photo before upload; fall back to the original bytes.
+  /// Shrink the photo before upload. Re-encoding also drops the EXIF data,
+  /// which can hold the phone's GPS position, so the re-encoded copy is sent
+  /// even when it is not smaller. Falls back to the original bytes.
   static Future<Uint8List> _prepare(XFile image) async {
     final original = await image.readAsBytes();
     try {
@@ -155,7 +157,7 @@ class IdentificationService {
         minHeight: 1024,
         quality: 80,
       );
-      if (compressed.isNotEmpty && compressed.length < original.length) {
+      if (compressed.isNotEmpty) {
         return compressed;
       }
     } catch (e) {

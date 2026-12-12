@@ -78,7 +78,8 @@ pip install -r requirements-server.txt
 The trained weights are not in git; copy them into `Backend/ZSI_Backend/models/`
 (see [models/README.md](Backend/ZSI_Backend/models/README.md)). Then set `ZSI_API_KEY`,
 `ZSI_OTP_SECRET` (and `ZSI_OTP_DEV_ECHO=1` for local testing only) and run
-`python api_extended.py`.
+`python api_extended.py`. Each sign-in code is a paid SMS, so the server sends at most 300 an
+hour in total (`ZSI_OTP_MAX_SENDS_PER_HOUR` changes this) and 5 an hour per number.
 
 Deploying to Cloud Run, secrets and SMS setup: [DEPLOY.md](Backend/ZSI_Backend/DEPLOY.md).
 Training: [README_TRAINING.md](Backend/ZSI_Backend/README_TRAINING.md) and
@@ -185,7 +186,12 @@ ready for the Play Store yet (see Limitations).
 - Accounts exist only on the phone they were created on; there is no user server. For the same
   reason there are no expert accounts: experts use a separate build (`ZSI_EXPERT=true`), and
   review only the reports on their own phone.
+- Reports made while signed in are shown only to that account. Guest reports are shown to
+  everyone who uses the phone as a guest or signs in on it.
 - The API key is built into the app, so it limits casual misuse, not a determined attacker.
+  For that reason the server has no endpoint that sends an SMS with text chosen by the caller.
+- SMS alerts from the app need an SMS gateway key built into the app (`SMS_API_KEY`), which
+  would expose that key. Leave it unset until the alerts are sent by a server.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no
   release signing key.
 - Malayalam, Tamil and Hindi translations have not been checked by native speakers, the

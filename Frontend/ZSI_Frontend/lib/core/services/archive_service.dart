@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../shared/models/index.dart';
+import '../config/build_flags.dart';
 import 'auth_service.dart';
 import 'database_service.dart';
 import 'sms_service.dart';
@@ -141,14 +142,26 @@ class ArchiveService {
     }
   }
 
-  static List<UploadRecord> getUploadHistory() => List.unmodifiable(_records);
+  /// Reports the person using the app may see. A phone can be shared, and
+  /// reports hold the GPS position of protected animals, so a signed-in
+  /// account's reports are hidden from guests and other accounts. Guest
+  /// reports have no owner and stay visible. The expert build sees all.
+  static List<UploadRecord> get _visible {
+    if (BuildFlags.expert) return _records;
+    final me = AuthService.currentUser;
+    return _records
+        .where((r) => r.userEmail == null || r.userEmail == me)
+        .toList();
+  }
 
-  static List<UploadRecord> getNeedsVerification() => _records
+  static List<UploadRecord> getUploadHistory() => List.unmodifiable(_visible);
+
+  static List<UploadRecord> getNeedsVerification() => _visible
       .where((r) => r.needsVerification && r.status == 'pending')
       .toList();
 
   static List<UploadRecord> getVerifiedRecords() =>
-      _records.where((r) => r.status == 'verified').toList();
+      _visible.where((r) => r.status == 'verified').toList();
 
   static Future<bool> verifyUpload(
     String recordId,
@@ -180,10 +193,11 @@ class ArchiveService {
   }
 
   static Map<String, dynamic> getStatistics() {
-    final total = _records.length;
-    final verified = _records.where((r) => r.status == 'verified').length;
+    final records = _visible;
+    final total = records.length;
+    final verified = records.where((r) => r.status == 'verified').length;
     final speciesCount = <String, int>{};
-    for (final record in _records) {
+    for (final record in records) {
       final species = record.verifiedSpecies ?? record.identifiedSpecies;
       if (species != null) {
         speciesCount[species] = (speciesCount[species] ?? 0) + 1;
@@ -191,18 +205,23 @@ class ArchiveService {
     }
     return {
       'total': total,
-      'pending': _records.where((r) => r.status == 'pending').length,
+      'pending': records.where((r) => r.status == 'pending').length,
       'verified': verified,
-      'needsVerification': _records.where((r) => r.needsVerification).length,
+      'needsVerification': records.where((r) => r.needsVerification).length,
       'verifiedPercentage': total == 0 ? 0.0 : verified * 100 / total,
       'speciesDistribution': speciesCount,
     };
   }
 
-  /// RFC 4180 field quoting.
+  /// RFC 4180 field quoting. Text that a spreadsheet would run as a formula
+  /// (starting with = + - @, tab or carriage return) gets a leading ' so a
+  /// note like =HYPERLINK(...) shows as text when ZSI opens the file.
   @visibleForTesting
   static String csvField(Object? value) {
-    final text = value?.toString() ?? '';
+    var text = value?.toString() ?? '';
+    if (value is! num && RegExp(r'^[=+\-@\t\r]').hasMatch(text)) {
+      text = "'$text";
+    }
     if (text.contains(RegExp(r'[",\r\n]'))) {
       return '"${text.replaceAll('"', '""')}"';
     }
@@ -214,7 +233,7 @@ class ArchiveService {
       ..writeln(
         'ID,Timestamp,Species,Confidence,Status,Latitude,Longitude,Habitat,Notes,UserEmail,VerifiedAt',
       );
-    for (final r in _records) {
+    for (final r in _visible) {
       buffer.writeln([
         r.id,
         r.timestamp.toIso8601String(),

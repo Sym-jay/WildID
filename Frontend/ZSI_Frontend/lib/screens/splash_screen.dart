@@ -36,13 +36,30 @@ class _SplashScreenState extends State<SplashScreen> {
       Future<void>.delayed(const Duration(milliseconds: 600)),
     ]);
     if (!mounted) return;
+    final shell = WildColors.of(context).shell;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 250),
+        transitionDuration: const Duration(milliseconds: 400),
         pageBuilder: (_, __, ___) =>
             AuthService.isLoggedIn ? const HomeScreen() : const LoginScreen(),
-        transitionsBuilder: (_, animation, __, child) =>
-            FadeTransition(opacity: animation, child: child),
+        // Fade through the brand colour, so the splash text never shows
+        // through the next screen's fields.
+        transitionsBuilder: (_, animation, __, child) => FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: const Interval(0, 0.4, curve: Curves.easeOut),
+          ),
+          child: ColoredBox(
+            color: shell,
+            child: FadeTransition(
+              opacity: CurvedAnimation(
+                parent: animation,
+                curve: const Interval(0.4, 1, curve: Curves.easeIn),
+              ),
+              child: child,
+            ),
+          ),
+        ),
       ),
     );
   }

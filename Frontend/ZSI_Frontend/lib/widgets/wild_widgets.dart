@@ -62,38 +62,44 @@ class StatusKey extends StatelessWidget {
       (ProtectionStatus.unsure, l.tagUnsure, l.keyRetake),
       (ProtectionStatus.notListed, l.tagNotListed, l.keyLocalRules),
     ];
-    return Row(
-      children: [
-        for (final (status, title, hint) in items)
-          Expanded(
-            child: Container(
-              color: status.color,
-              padding: const EdgeInsets.fromLTRB(10, 8, 6, 9),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _OneLine(
-                    title,
-                    style: GoogleFonts.anekLatin(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.6,
-                      color: status.onColor,
+    // Same height for all four, even when a long word is scaled down.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (status, title, hint) in items)
+            Expanded(
+              child: Container(
+                color: status.color,
+                // Read outdoors in sunlight: the action word is the large part.
+                padding: const EdgeInsets.fromLTRB(10, 9, 6, 11),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _OneLine(
+                      title,
+                      style: GoogleFonts.anekLatin(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.6,
+                        color: status.onColor,
+                      ),
                     ),
-                  ),
-                  _OneLine(
-                    hint,
-                    style: GoogleFonts.anekLatin(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: status.onColor,
+                    const SizedBox(height: 1),
+                    _OneLine(
+                      hint,
+                      style: GoogleFonts.anekLatin(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: status.onColor,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

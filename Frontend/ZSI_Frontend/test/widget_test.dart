@@ -97,6 +97,14 @@ void main() {
       expect(ArchiveService.csvField('two\nlines'), '"two\nlines"');
       expect(ArchiveService.csvField(null), '');
     });
+
+    test('notes cannot run as spreadsheet formulas', () {
+      expect(ArchiveService.csvField('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
+      expect(ArchiveService.csvField('+91 98765'), "'+91 98765");
+      expect(ArchiveService.csvField('@SUM(A1)'), "'@SUM(A1)");
+      expect(ArchiveService.csvField(-12.5), '-12.5');
+      expect(ArchiveService.csvField('Alive'), 'Alive');
+    });
   });
 
   group('Theme', () {

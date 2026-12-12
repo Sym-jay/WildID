@@ -4,6 +4,9 @@ import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from PIL import Image
+
+# A small file can still decode to a huge image; refuse anything over 40 MP.
+Image.MAX_IMAGE_PIXELS = 40_000_000
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
@@ -83,6 +86,7 @@ transform = transforms.Compose([
 
 # --- Initialize Flask App ---
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = MAX_FILE_SIZE + 64 * 1024
 CORS(app, origins=ALLOWED_ORIGINS)
 
 @app.route('/health', methods=['GET'])
