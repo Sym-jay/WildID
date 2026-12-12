@@ -31,6 +31,10 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 - Expert review screen crashed; status bar and screen-reader issues; unbuildable Android project.
 
 ### Security
+- Closing and reopening the app reset the sign-in lockout, so a password guesser got five
+  new tries each time. The failed-attempt count and the 15-minute lock are now saved.
+- Android no longer copies the app's data to cloud backup, `adb backup` or a new phone.
+  Reports hold the GPS position of protected animals, and the app keeps account records.
 - Two server endpoints (`/api/sms/endangered-alert`, `/api/sms/verification-alert`) texted any
   number with any wording to anyone holding the API key, which ships inside the app. They are
   removed; the app never used them.

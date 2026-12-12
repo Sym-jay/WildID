@@ -58,6 +58,9 @@ class AuthService {
 
   static const _storageKey = 'zsi_users_data';
   static const _sessionKey = 'zsi_session';
+  // Failed sign-ins and lockouts, kept so that closing the app does not
+  // give a password guesser a fresh set of tries.
+  static const _loginGuardKey = 'zsi_login_guard';
   static const int _maxLoginAttempts = 5;
   static const Duration _lockoutDuration = Duration(minutes: 15);
 
@@ -73,6 +76,10 @@ class AuthService {
   static final Map<String, String> _otpTokens = {};
   static bool _initialized = false;
 
+  /// Tests only: the time the lockout is measured against.
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
+
   /// Load stored accounts from secure storage.
   static Future<void> initialize() async {
     if (_initialized) return;
@@ -84,6 +91,7 @@ class AuthService {
         _userPhones.addAll(Map<String, String>.from(data['phones'] ?? {}));
         AppLogger.logInfo('Loaded ${_users.length} stored users');
       }
+      await _loadLoginGuard();
       final session = await _secureStorage.read(key: _sessionKey);
       if (session != null && _users.containsKey(session)) {
         _currentUser = session;
@@ -103,6 +111,52 @@ class AuthService {
       );
     } catch (e, st) {
       AppLogger.logError('Failed to save credentials', e, st);
+    }
+  }
+
+  static Future<void> _loadLoginGuard() async {
+    try {
+      final stored = await _secureStorage.read(key: _loginGuardKey);
+      if (stored == null) return;
+      final Map<String, dynamic> data = json.decode(stored);
+      final attempts = data['attempts'];
+      if (attempts is Map) {
+        attempts.forEach((email, count) {
+          if (email is String && count is int) {
+            _failedLoginAttempts[email] = count;
+          }
+        });
+      }
+      final locks = data['locks'];
+      if (locks is Map) {
+        locks.forEach((email, millis) {
+          if (email is String && millis is int) {
+            _loginLockout[email] = DateTime.fromMillisecondsSinceEpoch(millis);
+          }
+        });
+      }
+    } catch (e, st) {
+      AppLogger.logError('Failed to load sign-in attempts', e, st);
+    }
+  }
+
+  static Future<void> _saveLoginGuard() async {
+    try {
+      if (_failedLoginAttempts.isEmpty && _loginLockout.isEmpty) {
+        await _secureStorage.delete(key: _loginGuardKey);
+        return;
+      }
+      await _secureStorage.write(
+        key: _loginGuardKey,
+        value: json.encode({
+          'attempts': _failedLoginAttempts,
+          'locks': _loginLockout.map(
+            (email, at) => MapEntry(email, at.millisecondsSinceEpoch),
+          ),
+        }),
+      );
+    } catch (e, st) {
+      AppLogger.logError('Failed to save sign-in attempts', e, st);
     }
   }
 
@@ -150,7 +204,7 @@ class AuthService {
   ) async {
     try {
       email = _normalizeEmail(email);
-      if (_isLockedOut(email)) {
+      if (await _isLockedOut(email)) {
         throw AuthFailure(
           AuthProblem.lockedOut,
           'Too many failed attempts. Please try again later.',
@@ -166,8 +220,9 @@ class AuthService {
           AppLogger.logInfo('Upgraded stored password hash');
         }
         _startSession(email);
-        _failedLoginAttempts.remove(email);
-        _loginLockout.remove(email);
+        final hadAttempts = _failedLoginAttempts.remove(email) != null;
+        final hadLock = _loginLockout.remove(email) != null;
+        if (hadAttempts || hadLock) await _saveLoginGuard();
         AppLogger.logInfo('User logged in');
         return true;
       }
@@ -175,7 +230,10 @@ class AuthService {
       final attempts = (_failedLoginAttempts[email] ?? 0) + 1;
       _failedLoginAttempts[email] = attempts;
       if (attempts >= _maxLoginAttempts) {
-        _loginLockout[email] = DateTime.now();
+        _loginLockout[email] = clock();
+      }
+      await _saveLoginGuard();
+      if (attempts >= _maxLoginAttempts) {
         AppLogger.logWarning('Account locked after failed login attempts');
         throw AuthFailure(
           AuthProblem.lockedOut,
@@ -333,12 +391,15 @@ class AuthService {
     );
   }
 
-  static bool _isLockedOut(String email) {
+  static Future<bool> _isLockedOut(String email) async {
     final lockoutTime = _loginLockout[email];
     if (lockoutTime == null) return false;
-    if (DateTime.now().difference(lockoutTime) > _lockoutDuration) {
+    final elapsed = clock().difference(lockoutTime);
+    // A clock set back before the lock started does not end it early.
+    if (elapsed > _lockoutDuration) {
       _loginLockout.remove(email);
       _failedLoginAttempts.remove(email);
+      await _saveLoginGuard();
       return false;
     }
     return true;
@@ -367,6 +428,20 @@ class AuthService {
   static void debugSignIn(String? email) {
     _currentUser = email;
     _currentUserPhone = null;
+  }
+
+  /// Tests only: forget everything held in memory, as an app restart does.
+  /// What is in secure storage stays.
+  @visibleForTesting
+  static void debugRestart() {
+    _currentUser = null;
+    _currentUserPhone = null;
+    _users.clear();
+    _userPhones.clear();
+    _failedLoginAttempts.clear();
+    _loginLockout.clear();
+    _otpTokens.clear();
+    _initialized = false;
   }
 
   static bool get isLoggedIn => _currentUser != null;
