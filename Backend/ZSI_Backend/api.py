@@ -13,6 +13,7 @@ from torchvision import models, transforms
 import json
 from functools import wraps
 import hmac
+from photo_limits import limit_photos
 
 # --- Configuration from Environment Variables ---
 API_KEY = os.getenv('ZSI_API_KEY', '')
@@ -101,6 +102,7 @@ def health_check():
 
 @app.route('/predict', methods=['POST'])
 @require_api_key
+@limit_photos
 def predict():
     """Identify wildlife species from image"""
     if 'file' not in request.files:

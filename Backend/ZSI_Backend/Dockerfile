@@ -15,7 +15,7 @@ COPY requirements-server.txt .
 RUN pip install -r requirements-server.txt
 
 # Only what the server needs (see .dockerignore for what is left out).
-COPY api.py api_extended.py ensemble_predictor.py sms_service.py otp_tokens.py \
+COPY api.py api_extended.py ensemble_predictor.py sms_service.py otp_tokens.py photo_limits.py \
      zsi_class_mapping.json ./
 COPY models/ ./models/
 

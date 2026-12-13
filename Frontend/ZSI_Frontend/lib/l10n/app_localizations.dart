@@ -498,6 +498,12 @@ abstract class AppLocalizations {
   /// **'The photo is too large. Try again with a smaller one.'**
   String get errorPhotoTooLarge;
 
+  /// No description provided for @errorTooManyPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many photos were sent in a short time. Wait a minute and try again.'**
+  String get errorTooManyPhotos;
+
   /// No description provided for @errorPhotoUnreadable.
   ///
   /// In en, this message translates to:

@@ -228,6 +228,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'புகைப்படம் மிகப் பெரியது. சிறிய ஒன்றுடன் மீண்டும் முயலுங்கள்.';
 
   @override
+  String get errorTooManyPhotos =>
+      'குறுகிய நேரத்தில் அதிக புகைப்படங்கள் அனுப்பப்பட்டன. ஒரு நிமிடம் காத்திருந்து மீண்டும் முயலுங்கள்.';
+
+  @override
   String get errorPhotoUnreadable =>
       'புகைப்படத்தைப் படிக்க முடியவில்லை. JPG அல்லது PNG பயன்படுத்துங்கள்.';
 

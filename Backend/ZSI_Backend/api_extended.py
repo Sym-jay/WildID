@@ -34,6 +34,7 @@ from api import (
     require_api_key, allowed_file
 )
 from otp_tokens import OtpIssuer, OtpError, normalize_phone
+from photo_limits import limit_photos, refuse_if_over_limit
 
 # --- Configuration ---
 SMS_PROVIDER = os.getenv('SMS_PROVIDER', 'goi')
@@ -170,6 +171,7 @@ def health_check():
 # --- Original Single Model Prediction ---
 @app.route('/predict', methods=['POST'])
 @require_api_key
+@limit_photos
 def predict():
     """
     Identify wildlife species from image using single EfficientNet-B0 model
@@ -244,6 +246,12 @@ def predict_ensemble():
             'error': 'Ensemble models not loaded',
             'fallback': 'Use /predict endpoint for single model'
         }), 503
+
+    # Counted only once the ensemble is known to be there: otherwise the app
+    # retries on /predict and one photo would count twice.
+    refused = refuse_if_over_limit()
+    if refused is not None:
+        return refused
 
     if 'file' not in request.files:
         return jsonify({'error': 'No file part in request'}), 400

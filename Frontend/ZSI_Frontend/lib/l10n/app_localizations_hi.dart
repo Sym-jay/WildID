@@ -224,6 +224,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ोटो बहुत बड़ी है। छोटी फ़ोटो के साथ फिर से कोशिश करें।';
 
   @override
+  String get errorTooManyPhotos =>
+      'कम समय में बहुत ज़्यादा फ़ोटो भेजी गईं। एक मिनट रुककर फिर से कोशिश करें।';
+
+  @override
   String get errorPhotoUnreadable =>
       'फ़ोटो पढ़ी नहीं जा सकी। JPG या PNG इस्तेमाल करें।';
 
