@@ -359,7 +359,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'Sign in to keep your reports and get SMS alerts. You can also continue as a guest.';
+      'Sign in to keep your reports under your own account. You can also continue as a guest.';
 
   @override
   String get email => 'Email';
@@ -407,7 +407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guest => 'Guest';
 
   @override
-  String get signInForSms => 'Sign in to get SMS alerts';
+  String get signInToKeepReports => 'Sign in to keep your reports';
 
   @override
   String get noPhoneNumber => 'No phone number';

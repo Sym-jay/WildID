@@ -5,6 +5,8 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Changed
+- Removed about 560 lines of old identification code (`AIService`, `EnsembleAIService`,
+  `OfflineAIService`, `image_compression.dart`) that nothing called any more.
 - The colour key on Home is larger and easier to read outdoors; its four boxes stay the same
   height in every language. The splash screen fades out before the next screen appears.
 - App 13 MB smaller: the 12 largest species photos are scaled to 1600 px (no visible
@@ -31,6 +33,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 - Expert review screen crashed; status bar and screen-reader issues; unbuildable Android project.
 
 ### Security
+- Removed the app's own SMS sender. It could only work with an SMS gateway key built into the
+  app, where anyone could copy it; no released build set one. Sign-in screens no longer
+  promise SMS alerts.
 - Anyone who copied the API key out of the app could send unlimited photos, each one paid
   server time. The server now identifies at most 30 photos a minute and 300 an hour per IP
   address, and 3,000 an hour in total. Over the limit the app identifies on the phone

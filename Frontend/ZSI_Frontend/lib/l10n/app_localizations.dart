@@ -753,7 +753,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInIntro.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to keep your reports and get SMS alerts. You can also continue as a guest.'**
+  /// **'Sign in to keep your reports under your own account. You can also continue as a guest.'**
   String get signInIntro;
 
   /// No description provided for @email.
@@ -846,11 +846,11 @@ abstract class AppLocalizations {
   /// **'Guest'**
   String get guest;
 
-  /// No description provided for @signInForSms.
+  /// No description provided for @signInToKeepReports.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to get SMS alerts'**
-  String get signInForSms;
+  /// **'Sign in to keep your reports'**
+  String get signInToKeepReports;
 
   /// No description provided for @noPhoneNumber.
   ///

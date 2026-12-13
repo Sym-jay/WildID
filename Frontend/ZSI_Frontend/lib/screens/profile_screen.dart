@@ -197,7 +197,7 @@ class ProfileScreen extends StatelessWidget {
                           Text(
                             phone ??
                                 (user == null
-                                    ? l.signInForSms
+                                    ? l.signInToKeepReports
                                     : l.noPhoneNumber),
                             style: GoogleFonts.anekLatin(
                               fontSize: 15,

@@ -9,7 +9,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../shared/models/index.dart';
 import '../config/error_handler.dart';
-import 'ensemble_ai_service.dart' show EnsembleIdentificationResult;
+import 'ensemble_result.dart';
 import 'offline_identifier.dart';
 import 'prediction_parser.dart';
 

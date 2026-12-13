@@ -358,7 +358,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'अपनी रिपोर्टें रखने और SMS सूचनाएँ पाने के लिए साइन इन करें। आप मेहमान के रूप में भी आगे बढ़ सकते हैं।';
+      'अपनी रिपोर्टें अपने खाते में रखने के लिए साइन इन करें। आप मेहमान के रूप में भी आगे बढ़ सकते हैं।';
 
   @override
   String get email => 'ईमेल';
@@ -406,7 +406,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get guest => 'मेहमान';
 
   @override
-  String get signInForSms => 'SMS सूचनाओं के लिए साइन इन करें';
+  String get signInToKeepReports => 'अपनी रिपोर्टें रखने के लिए साइन इन करें';
 
   @override
   String get noPhoneNumber => 'फ़ोन नंबर नहीं';
