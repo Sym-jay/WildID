@@ -365,7 +365,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get signInIntro =>
-      'உங்கள் அறிக்கைகளை வைத்திருக்கவும் SMS எச்சரிக்கைகளைப் பெறவும் உள்நுழையுங்கள். விருந்தினராகவும் தொடரலாம்.';
+      'உங்கள் அறிக்கைகளை உங்கள் கணக்கில் வைத்திருக்க உள்நுழையுங்கள். விருந்தினராகவும் தொடரலாம்.';
 
   @override
   String get email => 'மின்னஞ்சல்';
@@ -415,7 +415,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get guest => 'விருந்தினர்';
 
   @override
-  String get signInForSms => 'SMS எச்சரிக்கைகளுக்கு உள்நுழையுங்கள்';
+  String get signInToKeepReports => 'அறிக்கைகளை வைத்திருக்க உள்நுழையுங்கள்';
 
   @override
   String get noPhoneNumber => 'தொலைபேசி எண் இல்லை';

@@ -1,4 +1,4 @@
-import 'package:fish_id_india/core/services/ensemble_ai_service.dart';
+import 'package:fish_id_india/core/services/ensemble_result.dart';
 import 'package:fish_id_india/core/services/prediction_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 

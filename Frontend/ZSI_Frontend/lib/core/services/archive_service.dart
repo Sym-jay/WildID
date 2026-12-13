@@ -9,7 +9,6 @@ import '../../shared/models/index.dart';
 import '../config/build_flags.dart';
 import 'auth_service.dart';
 import 'database_service.dart';
-import 'sms_service.dart';
 
 /// Single source of truth for the user's sightings.
 ///
@@ -180,9 +179,6 @@ class ArchiveService {
       needsVerification: false,
     );
     await updateRecord(updated);
-    if (updated.userPhone != null) {
-      await SMSService.sendVerificationAlert(updated.userPhone!, verifiedSpecies);
-    }
     return true;
   }
 

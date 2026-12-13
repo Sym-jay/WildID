@@ -200,8 +200,9 @@ ready for the Play Store yet (see Limitations).
   and it limits how many photos it identifies (above), which caps what a copied key can cost.
   The counts are kept per server instance and reset when it restarts. Many phones on one
   mobile network can share an IP address, so the per-address limits are set high.
-- SMS alerts from the app need an SMS gateway key built into the app (`SMS_API_KEY`), which
-  would expose that key. Leave it unset until the alerts are sent by a server.
+- The app sends no SMS itself: that would need an SMS gateway key inside the app, where it
+  can be copied out. Only the server sends SMS (the sign-in code). Alerts, if wanted, should
+  be added on the server.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no
   release signing key.
 - Malayalam, Tamil and Hindi translations have not been checked by native speakers, the

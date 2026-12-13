@@ -8,10 +8,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../core/config/error_handler.dart';
 import '../core/services/archive_service.dart';
-import '../core/services/auth_service.dart';
 import '../core/services/identification_service.dart';
 import '../core/services/location_service.dart';
-import '../core/services/sms_service.dart';
 import '../core/services/species_lookup_service.dart';
 import '../core/theme/app_theme.dart';
 import '../l10n/l10n.dart';
@@ -81,7 +79,6 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         _record = ArchiveService.getById(record.id) ?? record;
         _working = false;
       });
-      unawaited(_maybeSendAlert());
     } catch (e) {
       debugPrint('Identification failed: $e');
       if (!mounted) return;
@@ -121,14 +118,6 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     AppError() => l.errorServer,
     _ => l.errorGeneric,
   };
-
-  Future<void> _maybeSendAlert() async {
-    final top = _outcome?.top;
-    final phone = AuthService.currentUserPhone;
-    if (top == null || phone == null || _topAnimal == null) return;
-    if (top.confidence < 0.6 || !_topAnimal!.isProtected) return;
-    await SMSService.sendEndangeredSpeciesAlert(phone, _topAnimal!.name);
-  }
 
   ProtectionStatus get _status {
     final top = _outcome?.top;
