@@ -44,6 +44,11 @@ class ServerUnavailableError extends AppError {
   ServerUnavailableError(super.message);
 }
 
+/// The server refused because of its photo limits (429).
+class TooManyPhotosError extends ServerUnavailableError {
+  TooManyPhotosError(super.message);
+}
+
 /// Sends a photo to the WildID API and returns ranked matches.
 ///
 /// Works on Android, iOS and web (uploads bytes, never a file path). Tries the
@@ -134,6 +139,8 @@ class IdentificationService {
       rethrow;
     } on NetworkException {
       rethrow;
+    } on TooManyPhotosError {
+      rethrow;
     } catch (e) {
       debugPrint('Ensemble unavailable, using single model: $e');
     }
@@ -207,6 +214,8 @@ class IdentificationService {
         throw PhotoTooLargeError('The photo is too large. Try again with a smaller one.');
       case 400:
         throw ValidationException('The photo could not be read. Use a JPG or PNG.');
+      case 429:
+        throw TooManyPhotosError('Too many photos in a short time.');
       case >= 500:
         throw ServerUnavailableError('Server error (${response.statusCode}).');
       default:

@@ -130,6 +130,31 @@ class ServerSmokeTest(unittest.TestCase):
         big = io.BytesIO(b'\xff' * (11 * 1024 * 1024))
         self.assertEqual(self._post_photo('/predict', data=big).status_code, 413)
 
+    def test_too_many_photos_get_429_with_retry_after(self):
+        import photo_limits
+        saved = photo_limits.photo_limiter
+        photo_limits.photo_limiter = photo_limits.PhotoLimiter(per_minute=2, per_hour=100)
+        try:
+            h = {'X-Forwarded-For': '203.0.113.50'}
+            for _ in range(2):
+                r = self.client.post('/predict', headers={'X-API-Key': API_KEY, **h},
+                                     data={'file': (self._jpeg(), 'photo.jpg')},
+                                     content_type='multipart/form-data')
+                self.assertEqual(r.status_code, 200)
+            r = self.client.post('/predict', headers={'X-API-Key': API_KEY, **h},
+                                 data={'file': (self._jpeg(), 'photo.jpg')},
+                                 content_type='multipart/form-data')
+            self.assertEqual(r.status_code, 429)
+            self.assertIn('error', r.get_json())
+            self.assertGreater(int(r.headers['Retry-After']), 0)
+            # Without the key a caller is refused before being counted.
+            r = self.client.post('/predict', headers={'X-API-Key': 'wrong', **h},
+                                 data={'file': (self._jpeg(), 'photo.jpg')},
+                                 content_type='multipart/form-data')
+            self.assertEqual(r.status_code, 401)
+        finally:
+            photo_limits.photo_limiter = saved
+
     def test_sms_alert_endpoints_are_gone(self):
         # They texted any number with any text, guarded only by the app's key.
         h = {'X-API-Key': API_KEY}

@@ -224,6 +224,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The photo is too large. Try again with a smaller one.';
 
   @override
+  String get errorTooManyPhotos =>
+      'Too many photos were sent in a short time. Wait a minute and try again.';
+
+  @override
   String get errorPhotoUnreadable =>
       'The photo could not be read. Use a JPG or PNG.';
 

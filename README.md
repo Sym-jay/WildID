@@ -81,6 +81,13 @@ The trained weights are not in git; copy them into `Backend/ZSI_Backend/models/`
 `python api_extended.py`. Each sign-in code is a paid SMS, so the server sends at most 300 an
 hour in total (`ZSI_OTP_MAX_SENDS_PER_HOUR` changes this) and 5 an hour per number.
 
+Each photo runs the model, which costs server time, so the server identifies at most
+30 photos a minute and 300 an hour from one IP address, and 3,000 an hour in total. Over
+the limit it answers 429 and the app identifies the photo on the phone instead, or shows
+"Too many photos". Change the limits with `ZSI_PHOTO_LIMIT_PER_MINUTE`,
+`ZSI_PHOTO_LIMIT_PER_HOUR` and `ZSI_PHOTO_LIMIT_GLOBAL_PER_HOUR`. Behind a load balancer
+as well as Cloud Run, set `ZSI_TRUSTED_PROXY_HOPS=2` so the real caller address is used.
+
 Deploying to Cloud Run, secrets and SMS setup: [DEPLOY.md](Backend/ZSI_Backend/DEPLOY.md).
 Training: [README_TRAINING.md](Backend/ZSI_Backend/README_TRAINING.md) and
 [ENSEMBLE_TRAINING_GUIDE.md](Backend/ZSI_Backend/ENSEMBLE_TRAINING_GUIDE.md).
@@ -189,7 +196,10 @@ ready for the Play Store yet (see Limitations).
 - Reports made while signed in are shown only to that account. Guest reports are shown to
   everyone who uses the phone as a guest or signs in on it.
 - The API key is built into the app, so it limits casual misuse, not a determined attacker.
-  For that reason the server has no endpoint that sends an SMS with text chosen by the caller.
+  For that reason the server has no endpoint that sends an SMS with text chosen by the caller,
+  and it limits how many photos it identifies (above), which caps what a copied key can cost.
+  The counts are kept per server instance and reset when it restarts. Many phones on one
+  mobile network can share an IP address, so the per-address limits are set high.
 - SMS alerts from the app need an SMS gateway key built into the app (`SMS_API_KEY`), which
   would expose that key. Leave it unset until the alerts are sent by a server.
 - Not ready for the Play Store: the app ID is still `com.example.zsi_app` and there is no

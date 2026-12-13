@@ -119,6 +119,14 @@ void main() {
       expect(await run(const FormatException('<html>')), 'offline');
     });
 
+    test('when the server limits photos, the phone answers instead', () async {
+      expect(await run(TooManyPhotosError('429')), 'offline');
+      await expectLater(
+        run(TooManyPhotosError('429'), hasOffline: false),
+        throwsA(isA<TooManyPhotosError>()),
+      );
+    });
+
     test('problems the user must fix are reported', () async {
       await expectLater(
         run(ValidationException('bad photo')),

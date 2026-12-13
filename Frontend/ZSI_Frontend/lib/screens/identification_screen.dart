@@ -116,6 +116,7 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     NetworkException() => l.errorNoConnection,
     AuthException() => l.errorNotAuthorised,
     PhotoTooLargeError() => l.errorPhotoTooLarge,
+    TooManyPhotosError() => l.errorTooManyPhotos,
     ValidationException() => l.errorPhotoUnreadable,
     AppError() => l.errorServer,
     _ => l.errorGeneric,

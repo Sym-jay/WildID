@@ -112,6 +112,7 @@
   "errorNoConnection": "Could not reach the server. Check your signal and try again.",
   "errorNotAuthorised": "This app version is not authorised to use the server.",
   "errorPhotoTooLarge": "The photo is too large. Try again with a smaller one.",
+  "errorTooManyPhotos": "Too many photos were sent in a short time. Wait a minute and try again.",
   "errorPhotoUnreadable": "The photo could not be read. Use a JPG or PNG.",
   "errorServer": "The server had a problem. Try again later.",
   "errorNotSetUp": "Identification is not set up in this build.",

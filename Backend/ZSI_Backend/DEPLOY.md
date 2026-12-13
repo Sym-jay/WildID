@@ -55,6 +55,11 @@ Add the SMS gateway credentials as secrets too when you have them
 return 503 ("Could not send SMS") rather than pretending to send.
 Never set `ZSI_OTP_DEV_ECHO` on Cloud Run.
 
+Photo limits (optional; defaults shown): `ZSI_PHOTO_LIMIT_PER_MINUTE=30` and
+`ZSI_PHOTO_LIMIT_PER_HOUR=300` per IP address, `ZSI_PHOTO_LIMIT_GLOBAL_PER_HOUR=3000`
+for all callers together, per instance. If a load balancer sits in front of
+Cloud Run, also set `ZSI_TRUSTED_PROXY_HOPS=2`.
+
 ## 4. Check it
 
 ```bash
