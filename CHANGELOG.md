@@ -4,6 +4,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 
 ## [Unreleased]
 
+### Fixed
+- Sign in no longer overflows at large text sizes: the "Create account" button moves to its
+  own line. A new widget test opens eight screens on a 320-wide phone at 1.3x and 2x text, in
+  English and Malayalam, and fails on any overflow.
+
 ### Changed
 - New report-card design. Home shows your recent reports as a stack of cards coloured by
   legal status, newest in front with its photo, older ones darker behind it. The result is
