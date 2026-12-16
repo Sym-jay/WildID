@@ -136,10 +136,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 label: Text(l.signInWithSms),
               ),
               const SizedBox(height: 18),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Wraps, so the button moves to its own line at large text sizes.
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Flexible(child: Text(l.newToWildid)),
+                  Text(l.newToWildid, textAlign: TextAlign.center),
                   TextButton(
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const RegisterScreen()),

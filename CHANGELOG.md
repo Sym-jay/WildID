@@ -4,6 +4,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 
 ## [Unreleased]
 
+### Fixed
+- Sign in no longer overflows at large text sizes: the "Create account" button moves to its
+  own line. A new widget test opens eight screens on a 320-wide phone at 1.3x and 2x text, in
+  English and Malayalam, and fails on any overflow.
+
 ### Changed
 - Removed about 560 lines of old identification code (`AIService`, `EnsembleAIService`,
   `OfflineAIService`, `image_compression.dart`) that nothing called any more.
