@@ -27,6 +27,14 @@ extension ProtectionStatusX on ProtectionStatus {
         ProtectionStatus.notListed => l.tagNotListed,
       };
 
+  /// Full status text, e.g. "Schedule I, protected".
+  String label(AppLocalizations l) => switch (this) {
+        ProtectionStatus.scheduleI => l.statusSchedI,
+        ProtectionStatus.scheduleII => l.statusSchedII,
+        ProtectionStatus.unsure => l.statusUnsure,
+        ProtectionStatus.notListed => l.statusNotListed,
+      };
+
   static ProtectionStatus fromSchedule(int? schedule) => switch (schedule) {
         1 => ProtectionStatus.scheduleI,
         2 => ProtectionStatus.scheduleII,
@@ -61,46 +69,48 @@ class WildColors extends ThemeExtension<WildColors> {
   final Color muted;
   final Color line;
 
-  /// Deep sea-green header band.
+  /// Dark band behind the camera, splash and sign-in screens.
   final Color shell;
   final Color onShell;
   final Color shellMuted;
   final Color shellRaised;
 
-  /// Logo lime, for the one primary action on the shell.
+  /// The one primary action on the shell: light on dark.
   final Color accent;
   final Color onAccent;
 
   /// Amber used for "offline / queued" notices on the shell.
   final Color warning;
 
+  // Report-card design: neutral grounds so the status colours on the
+  // cards are the only strong colour. Dark mode is the night palette.
   static const light = WildColors(
-    ground: Color(0xFFF2F5F0),
+    ground: Color(0xFFE8EBE8),
     card: Color(0xFFFFFFFF),
-    ink: Color(0xFF0E1F18),
-    muted: Color(0xFF4A5C53),
-    line: Color(0xFFDDE5DF),
-    shell: Color(0xFF0B3D2E),
-    onShell: Color(0xFFF2F5F0),
-    shellMuted: Color(0xFFB5CEC1),
-    shellRaised: Color(0xFF12503D),
-    accent: Color(0xFF8BD13A),
-    onAccent: Color(0xFF0B2A1F),
+    ink: Color(0xFF12191C),
+    muted: Color(0xFF4D5559),
+    line: Color(0xFFD9DDD9),
+    shell: Color(0xFF0C1215),
+    onShell: Color(0xFFECEBE4),
+    shellMuted: Color(0xFFB9BCB4),
+    shellRaised: Color(0xFF1A2327),
+    accent: Color(0xFFECEBE4),
+    onAccent: Color(0xFF0C1215),
     warning: Color(0xFFF9D46B),
   );
 
   static const dark = WildColors(
-    ground: Color(0xFF0B1411),
-    card: Color(0xFF14211C),
-    ink: Color(0xFFE4EDE8),
-    muted: Color(0xFFA3B6AC),
-    line: Color(0xFF253530),
-    shell: Color(0xFF082A20),
-    onShell: Color(0xFFE4EDE8),
-    shellMuted: Color(0xFFA3B6AC),
-    shellRaised: Color(0xFF0F3B2E),
-    accent: Color(0xFF8BD13A),
-    onAccent: Color(0xFF0B2A1F),
+    ground: Color(0xFF0C1215),
+    card: Color(0xFF1A2327),
+    ink: Color(0xFFECEBE4),
+    muted: Color(0xFFB9BCB4),
+    line: Color(0xFF2A353A),
+    shell: Color(0xFF0C1215),
+    onShell: Color(0xFFECEBE4),
+    shellMuted: Color(0xFFB9BCB4),
+    shellRaised: Color(0xFF1A2327),
+    accent: Color(0xFFECEBE4),
+    onAccent: Color(0xFF0C1215),
     warning: Color(0xFFF9D46B),
   );
 
@@ -135,17 +145,17 @@ class AppTheme {
   AppTheme._();
 
   // Legacy names kept so screens that were not rebuilt still compile; they
-  // now resolve to the Sea-warning palette.
-  static const Color primaryColor = Color(0xFF0B3D2E);
-  static const Color primaryLight = Color(0xFF12503D);
-  static const Color primaryDark = Color(0xFF082A20);
-  static const Color secondaryColor = Color(0xFF3E7A62);
-  static const Color accentColor = Color(0xFF8BD13A);
-  static const Color backgroundColor = Color(0xFFF2F5F0);
+  // now resolve to the report-card palette.
+  static const Color primaryColor = Color(0xFF12191C);
+  static const Color primaryLight = Color(0xFF1A2327);
+  static const Color primaryDark = Color(0xFF0C1215);
+  static const Color secondaryColor = Color(0xFF4D5559);
+  static const Color accentColor = Color(0xFFECEBE4);
+  static const Color backgroundColor = Color(0xFFE8EBE8);
   static const Color surfaceColor = Colors.white;
-  static const Color textPrimaryColor = Color(0xFF0E1F18);
-  static const Color textSecondaryColor = Color(0xFF4A5C53);
-  static const Color dividerColor = Color(0xFFDDE5DF);
+  static const Color textPrimaryColor = Color(0xFF12191C);
+  static const Color textSecondaryColor = Color(0xFF4D5559);
+  static const Color dividerColor = Color(0xFFD9DDD9);
   static const Color errorColor = Color(0xFFC62828);
 
   /// Anek for Malayalam, Tamil and Hindi, bundled in assets/fonts. Styles
@@ -169,17 +179,14 @@ class AppTheme {
   static ThemeData _build(Brightness brightness) {
     final wild = brightness == Brightness.light ? WildColors.light : WildColors.dark;
     final scheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF0B3D2E),
+      seedColor: const Color(0xFF4D5559),
       brightness: brightness,
+      dynamicSchemeVariant: DynamicSchemeVariant.neutral,
     ).copyWith(
-      primary: brightness == Brightness.light ? wild.shell : wild.accent,
-      onPrimary: brightness == Brightness.light ? Colors.white : wild.onAccent,
-      secondaryContainer: brightness == Brightness.light
-          ? const Color(0xFFCFEAB0)
-          : const Color(0xFF2C4A1A),
-      onSecondaryContainer: brightness == Brightness.light
-          ? const Color(0xFF0B2A1F)
-          : const Color(0xFFD6F0BC),
+      primary: wild.ink,
+      onPrimary: wild.ground,
+      secondaryContainer: wild.line,
+      onSecondaryContainer: wild.ink,
       surface: wild.card,
       onSurface: wild.ink,
       onSurfaceVariant: wild.muted,
@@ -245,7 +252,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: brightness == Brightness.light ? wild.shell : wild.ink,
+          foregroundColor: wild.ink,
           side: BorderSide(color: wild.muted.withValues(alpha: 0.6), width: 1.5),
           minimumSize: const Size(64, 48),
           shape: pill,
@@ -254,7 +261,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: brightness == Brightness.light ? wild.shell : wild.accent,
+          foregroundColor: wild.ink,
           minimumSize: const Size(48, 48),
           textStyle: label.copyWith(fontSize: 15, fontWeight: FontWeight.w600),
         ),

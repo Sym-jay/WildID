@@ -10,6 +10,10 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
   English and Malayalam, and fails on any overflow.
 
 ### Changed
+- New report-card design. Home shows your recent reports as a stack of cards coloured by
+  legal status, newest in front with its photo, older ones darker behind it. The result is
+  one card in the status colour holding your photo, the verdict and the species. Grounds are
+  neutral, so the status colours are the only strong colour. Dark mode uses the night palette.
 - Removed about 560 lines of old identification code (`AIService`, `EnsembleAIService`,
   `OfflineAIService`, `image_compression.dart`) that nothing called any more.
 - The colour key on Home is larger and easier to read outdoors; its four boxes stay the same

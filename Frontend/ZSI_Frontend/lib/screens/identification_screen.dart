@@ -215,14 +215,20 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     );
   }
 
-  Widget _photo(WildColors wild, {BoxFit fit = BoxFit.cover, double? size}) {
+  Widget _photo(
+    WildColors wild, {
+    BoxFit fit = BoxFit.cover,
+    double? size,
+    double radius = 14,
+    Color? background,
+  }) {
     final bytes = _bytes;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(radius),
       child: Container(
         width: size,
         height: size,
-        color: wild.card,
+        color: background ?? wild.card,
         child: bytes == null
             ? const SizedBox.shrink()
             : Image.memory(
@@ -282,18 +288,37 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     final alternatives = _outcome?.results.skip(1).toList() ?? const [];
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: _status == ProtectionStatus.unsure
-          ? SystemUiOverlayStyle.dark
-          : SystemUiOverlayStyle.light,
+      value: Theme.of(context).brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: wild.ground,
         body: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(child: _band(status)),
+            SliverSafeArea(
+              bottom: false,
+              sliver: SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(Icons.arrow_back, color: wild.ink),
+                      tooltip: context.l10n.back,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
               sliver: SliverList.list(
                 children: [
+                  _reportCard(wild, status, top),
+                  const SizedBox(height: 14),
+                  _savedLine(wild),
+                  const SizedBox(height: 16),
                   if (_outcome?.isOffline ?? false) ...[
                     _note(
                       wild,
@@ -310,13 +335,9 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  _matchCard(wild, top),
                   if (alternatives.isNotEmpty) ...[
-                    const SizedBox(height: 14),
                     _alternatives(wild, alternatives, status),
                   ],
-                  const SizedBox(height: 14),
-                  _savedLine(wild),
                 ],
               ),
             ),
@@ -352,8 +373,28 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     );
   }
 
-  Widget _band(ProtectionStatus status) {
-    final topInset = MediaQuery.paddingOf(context).top;
+  /// The report as one card in its status colour: photo, verdict, species.
+  Widget _reportCard(
+    WildColors wild,
+    ProtectionStatus status,
+    IdentificationResult? top,
+  ) {
+    return Material(
+      color: status.color,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: 220, child: _photo(wild, radius: 0, background: status.color)),
+          _verdict(status),
+          _matchInfo(status, top),
+        ],
+      ),
+    );
+  }
+
+  Widget _verdict(ProtectionStatus status) {
     final fg = status.onColor;
     final l = context.l10n;
     final (eyebrow, headline, body) = switch (status) {
@@ -382,18 +423,12 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         status == ProtectionStatus.scheduleI ||
         status == ProtectionStatus.scheduleII;
 
-    return Container(
-      color: status.color,
-      padding: EdgeInsets.fromLTRB(8, topInset + 4, 20, 22),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 14, 18, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.arrow_back, color: fg),
-            tooltip: l.back,
-          ),
-          // Read the verdict as one announcement, but keep Back reachable.
+          // Read the verdict as one announcement.
           Semantics(
             container: true,
             liveRegion: true,
@@ -405,7 +440,6 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 6),
                   Text(
                     eyebrow,
                     style: GoogleFonts.anekLatin(
@@ -422,10 +456,10 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       headline,
-                      style: AppTheme.display(48, fg, locale: l.localeName),
+                      style: AppTheme.display(36, fg, locale: l.localeName),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Text(
                     body,
                     style: GoogleFonts.anekLatin(
@@ -476,7 +510,8 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     );
   }
 
-  Widget _matchCard(WildColors wild, IdentificationResult? top) {
+  Widget _matchInfo(ProtectionStatus status, IdentificationResult? top) {
+    final fg = status.onColor;
     final l = context.l10n;
     final animal = _topAnimal;
     final name = animal?.name ?? top?.label ?? l.notRecognised;
@@ -503,7 +538,6 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
           onTap: animal == null
               ? null
               : () => Navigator.of(context).push(
@@ -511,90 +545,51 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                     builder: (_) => SpeciesDetailScreen(animal: animal),
                   ),
                 ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              _photo(wild, size: 112),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: GoogleFonts.anekLatin(
-                        fontSize: 26,
-                        height: 1.05,
-                        fontWeight: FontWeight.w800,
-                        color: wild.ink,
-                      ),
-                    ),
-                    if (animal != null &&
-                        animal.scientificName != animal.name) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        animal.scientificName,
-                        style: GoogleFonts.anekLatin(
-                          fontSize: 16,
-                          fontStyle: FontStyle.italic,
-                          color: wild.muted,
-                        ),
-                      ),
-                    ],
-                    if (top != null) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Semantics(
-                              label: l.percentMatch(percent),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(4),
-                                child: LinearProgressIndicator(
-                                  value: confidence,
-                                  minHeight: 8,
-                                  color: Theme.of(context).colorScheme.primary,
-                                  backgroundColor: wild.line,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${(confidence * 100).round()}%',
-                            style: GoogleFonts.anekLatin(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: wild.ink,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                    const SizedBox(height: 4),
-                    Text(
-                      label,
-                      style: GoogleFonts.anekLatin(
-                        fontSize: 14,
-                        color: wild.muted,
-                      ),
-                    ),
-                    if (animal != null)
-                      Text(
-                        l.aboutThisSpecies,
-                        style: GoogleFonts.anekLatin(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                      ),
-                  ],
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: GoogleFonts.anekLatin(
+                    fontSize: 26,
+                    height: 1.1,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
                 ),
-              ),
-            ],
+                if (animal != null && animal.scientificName != animal.name)
+                  Text(
+                    animal.scientificName,
+                    style: GoogleFonts.anekLatin(
+                      fontSize: 16,
+                      fontStyle: FontStyle.italic,
+                      color: fg,
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                Text(
+                  [if (top != null) l.percentMatch(percent), label].join(' · '),
+                  style: GoogleFonts.anekLatin(
+                    fontSize: 15,
+                    color: fg,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                if (animal != null)
+                  Text(
+                    l.aboutThisSpecies,
+                    style: GoogleFonts.anekLatin(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                      decorationColor: fg,
+                      color: fg,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
