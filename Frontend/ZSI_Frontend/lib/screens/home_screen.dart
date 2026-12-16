@@ -150,15 +150,16 @@ class _IdentifyTabState extends State<IdentifyTab> {
     final topInset = MediaQuery.paddingOf(context).top;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: Theme.of(context).brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
       child: ColoredBox(
         color: wild.ground,
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: Container(
-                color: wild.shell,
-                padding: EdgeInsets.fromLTRB(20, topInset + 16, 20, 22),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, topInset + 16, 20, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -174,7 +175,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
                           l.homeHeadline,
                           style: AppTheme.display(
                             46,
-                            wild.onShell,
+                            wild.ink,
                             locale: l.localeName,
                           ),
                         ),
@@ -188,7 +189,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
                         style: GoogleFonts.anekLatin(
                           fontSize: 17,
                           height: 1.4,
-                          color: wild.shellMuted,
+                          color: wild.muted,
                         ),
                       ),
                     ),
@@ -202,8 +203,6 @@ class _IdentifyTabState extends State<IdentifyTab> {
                               ImageSource.camera,
                             ),
                             style: FilledButton.styleFrom(
-                              backgroundColor: wild.accent,
-                              foregroundColor: wild.onAccent,
                               textStyle: GoogleFonts.anekLatin(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -217,18 +216,15 @@ class _IdentifyTabState extends State<IdentifyTab> {
                         SizedBox(
                           width: 56,
                           height: 56,
-                          child: OutlinedButton(
+                          child: FilledButton(
                             onPressed: () => startIdentification(
                               context,
                               ImageSource.gallery,
                             ),
-                            style: OutlinedButton.styleFrom(
+                            style: FilledButton.styleFrom(
                               padding: EdgeInsets.zero,
-                              foregroundColor: wild.onShell,
-                              side: BorderSide(
-                                color: wild.shellMuted.withValues(alpha: 0.5),
-                                width: 1.5,
-                              ),
+                              backgroundColor: wild.line,
+                              foregroundColor: wild.ink,
                               minimumSize: const Size(56, 56),
                             ),
                             child: Icon(
@@ -282,7 +278,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
                 style: GoogleFonts.anekLatin(
                   fontSize: 21,
                   fontWeight: FontWeight.w800,
-                  color: wild.onShell,
+                  color: wild.ink,
                   height: 1,
                 ),
               ),
@@ -295,7 +291,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1.2,
-                  color: wild.shellMuted,
+                  color: wild.muted,
                 ),
               ),
             ],
@@ -305,7 +301,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: wild.shellRaised,
+              color: ProtectionStatus.unsure.color,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
@@ -313,7 +309,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
               style: GoogleFonts.anekLatin(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: wild.warning,
+                color: ProtectionStatus.unsure.onColor,
               ),
             ),
           ),
@@ -346,23 +342,10 @@ class _IdentifyTabState extends State<IdentifyTab> {
             ),
           )
         else
-          Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: wild.card,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              children: [
-                for (final (i, r) in records.take(3).indexed) ...[
-                  if (i > 0) const Divider(indent: 78),
-                  SightingRow(
-                    record: r,
-                    onTap: () => showSightingSheet(context, r.id),
-                  ),
-                ],
-              ],
-            ),
+          ReportCardStack(
+            // Oldest at the back, newest in front and open.
+            records: records.take(4).toList().reversed.toList(),
+            onTap: (r) => showSightingSheet(context, r.id),
           ),
       ],
     );
@@ -438,6 +421,176 @@ class SightingRow extends StatelessWidget {
               StatusTag(status),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Reports as a stack of cards coloured by legal status, newest in front.
+/// Older cards show only their status and species; the last one is open.
+class ReportCardStack extends StatelessWidget {
+  const ReportCardStack({super.key, required this.records, this.onTap});
+
+  /// Oldest first.
+  final List<UploadRecord> records;
+  final ValueChanged<UploadRecord>? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final statuses = records.map(statusForRecord).toList();
+    // Cards further back are darker, so cards of the same status still read
+    // as separate cards.
+    final n = records.length;
+    double shade(int i) => (0.12 * (n - 1 - i)).clamp(0.0, 0.36);
+    Color colour(int i) =>
+        Color.lerp(statuses[i].color, Colors.black, shade(i))!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, r) in records.indexed)
+          // The card behind shows through this card's rounded top corners.
+          ColoredBox(
+            color: i == 0 ? Colors.transparent : colour(i - 1),
+            child: ReportCard(
+              record: r,
+              status: statuses[i],
+              color: colour(i),
+              open: i == records.length - 1,
+              onTap: onTap == null ? null : () => onTap!(r),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One report as a card in its status colour.
+class ReportCard extends StatelessWidget {
+  const ReportCard({
+    super.key,
+    required this.record,
+    required this.status,
+    this.color,
+    this.open = true,
+    this.onTap,
+  });
+
+  final UploadRecord record;
+  final ProtectionStatus status;
+
+  /// Card colour; defaults to the status colour.
+  final Color? color;
+
+  /// Open cards show the photo, place and time; closed ones only the header.
+  final bool open;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final fg = status.onColor;
+    final label = record.verifiedSpecies ?? record.identifiedSpecies;
+    final animal = label == null ? null : SpeciesLookupService.lookupLoaded(label);
+    final name = speciesNameForRecord(record, l);
+    final habitat = record.habitatType;
+    final place =
+        record.location?.address ??
+        (habitat == null ? null : placeName(l, habitat)) ??
+        (record.location?.latitude != null ? l.locationSaved : null);
+    final when = friendlyTime(
+      record.observationDateTime ?? record.timestamp,
+      l10n: l,
+    );
+    final radius = open
+        ? BorderRadius.circular(20)
+        : const BorderRadius.vertical(top: Radius.circular(20));
+
+    final header = Padding(
+      padding: EdgeInsets.fromLTRB(18, 14, 18, open ? 12 : 22),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  [
+                    status.label(l),
+                    if (record.status == 'verified') l.verified,
+                  ].join(' · '),
+                  style: GoogleFonts.anekLatin(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+                Text(
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.anekLatin(
+                    fontSize: open ? 24 : 20,
+                    height: 1.15,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+                if (open &&
+                    animal != null &&
+                    animal.scientificName != animal.name)
+                  Text(
+                    animal.scientificName,
+                    style: GoogleFonts.anekLatin(
+                      fontSize: 15,
+                      fontStyle: FontStyle.italic,
+                      color: fg,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (!open) ...[
+            const SizedBox(width: 12),
+            WildImage(record.imagePath, width: 48, height: 48),
+          ],
+        ],
+      ),
+    );
+
+    return Semantics(
+      button: onTap != null,
+      label: [name, status.label(l), if (place != null) place, when].join(', '),
+      excludeSemantics: true,
+      child: Material(
+        color: color ?? status.color,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: open
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    header,
+                    WildImage(
+                      record.imagePath,
+                      height: 200,
+                      radius: 0,
+                      background: color ?? status.color,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
+                      child: Text(
+                        [if (place != null) place, when].join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.anekLatin(fontSize: 15, color: fg),
+                      ),
+                    ),
+                  ],
+                )
+              : header,
         ),
       ),
     );
