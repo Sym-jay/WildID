@@ -352,81 +352,6 @@ class _IdentifyTabState extends State<IdentifyTab> {
   }
 }
 
-/// One sighting in a list: photo, species, place/time, status tag.
-class SightingRow extends StatelessWidget {
-  const SightingRow({super.key, required this.record, this.onTap});
-
-  final UploadRecord record;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final wild = WildColors.of(context);
-    final l = context.l10n;
-    final status = statusForRecord(record);
-    final habitat = record.habitatType;
-    final place =
-        record.location?.address ??
-        (habitat == null ? null : placeName(l, habitat)) ??
-        (record.location?.latitude != null ? l.locationSaved : null);
-    final when = friendlyTime(
-      record.observationDateTime ?? record.timestamp,
-      l10n: l,
-    );
-    final subtitle = [
-      if (record.status == 'verified') l.verified,
-      if (place != null) place,
-      when,
-    ].join(' · ');
-
-    // Own ink surface: rows sit on a coloured card, which would hide the ripple.
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
-            children: [
-              WildImage(record.imagePath, width: 52, height: 52),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      speciesNameForRecord(record, l),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.anekLatin(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: wild.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.anekLatin(
-                        fontSize: 14,
-                        color: wild.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              StatusTag(status),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Reports as a stack of cards coloured by legal status, newest in front.
 /// Older cards show only their status and species; the last one is open.
 class ReportCardStack extends StatelessWidget {
@@ -457,6 +382,7 @@ class ReportCardStack extends StatelessWidget {
               status: statuses[i],
               color: colour(i),
               open: i == records.length - 1,
+              stacked: true,
               onTap: onTap == null ? null : () => onTap!(r),
             ),
           ),
@@ -473,6 +399,7 @@ class ReportCard extends StatelessWidget {
     required this.status,
     this.color,
     this.open = true,
+    this.stacked = false,
     this.onTap,
   });
 
@@ -484,6 +411,10 @@ class ReportCard extends StatelessWidget {
 
   /// Open cards show the photo, place and time; closed ones only the header.
   final bool open;
+
+  /// A closed card in a stack: square bottom corners, the next card covers
+  /// them. Closed cards on their own also show place and time.
+  final bool stacked;
   final VoidCallback? onTap;
 
   @override
@@ -502,12 +433,12 @@ class ReportCard extends StatelessWidget {
       record.observationDateTime ?? record.timestamp,
       l10n: l,
     );
-    final radius = open
+    final radius = open || !stacked
         ? BorderRadius.circular(20)
         : const BorderRadius.vertical(top: Radius.circular(20));
 
     final header = Padding(
-      padding: EdgeInsets.fromLTRB(18, 14, 18, open ? 12 : 22),
+      padding: EdgeInsets.fromLTRB(18, 14, 18, open ? 12 : (stacked ? 22 : 14)),
       child: Row(
         children: [
           Expanded(
@@ -536,6 +467,13 @@ class ReportCard extends StatelessWidget {
                     color: fg,
                   ),
                 ),
+                if (!open && !stacked)
+                  Text(
+                    [if (place != null) place, when].join(' · '),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.anekLatin(fontSize: 14, color: fg),
+                  ),
                 if (open &&
                     animal != null &&
                     animal.scientificName != animal.name)
