@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../core/services/archive_service.dart';
@@ -12,7 +13,7 @@ import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'home_screen.dart'
-    show SightingRow, speciesNameForRecord, statusForRecord;
+    show ReportCard, speciesNameForRecord, statusForRecord;
 import 'metadata_form_screen.dart';
 import 'species_detail_screen.dart';
 
@@ -129,20 +130,36 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
                 )
               else
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                  sliver: DecoratedSliver(
-                    decoration: BoxDecoration(
-                      color: wild.card,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    sliver: SliverList.separated(
-                      itemCount: shown.length,
-                      separatorBuilder: (_, __) => const Divider(indent: 78),
-                      itemBuilder: (context, i) => SightingRow(
-                        record: shown[i],
-                        onTap: () => showSightingSheet(context, shown[i].id),
-                      ),
-                    ),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverList.list(
+                    children: [
+                      for (final (month, records) in _byMonth(shown, l)) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              month,
+                              style: GoogleFonts.anekLatin(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: wild.ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                        for (final r in records)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: ReportCard(
+                              record: r,
+                              status: statusForRecord(r),
+                              open: false,
+                              onTap: () => showSightingSheet(context, r.id),
+                            ),
+                          ),
+                      ],
+                    ],
                   ),
                 ),
             ],
@@ -151,6 +168,21 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
       ),
     );
   }
+}
+
+/// Reports grouped by month, in the order given (newest first).
+List<(String, List<UploadRecord>)> _byMonth(
+  List<UploadRecord> records,
+  AppLocalizations l,
+) {
+  final groups = <(String, List<UploadRecord>)>[];
+  final format = DateFormat.yMMMM(l.localeName);
+  for (final r in records) {
+    final month = format.format(r.observationDateTime ?? r.timestamp);
+    if (groups.isEmpty || groups.last.$1 != month) groups.add((month, []));
+    groups.last.$2.add(r);
+  }
+  return groups;
 }
 
 /// Bottom sheet with one sighting's details and actions.
