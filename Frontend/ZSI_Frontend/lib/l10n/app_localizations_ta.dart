@@ -841,6 +841,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get aboutVisitZsi => 'ZSI இணையதளத்தைப் பார்வையிடு';
 
   @override
+  String get photoCredits => 'புகைப்பட நன்றி';
+
+  @override
+  String get photoCreditsIntro =>
+      'இந்த இனங்களின் புகைப்படங்கள் திறந்த உரிமங்களின் கீழ் பயன்படுத்தப்படுகின்றன. செயலிக்காக அவற்றின் அளவு குறைக்கப்பட்டுள்ளது.';
+
+  @override
+  String get photoOriginal => 'அசல் புகைப்படம்';
+
+  @override
   String get aboutLinkFailed => 'இணையதளத்தைத் திறக்க முடியவில்லை.';
 
   @override

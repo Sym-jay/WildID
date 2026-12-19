@@ -1,3 +1,20 @@
+/// Who took a photo and under which licence it may be used.
+class ImageCredit {
+  const ImageCredit({
+    required this.author,
+    required this.license,
+    required this.licenseUrl,
+    required this.source,
+  });
+
+  final String author;
+  final String license;
+  final String licenseUrl;
+
+  /// Page the photo came from.
+  final String source;
+}
+
 class Animal {
   final String name;
   final String scientificName;
@@ -9,6 +26,9 @@ class Animal {
   final String iucnUrl;
   final String imageUrl;
   final List<String> additionalImageUrls;
+
+  /// Null for older photos whose source was never recorded.
+  final ImageCredit? imageCredit;
 
   /// Other names the model may use for this species (old common names,
   /// misspelt scientific names in the training labels).
@@ -22,6 +42,7 @@ class Animal {
     required this.iucnUrl,
     required this.imageUrl,
     this.additionalImageUrls = const [],
+    this.imageCredit,
     this.aliases = const [],
   });
 

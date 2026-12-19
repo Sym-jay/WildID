@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:fish_id_india/core/services/archive_service.dart';
 import 'package:fish_id_india/core/services/species_lookup_service.dart';
 import 'package:fish_id_india/core/theme/app_theme.dart';
+import 'package:fish_id_india/dialogs/photo_credits_screen.dart';
 import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/screens/browse_species_screen.dart';
 import 'package:fish_id_india/screens/home_screen.dart';
@@ -55,6 +56,7 @@ void main() {
     'Profile': () => const ProfileScreen(),
     'Sign in': () => const LoginScreen(),
     'Register': () => const RegisterScreen(),
+    'Photo credits': () => const PhotoCreditsScreen(),
   };
 
   for (final locale in const [Locale('en'), Locale('ml')]) {

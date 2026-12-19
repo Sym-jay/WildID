@@ -224,6 +224,12 @@
     "description": "Giant Grouper (Epinephelus lanceolatus) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Epinephelus%20lanceolatus",
     "imageUrl": "assets/species_images/giant_grouper.jpg",
+    "imageCredit": {
+      "author": "Ewout Knoester",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://www.inaturalist.org/observations/25016726"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -290,6 +296,12 @@
     "description": "Reunion Seahorse (Hippocampus borboniensis) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Hippocampus%20borboniensis",
     "imageUrl": "assets/species_images/reunion_seahorse.jpg",
+    "imageCredit": {
+      "author": "Ewout Knoester",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://www.inaturalist.org/observations/326778311"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -437,6 +449,12 @@
     "description": "Whale Shark (Rhincodon typus) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhincodon%20typus",
     "imageUrl": "assets/species_images/whale_shark.jpg",
+    "imageCredit": {
+      "author": "FGBNMS/Eckert",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhincodon_typus_fgbnms.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -554,6 +572,12 @@
     "description": "Porcupine Ray (Urogymnus asperrimus) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Urogymnus%20asperrimus",
     "imageUrl": "assets/species_images/porcupine_ray.jpg",
+    "imageCredit": {
+      "author": "Rucha Karkarey",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Porcupine_ray_from_Lakshadweep.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -572,6 +596,12 @@
     "description": "Gollum Snakehead (Aenigmachanna gollum) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Aenigmachanna%20gollum",
     "imageUrl": "assets/species_images/gollum_snakehead.jpg",
+    "imageCredit": {
+      "author": "Ralf Britz, Neelesh Dahanukar, V. K. Anoop, Siby Philip, Brett Clark, Rajeev Raghavan & Lukas Rüber",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aenigmachanna_gollum.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },

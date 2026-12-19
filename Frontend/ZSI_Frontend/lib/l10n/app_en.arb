@@ -401,6 +401,9 @@
   "aboutMinistry": "Ministry of Environment, Forest and Climate Change",
   "aboutGovt": "Government of India",
   "aboutVisitZsi": "Visit the ZSI website",
+  "photoCredits": "Photo credits",
+  "photoCreditsIntro": "These species photos are used under open licences. They were made smaller for the app.",
+  "photoOriginal": "Original photo",
   "aboutLinkFailed": "Could not open the website.",
   "helpTitle": "Help"
 }

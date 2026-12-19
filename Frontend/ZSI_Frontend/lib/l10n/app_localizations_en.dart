@@ -825,6 +825,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutVisitZsi => 'Visit the ZSI website';
 
   @override
+  String get photoCredits => 'Photo credits';
+
+  @override
+  String get photoCreditsIntro =>
+      'These species photos are used under open licences. They were made smaller for the app.';
+
+  @override
+  String get photoOriginal => 'Original photo';
+
+  @override
   String get aboutLinkFailed => 'Could not open the website.';
 
   @override

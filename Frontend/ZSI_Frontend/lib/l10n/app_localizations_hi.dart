@@ -823,6 +823,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get aboutVisitZsi => 'ZSI की वेबसाइट देखें';
 
   @override
+  String get photoCredits => 'फ़ोटो का श्रेय';
+
+  @override
+  String get photoCreditsIntro =>
+      'इन प्रजातियों की फ़ोटो खुले लाइसेंस के तहत इस्तेमाल की गई हैं। ऐप के लिए इनका आकार छोटा किया गया है।';
+
+  @override
+  String get photoOriginal => 'मूल फ़ोटो';
+
+  @override
   String get aboutLinkFailed => 'वेबसाइट नहीं खुली।';
 
   @override
