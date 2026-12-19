@@ -1584,6 +1584,24 @@ abstract class AppLocalizations {
   /// **'Visit the ZSI website'**
   String get aboutVisitZsi;
 
+  /// No description provided for @photoCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo credits'**
+  String get photoCredits;
+
+  /// No description provided for @photoCreditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These species photos are used under open licences. They were made smaller for the app.'**
+  String get photoCreditsIntro;
+
+  /// No description provided for @photoOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original photo'**
+  String get photoOriginal;
+
   /// No description provided for @aboutLinkFailed.
   ///
   /// In en, this message translates to:

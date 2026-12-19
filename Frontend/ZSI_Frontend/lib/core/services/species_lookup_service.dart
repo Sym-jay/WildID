@@ -26,6 +26,21 @@ class SpeciesLookupService {
         additionalImageUrls: json['additionalImageUrls'] != null
             ? List<String>.from(json['additionalImageUrls'] as List)
             : const [],
+        imageCredit: switch (json['imageCredit']) {
+          {
+            'author': final String author,
+            'license': final String license,
+            'licenseUrl': final String licenseUrl,
+            'source': final String source,
+          } =>
+            ImageCredit(
+              author: author,
+              license: license,
+              licenseUrl: licenseUrl,
+              source: source,
+            ),
+          _ => null,
+        },
         aliases: json['aliases'] != null
             ? List<String>.from(json['aliases'] as List)
             : const [],

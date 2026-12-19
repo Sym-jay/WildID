@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/theme/app_theme.dart';
 import '../l10n/l10n.dart';
+import 'photo_credits_screen.dart';
 
 /// Profile › About WildID: what the app does, its limits, and who made it.
 class AboutScreen extends StatelessWidget {
@@ -99,6 +100,13 @@ class AboutScreen extends StatelessWidget {
             onPressed: () => _openWebsite(context),
             icon: const Icon(Icons.open_in_new),
             label: Text(l.aboutVisitZsi),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const PhotoCreditsScreen()),
+            ),
+            child: Text(l.photoCredits),
           ),
         ],
       ),

@@ -827,6 +827,16 @@ class AppLocalizationsMl extends AppLocalizations {
   String get aboutVisitZsi => 'ZSI വെബ്സൈറ്റ് സന്ദർശിക്കുക';
 
   @override
+  String get photoCredits => 'ഫോട്ടോ കടപ്പാട്';
+
+  @override
+  String get photoCreditsIntro =>
+      'ഈ ഇനങ്ങളുടെ ഫോട്ടോകൾ തുറന്ന ലൈസൻസുകൾ പ്രകാരം ഉപയോഗിക്കുന്നു. ആപ്പിനായി അവയുടെ വലുപ്പം കുറച്ചിട്ടുണ്ട്.';
+
+  @override
+  String get photoOriginal => 'യഥാർത്ഥ ഫോട്ടോ';
+
+  @override
   String get aboutLinkFailed => 'വെബ്സൈറ്റ് തുറക്കാനായില്ല.';
 
   @override
