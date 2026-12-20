@@ -13,6 +13,7 @@ import 'dart:io';
 import 'package:fish_id_india/app.dart';
 import 'package:fish_id_india/core/services/archive_service.dart';
 import 'package:fish_id_india/main.dart' as entry;
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

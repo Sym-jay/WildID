@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -137,7 +138,7 @@ class _BrowseSpeciesScreenState extends State<BrowseSpeciesScreen> {
                     ),
                     sliver: SliverList.separated(
                       itemCount: shown.length,
-                      separatorBuilder: (_, __) => const Divider(indent: 82),
+                      separatorBuilder: (_, _) => const Divider(indent: 82),
                       itemBuilder: (context, i) =>
                           _SpeciesRow(animal: shown[i]),
                     ),

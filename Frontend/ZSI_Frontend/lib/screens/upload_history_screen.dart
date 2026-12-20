@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -93,7 +94,7 @@ class _UploadHistoryScreenState extends State<UploadHistoryScreen> {
       ),
       body: ValueListenableBuilder<int>(
         valueListenable: ArchiveService.changes,
-        builder: (context, _, __) {
+        builder: (context, _, _) {
           final all = ArchiveService.getUploadHistory();
           final shown = all.where(_matches).toList();
           return CustomScrollView(
@@ -234,7 +235,7 @@ class _SightingSheet extends StatelessWidget {
     final wild = WildColors.of(context);
     return ValueListenableBuilder<int>(
       valueListenable: ArchiveService.changes,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final record = ArchiveService.getById(recordId);
         if (record == null) return const SizedBox(height: 120);
         final status = statusForRecord(record);

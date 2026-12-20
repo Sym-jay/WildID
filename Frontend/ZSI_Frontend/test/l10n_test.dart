@@ -6,6 +6,7 @@ import 'package:fish_id_india/core/services/auth_service.dart';
 import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/screens/metadata_form_screen.dart';
 import 'package:fish_id_india/widgets/wild_widgets.dart';
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

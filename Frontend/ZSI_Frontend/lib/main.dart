@@ -1,4 +1,5 @@
 // lib/main.dart - Phase 1: Riverpod Integration
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';

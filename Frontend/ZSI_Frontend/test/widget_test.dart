@@ -8,6 +8,7 @@ import 'package:fish_id_india/core/theme/app_theme.dart';
 import 'package:fish_id_india/l10n/l10n.dart';
 import 'package:fish_id_india/shared/models/index.dart';
 import 'package:fish_id_india/widgets/wild_widgets.dart';
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
