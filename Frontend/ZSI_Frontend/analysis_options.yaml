@@ -35,3 +35,7 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+# Flutter 3.47 deprecated package:flutter/material.dart in favour of
+# package:material_ui. Until the app moves over, each import of the old library
+# has its own "ignore: deprecated_member_use", so other deprecations still show.

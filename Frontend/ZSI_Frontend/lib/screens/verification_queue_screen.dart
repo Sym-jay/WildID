@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -56,20 +57,22 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
       body: FutureBuilder<List<Animal>>(
         future: _species,
         builder: (context, snapshot) {
-          if (!snapshot.hasData)
+          if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
+          }
           final species = snapshot.data!;
           return ValueListenableBuilder<int>(
             valueListenable: ArchiveService.changes,
-            builder: (context, _, __) {
+            builder: (context, _, _) {
               final pending =
                   ArchiveService.getUploadHistory()
                       .where((r) => r.status == 'pending')
                       .toList()
                     ..sort((a, b) {
                       // Uncertain ones first, then oldest first.
-                      if (a.needsVerification != b.needsVerification)
+                      if (a.needsVerification != b.needsVerification) {
                         return a.needsVerification ? -1 : 1;
+                      }
                       return a.timestamp.compareTo(b.timestamp);
                     });
               if (pending.isEmpty) {
@@ -82,7 +85,7 @@ class _VerificationQueueScreenState extends State<VerificationQueueScreen> {
               return ListView.separated(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 itemCount: pending.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemBuilder: (context, i) {
                   final r = pending[i];
                   return Material(

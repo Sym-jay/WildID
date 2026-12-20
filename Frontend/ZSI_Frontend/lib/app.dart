@@ -1,4 +1,5 @@
 // lib/app.dart - ZSI Wildlife App Root Widget
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'core/services/locale_service.dart';
 import 'core/theme/app_theme.dart';

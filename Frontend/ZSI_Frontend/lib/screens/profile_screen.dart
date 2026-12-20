@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -153,7 +154,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l.profile)),
       body: ValueListenableBuilder<int>(
         valueListenable: ArchiveService.changes,
-        builder: (context, _, __) {
+        builder: (context, _, _) {
           final stats = ArchiveService.getStatistics();
           final review = ArchiveService.getNeedsVerification().length;
           return ListView(

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 // lib/core/config/error_handler.dart
 
 /// Base exception class for the application
@@ -27,10 +29,10 @@ abstract class AppException implements Exception {
 /// Network-related errors (API calls, timeouts, connection)
 class NetworkException extends AppException {
   NetworkException(
-    String message, {
-    dynamic originalError,
-    StackTrace? stackTrace,
-  }) : super(message, originalError: originalError, stackTrace: stackTrace);
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
 
   @override
   String getUserMessage() =>
@@ -40,10 +42,10 @@ class NetworkException extends AppException {
 /// Validation errors (invalid input, file too large)
 class ValidationException extends AppException {
   ValidationException(
-    String message, {
-    dynamic originalError,
-    StackTrace? stackTrace,
-  }) : super(message, originalError: originalError, stackTrace: stackTrace);
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
 
   @override
   String getUserMessage() => message;
@@ -52,10 +54,10 @@ class ValidationException extends AppException {
 /// Database operation errors
 class AppDatabaseException extends AppException {
   AppDatabaseException(
-    String message, {
-    dynamic originalError,
-    StackTrace? stackTrace,
-  }) : super(message, originalError: originalError, stackTrace: stackTrace);
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
 
   @override
   String getUserMessage() =>
@@ -65,10 +67,10 @@ class AppDatabaseException extends AppException {
 /// Authentication/authorization errors
 class AuthException extends AppException {
   AuthException(
-    String message, {
-    dynamic originalError,
-    StackTrace? stackTrace,
-  }) : super(message, originalError: originalError, stackTrace: stackTrace);
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
 
   @override
   String getUserMessage() => 'Authentication failed. Please log in again.';
@@ -77,10 +79,10 @@ class AuthException extends AppException {
 /// Generic application errors
 class AppError extends AppException {
   AppError(
-    String message, {
-    dynamic originalError,
-    StackTrace? stackTrace,
-  }) : super(message, originalError: originalError, stackTrace: stackTrace);
+    super.message, {
+    super.originalError,
+    super.stackTrace,
+  });
 
   @override
   String getUserMessage() => 'An error occurred. Please try again.';
@@ -109,7 +111,7 @@ StackTrace: $stackTrace
 
     // Print to console in debug mode only
     assert(() {
-      print(errorMsg);
+      debugPrint(errorMsg);
       return true;
     }());
   }
@@ -119,7 +121,7 @@ StackTrace: $stackTrace
     final timestamp = DateTime.now().toIso8601String();
     final log = '[$timestamp] INFO: $message';
     assert(() {
-      print(log);
+      debugPrint(log);
       return true;
     }());
   }
@@ -129,7 +131,7 @@ StackTrace: $stackTrace
     final timestamp = DateTime.now().toIso8601String();
     final log = '[$timestamp] WARNING: $message';
     assert(() {
-      print(log);
+      debugPrint(log);
       return true;
     }());
   }

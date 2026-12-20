@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -127,7 +128,7 @@ class WildImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final wild = WildColors.of(context);
-    Widget fallback(BuildContext _, Object __, StackTrace? ___) => Container(
+    Widget fallback(BuildContext _, Object _, StackTrace? _) => Container(
       width: width,
       height: height,
       color: wild.line,

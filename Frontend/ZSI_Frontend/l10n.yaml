@@ -3,3 +3,6 @@ template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-dir: lib/l10n
 nullable-getter: false
+# The generator still names the Material classes that Flutter 3.47 moved to
+# package:material_ui.
+header: "// ignore_for_file: deprecated_member_use"

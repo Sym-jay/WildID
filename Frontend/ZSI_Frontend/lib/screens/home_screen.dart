@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -245,7 +246,7 @@ class _IdentifyTabState extends State<IdentifyTab> {
               sliver: SliverToBoxAdapter(
                 child: ValueListenableBuilder<int>(
                   valueListenable: ArchiveService.changes,
-                  builder: (context, _, __) => _recent(context, wild),
+                  builder: (context, _, _) => _recent(context, wild),
                 ),
               ),
             ),
@@ -469,7 +470,7 @@ class ReportCard extends StatelessWidget {
                 ),
                 if (!open && !stacked)
                   Text(
-                    [if (place != null) place, when].join(' · '),
+                    [?place, when].join(' · '),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.anekLatin(fontSize: 14, color: fg),
@@ -498,7 +499,7 @@ class ReportCard extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      label: [name, status.label(l), if (place != null) place, when].join(', '),
+      label: [name, status.label(l), ?place, when].join(', '),
       excludeSemantics: true,
       child: Material(
         color: color ?? status.color,
@@ -520,7 +521,7 @@ class ReportCard extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
                       child: Text(
-                        [if (place != null) place, when].join(' · '),
+                        [?place, when].join(' · '),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.anekLatin(fontSize: 15, color: fg),

@@ -13,6 +13,7 @@ import 'package:fish_id_india/screens/profile_screen.dart';
 import 'package:fish_id_india/screens/register_screen.dart';
 import 'package:fish_id_india/screens/species_detail_screen.dart';
 import 'package:fish_id_india/screens/upload_history_screen.dart';
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';

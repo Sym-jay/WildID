@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,11 +41,11 @@ class _SplashScreenState extends State<SplashScreen> {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 400),
-        pageBuilder: (_, __, ___) =>
+        pageBuilder: (_, _, _) =>
             AuthService.isLoggedIn ? const HomeScreen() : const LoginScreen(),
         // Fade through the brand colour, so the splash text never shows
         // through the next screen's fields.
-        transitionsBuilder: (_, animation, __, child) => FadeTransition(
+        transitionsBuilder: (_, animation, _, child) => FadeTransition(
           opacity: CurvedAnimation(
             parent: animation,
             curve: const Interval(0, 0.4, curve: Curves.easeOut),

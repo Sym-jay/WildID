@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -61,7 +62,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
     super.dispose();
   }
 
-  /// Notes are stored as "Condition: Alive. <free text>".
+  /// Notes are stored as `Condition: Alive. <free text>`.
   static (String?, String) _splitNotes(String? stored) {
     if (stored == null) return (null, '');
     final match = RegExp(
@@ -167,7 +168,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
                 for (final c in MetadataFormScreen.conditions)
                   ButtonSegment(value: c, label: Text(conditionName(l, c))),
               ],
-              selected: {if (_condition != null) _condition!},
+              selected: {?_condition},
               onSelectionChanged: (s) =>
                   setState(() => _condition = s.isEmpty ? null : s.first),
             ),
