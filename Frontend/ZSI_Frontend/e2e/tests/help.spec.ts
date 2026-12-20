@@ -26,6 +26,6 @@ test('about says what WildID does, its limits and who made it', async ({ page })
 
   // Creative Commons photos need a visible credit and licence.
   await page.getByRole('button', { name: 'Photo credits' }).click();
-  await expect(page.getByText('Ewout Knoester').first()).toBeVisible();
-  await expect(page.getByRole('button', { name: 'CC BY-SA 4.0' }).first()).toBeVisible();
+  await expect(page.getByText('Ben Jobson').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'CC BY 4.0' }).first()).toBeVisible();
 });

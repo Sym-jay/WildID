@@ -71,6 +71,12 @@
     "description": "Silvertip Shark (Carcharhinus albimarginatus) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20albimarginatus",
     "imageUrl": "assets/species_images/carcharhinus_albimarginatus.jpg",
+    "imageCredit": {
+      "author": "Albert kok",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Silvertip_shark.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -89,6 +95,12 @@
     "description": "Graceful Shark (Carcharhinus amblyrhynchoides) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20amblyrhynchoides",
     "imageUrl": "assets/species_images/carcharhinus_amblyrhynchoides.jpg",
+    "imageCredit": {
+      "author": "Tassapon Krajangdara",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcharhinus_amblyrhynchoides_phuket.JPG"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -134,6 +146,12 @@
     "description": "Silky Shark (Carcharhinus falciformis) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20falciformis",
     "imageUrl": "assets/species_images/carcharhinus_falciformis.jpg",
+    "imageCredit": {
+      "author": "Marc Taquet",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Requin_soyeux_(Carcharhinus_falciformis)_sous_DCP_d%C3%A9rivant_(Ifremer_00577-68947_-_27940).jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -365,6 +383,12 @@
     "description": "Shortfin Devil Ray (Mobula kuhlii) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20kuhlii",
     "imageUrl": "assets/species_images/mobula_kuhli.jpg",
+    "imageCredit": {
+      "author": "Daniel Benák",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mobula_kuhlii_Benak_(cropped).jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2,
     "aliases": [
@@ -377,6 +401,12 @@
     "description": "Giant Devil Ray (Mobula mobular) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20mobular",
     "imageUrl": "assets/species_images/mobula_mobular.jpg",
+    "imageCredit": {
+      "author": "Claireelizabethhh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:M_japanica.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -395,6 +425,12 @@
     "description": "Bentfin Devil Ray (Mobula thurstoni) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20thurstoni",
     "imageUrl": "assets/species_images/mobula_thurstoni.jpg",
+    "imageCredit": {
+      "author": "Ben Jobson",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mobula_thurstoni_(cropped).jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -413,6 +449,12 @@
     "description": "Blue Shark (Prionace glauca) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Prionace%20glauca",
     "imageUrl": "assets/species_images/prionace_glauca.jpg",
+    "imageCredit": {
+      "author": "Shane Anderson / NOAA",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA",
+      "source": "https://commons.wikimedia.org/wiki/File:Prionace_glauca_channel_islands.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -440,6 +482,12 @@
     "description": "Bowmouth Guitarfish (Rhina ancylostomus) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhina%20ancylostomus",
     "imageUrl": "assets/species_images/bowmouth_guitarfish.jpg",
+    "imageCredit": {
+      "author": "Brian Gratwicke",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhina_ancylostoma_georgia.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -509,6 +557,12 @@
     "description": "White-spotted Guitarfish (Rhynchobatus australiae) is listed in Schedule I of India's Wildlife (Protection) Act, 1972. Catching, keeping, trading or harming it is prohibited.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhynchobatus%20australiae",
     "imageUrl": "assets/species_images/white-spotted_guitarfish.jpg",
+    "imageCredit": {
+      "author": "apteryx54",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitespotted_guitarfish_(Rhynchobatus_australiae).jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 1
   },
@@ -527,6 +581,12 @@
     "description": "Spadenose Shark (Scoliodon laticaudus) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Scoliodon%20laticaudus",
     "imageUrl": "assets/species_images/scoliodon_laticaudus.jpg",
+    "imageCredit": {
+      "author": "Kavana V Nayak",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Spadenose_Shark_(Scoliodon_laticaudus)..jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
@@ -611,6 +671,12 @@
     "description": "Oceanic Whitetip Shark (Carcharhinus longimanus) is listed in Schedule II of India's Wildlife (Protection) Act, 1972. It is a protected species; catching or trading it is regulated by law.",
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20longimanus",
     "imageUrl": "assets/species_images/oceanic_whitetip_shark.jpg",
+    "imageCredit": {
+      "author": "Daniel Benák",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcharhinus_longimanus_334402825.jpg"
+    },
     "additionalImageUrls": [],
     "schedule": 2
   },
