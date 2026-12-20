@@ -32,8 +32,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      # Infos (deprecations) are reported but only errors and warnings fail.
-      - run: flutter analyze --no-fatal-infos
+      # Any issue fails the job, info notes included.
+      - run: flutter analyze
       - run: flutter test
 
   web-e2e:
