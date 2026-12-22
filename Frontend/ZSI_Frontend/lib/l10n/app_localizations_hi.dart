@@ -210,6 +210,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noLocation => 'स्थान नहीं (जोड़ने के लिए GPS चालू करें)';
 
   @override
+  String get galleryNote =>
+      'यह फ़ोटो गैलरी से है। जीव को कहाँ और कब देखा, यह जोड़ें।';
+
+  @override
+  String get stillThere => 'मैं अभी भी वहीं हूँ';
+
+  @override
+  String get dateUnknown => 'तारीख पता नहीं';
+
+  @override
+  String get setDate => 'तारीख जोड़ें';
+
+  @override
   String get errorGeneric =>
       'फ़ोटो की जाँच में कुछ गड़बड़ हुई। फिर से कोशिश करें।';
 

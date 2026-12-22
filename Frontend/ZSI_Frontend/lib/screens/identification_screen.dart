@@ -23,9 +23,16 @@ import 'species_detail_screen.dart';
 const double kConfidentMatch = 0.5;
 
 class IdentificationScreen extends StatefulWidget {
-  const IdentificationScreen({super.key, required this.image});
+  const IdentificationScreen({
+    super.key,
+    required this.image,
+    required this.source,
+  });
 
   final XFile image;
+
+  /// A gallery photo may have been taken somewhere else, long ago.
+  final ImageSource source;
 
   @override
   State<IdentificationScreen> createState() => _IdentificationScreenState();
@@ -40,6 +47,9 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   bool _working = true;
   UploadRecord? _record;
   bool _locating = false;
+  bool _locationFailed = false;
+
+  bool get _fromGallery => widget.source == ImageSource.gallery;
 
   @override
   void initState() {
@@ -57,7 +67,9 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     });
     // Ask for location while the photo is being identified, but never hold
     // the answer back for it: a cold GPS at sea can take half a minute.
-    final locationFuture = LocationService.currentLocation();
+    final locationFuture = _fromGallery
+        ? null
+        : LocationService.currentLocation();
     try {
       await SpeciesLookupService.loadSpecies();
       final outcome = await IdentificationService.identify(widget.image);
@@ -69,9 +81,12 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         image: widget.image,
         identifiedSpecies: top?.label,
         confidence: top?.confidence,
+        observationDateTime: _fromGallery ? null : DateTime.now(),
       );
       // Runs on even if the user leaves this screen.
-      unawaited(_attachLocation(record.id, locationFuture));
+      if (locationFuture != null) {
+        unawaited(_attachLocation(record.id, locationFuture));
+      }
       if (!mounted) return;
       setState(() {
         _outcome = outcome;
@@ -102,10 +117,33 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     if (!mounted) return;
     setState(() {
       _locating = false;
+      _locationFailed = location == null;
       if (_record?.id == recordId) {
         _record = ArchiveService.getById(recordId) ?? _record;
       }
     });
+  }
+
+  /// The person says they are still where they saw the animal.
+  void _useCurrentLocation() {
+    final record = _record;
+    if (record == null) return;
+    setState(() {
+      unawaited(_attachLocation(record.id, LocationService.currentLocation()));
+    });
+  }
+
+  Future<void> _setDate() async {
+    final record = _record;
+    if (record == null) return;
+    final when = await pickSightingTime(context, null);
+    if (when == null) return;
+    // The location may have arrived while the pickers were open.
+    final updated = (ArchiveService.getById(record.id) ?? record).copyWith(
+      observationDateTime: when,
+    );
+    await ArchiveService.updateRecord(updated);
+    if (mounted) setState(() => _record = updated);
   }
 
   /// The user's language, whatever the error's own (English) message says.
@@ -156,7 +194,10 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
     }
     if (image == null || !mounted) return;
     await Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => IdentificationScreen(image: image!)),
+      MaterialPageRoute(
+        builder: (_) =>
+            IdentificationScreen(image: image!, source: ImageSource.camera),
+      ),
     );
   }
 
@@ -670,46 +711,97 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   }
 
   Widget _savedLine(WildColors wild) {
+    final l = context.l10n;
+    final loc = MaterialLocalizations.of(context);
     final location = _record?.location;
+    final seen = _record?.observationDateTime;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(
-              Icons.check_circle_outline,
-              size: 20,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                (_record?.needsVerification ?? false)
-                    ? context.l10n.savedForReview
-                    : context.l10n.saved,
-                style: GoogleFonts.anekLatin(fontSize: 15, color: wild.ink),
-              ),
-            ),
-          ],
+        _factLine(
+          wild,
+          Icons.check_circle_outline,
+          (_record?.needsVerification ?? false) ? l.savedForReview : l.saved,
+          iconColor: Theme.of(context).colorScheme.primary,
+          textColor: wild.ink,
         ),
         const SizedBox(height: 6),
-        Row(
-          children: [
-            Icon(Icons.place_outlined, size: 20, color: wild.muted),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                location != null
-                    ? LocationService.format(location)
-                    : _locating
-                    ? context.l10n.findingLocation
-                    : context.l10n.noLocation,
-                style: GoogleFonts.anekLatin(fontSize: 15, color: wild.muted),
-              ),
+        _factLine(
+          wild,
+          Icons.place_outlined,
+          location != null
+              ? LocationService.format(location)
+              : _locating
+              ? l.findingLocation
+              : _fromGallery && !_locationFailed
+              ? l.noLocationSaved
+              : l.noLocation,
+        ),
+        if (_fromGallery) ...[
+          const SizedBox(height: 6),
+          _factLine(
+            wild,
+            Icons.schedule,
+            seen == null
+                ? l.dateUnknown
+                : '${loc.formatMediumDate(seen)}, ${loc.formatTimeOfDay(TimeOfDay.fromDateTime(seen))}',
+          ),
+          if (location == null || seen == null) ...[
+            const SizedBox(height: 12),
+            Semantics(
+              container: true,
+              child: _note(wild, Icons.photo_library_outlined, l.galleryNote),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (location == null)
+                  OutlinedButton.icon(
+                    onPressed: _locating ? null : _useCurrentLocation,
+                    icon: const Icon(Icons.my_location),
+                    label: Text(l.stillThere),
+                  ),
+                if (seen == null)
+                  OutlinedButton.icon(
+                    onPressed: _setDate,
+                    icon: const Icon(Icons.event_outlined),
+                    label: Text(l.setDate),
+                  ),
+              ],
             ),
           ],
-        ),
+        ],
       ],
+    );
+  }
+
+  Widget _factLine(
+    WildColors wild,
+    IconData icon,
+    String text, {
+    Color? iconColor,
+    Color? textColor,
+  }) {
+    // Its own item for screen readers, not part of the buttons' group label.
+    return Semantics(
+      container: true,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: iconColor ?? wild.muted),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: GoogleFonts.anekLatin(
+                fontSize: 15,
+                color: textColor ?? wild.muted,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

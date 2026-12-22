@@ -179,6 +179,7 @@ List<(String, List<UploadRecord>)> _byMonth(
   final groups = <(String, List<UploadRecord>)>[];
   final format = DateFormat.yMMMM(l.localeName);
   for (final r in records) {
+    // A report without a sighting date is listed when it was saved.
     final month = format.format(r.observationDateTime ?? r.timestamp);
     if (groups.isEmpty || groups.last.$1 != month) groups.add((month, []));
     groups.last.$2.add(r);
@@ -245,12 +246,14 @@ class _SightingSheet extends StatelessWidget {
             : SpeciesLookupService.lookupLoaded(label);
         final loc = MaterialLocalizations.of(context);
         final l = context.l10n;
-        final when = record.observationDateTime ?? record.timestamp;
+        final when = record.observationDateTime;
 
         final facts = <(IconData, String)>[
           (
             Icons.schedule,
-            '${loc.formatMediumDate(when)}, ${loc.formatTimeOfDay(TimeOfDay.fromDateTime(when))}',
+            when == null
+                ? l.dateUnknown
+                : '${loc.formatMediumDate(when)}, ${loc.formatTimeOfDay(TimeOfDay.fromDateTime(when))}',
           ),
           (
             Icons.place_outlined,

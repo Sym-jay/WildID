@@ -72,7 +72,8 @@ class ArchiveService {
     }
   }
 
-  /// Create a sighting for a photo that was just identified.
+  /// Create a sighting for a photo that was just identified. Leave
+  /// [observationDateTime] out when it is not known when the animal was seen.
   static Future<UploadRecord> archiveUpload({
     required XFile image,
     required String? identifiedSpecies,
@@ -94,7 +95,7 @@ class ArchiveService {
           identifiedSpecies == null || (confidence != null && confidence < 0.6),
       location: location,
       status: 'pending',
-      observationDateTime: observationDateTime ?? DateTime.now(),
+      observationDateTime: observationDateTime,
     );
     _records.insert(0, record);
     _notify();
