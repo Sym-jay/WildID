@@ -43,14 +43,15 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
   void initState() {
     super.initState();
     final r = widget.record;
-    _place = MetadataFormScreen.places.contains(r.habitatType) ? r.habitatType : null;
+    // A place that is no longer offered selects nothing, but is kept on saving.
+    _place = r.habitatType;
     final parsed = _splitNotes(r.behaviors);
     _condition = parsed.$1;
     _notes = TextEditingController(text: parsed.$2);
     _depth = TextEditingController(
       text: r.waterDepth == null
           ? ''
-          : r.waterDepth!.toStringAsFixed(r.waterDepth! % 1 == 0 ? 0 : 1),
+          : '${r.waterDepth}'.replaceFirst(RegExp(r'\.0$'), ''),
     );
     _when = r.observationDateTime ?? r.timestamp;
   }
@@ -108,9 +109,9 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
     final current =
         ArchiveService.getById(widget.record.id) ?? widget.record;
     final updated = current.copyWith(
-      habitatType: _place,
-      waterDepth: double.tryParse(_depth.text.trim()),
-      behaviors: combined.isEmpty ? null : combined,
+      habitatType: () => _place,
+      waterDepth: () => double.tryParse(_depth.text.trim()),
+      behaviors: () => combined.isEmpty ? null : combined,
       observationDateTime: _when,
     );
     await ArchiveService.updateRecord(updated);
