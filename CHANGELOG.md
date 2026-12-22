@@ -5,6 +5,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Fixed
+- The CSV export now has the date the animal was seen, the water depth, the GPS accuracy, the
+  expert's notes, and separate columns for the app's species and the expert's. They come after
+  the old columns, which are unchanged. `Timestamp` is still when the report was saved.
 - A report from a gallery photo no longer gets the phone's current place and time, which could
   be far from the sighting. The result asks for them instead: "I am still there" adds the
   current place, "Set date" the date. Until then the report shows "Date not known".

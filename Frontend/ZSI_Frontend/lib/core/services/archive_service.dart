@@ -225,10 +225,14 @@ class ArchiveService {
     return text;
   }
 
+  /// One row per report. New columns go at the end, so that spreadsheets
+  /// built on the older ones keep working. `Timestamp` is when the report was
+  /// saved; `SeenAt` is when the animal was seen, empty when nobody knows.
   static Future<String> exportToCSV() async {
     final buffer = StringBuffer()
       ..writeln(
-        'ID,Timestamp,Species,Confidence,Status,Latitude,Longitude,Habitat,Notes,UserEmail,VerifiedAt',
+        'ID,Timestamp,Species,Confidence,Status,Latitude,Longitude,Habitat,Notes,UserEmail,VerifiedAt,'
+        'SeenAt,DepthMetres,AccuracyMetres,ExpertNotes,AppSpecies,ExpertSpecies',
       );
     for (final r in _visible) {
       buffer.writeln([
@@ -243,6 +247,12 @@ class ArchiveService {
         r.behaviors ?? '',
         r.userEmail ?? 'Guest',
         r.verifiedAt?.toIso8601String() ?? '',
+        r.observationDateTime?.toIso8601String() ?? '',
+        r.waterDepth ?? '',
+        r.location?.accuracy ?? '',
+        r.adminNotes ?? '',
+        r.identifiedSpecies ?? '',
+        r.verifiedSpecies ?? '',
       ].map(csvField).join(','));
     }
     return buffer.toString();
