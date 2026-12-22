@@ -406,6 +406,8 @@ class UploadRecord {
     'comments': comments?.map((c) => c.toJson()).toList(),
   };
 
+  /// A null argument keeps the current value. The details a person can clear
+  /// again are passed as functions, so `habitatType: () => null` removes one.
   UploadRecord copyWith({
     String? imagePath,
     LocationData? location,
@@ -414,11 +416,11 @@ class UploadRecord {
     String? adminNotes,
     String? verifiedSpecies,
     DateTime? verifiedAt,
-    String? habitatType,
+    String? Function()? habitatType,
     double? waterTemperature,
-    double? waterDepth,
+    double? Function()? waterDepth,
     String? waterTurbidity,
-    String? behaviors,
+    String? Function()? behaviors,
     DateTime? observationDateTime,
     List<CommunityVote>? communityVotes,
     int? expertConfidenceScore,
@@ -439,11 +441,11 @@ class UploadRecord {
       adminNotes: adminNotes ?? this.adminNotes,
       verifiedSpecies: verifiedSpecies ?? this.verifiedSpecies,
       verifiedAt: verifiedAt ?? this.verifiedAt,
-      habitatType: habitatType ?? this.habitatType,
+      habitatType: habitatType != null ? habitatType() : this.habitatType,
       waterTemperature: waterTemperature ?? this.waterTemperature,
-      waterDepth: waterDepth ?? this.waterDepth,
+      waterDepth: waterDepth != null ? waterDepth() : this.waterDepth,
       waterTurbidity: waterTurbidity ?? this.waterTurbidity,
-      behaviors: behaviors ?? this.behaviors,
+      behaviors: behaviors != null ? behaviors() : this.behaviors,
       observationDateTime: observationDateTime ?? this.observationDateTime,
       communityVotes: communityVotes ?? this.communityVotes,
       expertConfidenceScore: expertConfidenceScore ?? this.expertConfidenceScore,

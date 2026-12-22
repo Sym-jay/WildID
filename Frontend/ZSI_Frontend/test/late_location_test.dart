@@ -24,7 +24,7 @@ void main() {
 
   test('a late location is added without touching anything else', () async {
     final record = await save();
-    await ArchiveService.updateRecord(record.copyWith(habitatType: 'At sea'));
+    await ArchiveService.updateRecord(record.copyWith(habitatType: () => 'At sea'));
     await ArchiveService.attachLocation(record.id, kochi);
 
     final saved = ArchiveService.getById(record.id)!;

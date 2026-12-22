@@ -5,6 +5,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Fixed
+- Clearing a report's place, condition, depth or notes and saving now removes it. Before, the
+  old value stayed in the report. Depths are no longer rounded to one decimal when a report is
+  opened and saved again.
 - Sign in no longer overflows at large text sizes: the "Create account" button moves to its
   own line. A new widget test opens eight screens on a 320-wide phone at 1.3x and 2x text, in
   English and Malayalam, and fails on any overflow.
