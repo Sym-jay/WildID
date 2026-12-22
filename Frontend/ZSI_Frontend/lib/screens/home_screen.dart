@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -47,6 +48,39 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late int _tab = widget.initialTab;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _recoverLostPhoto());
+  }
+
+  Future<void> _recoverLostPhoto() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final response = await ImagePicker().retrieveLostData();
+      if (!mounted || response.isEmpty) return;
+      final image = response.file ?? response.files?.firstOrNull;
+      if (image != null) {
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => IdentificationScreen(
+              image: image,
+              source: ImageSource.camera,
+            ),
+          ),
+        );
+      } else if (response.exception != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.cameraFailed)),
+        );
+      }
+    } on PlatformException {
+      // Ignore platform errors during startup recovery so normal launch continues.
+    } on MissingPluginException {
+      // Headless widget tests and unsupported hosts may not register image_picker.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
