@@ -6,7 +6,6 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'core/services/feedback_service.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/identification_service.dart';
 import 'core/services/locale_service.dart';
@@ -37,9 +36,6 @@ Future<void> bootstrap({
   // Configure image cache limits to prevent memory bloat
   imageCache.maximumSize = 100;
   imageCache.maximumSizeBytes = 50 * 1024 * 1024;
-
-  // Initialize feedback service
-  await FeedbackService.initialize();
 
   await LocaleService.initialize();
 

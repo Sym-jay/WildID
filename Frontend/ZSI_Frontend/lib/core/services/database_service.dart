@@ -140,30 +140,6 @@ class DatabaseService {
     return maps.map((map) => _mapToUploadRecord(map)).toList();
   }
 
-  // Get unverified sightings (admin queue)
-  static Future<List<UploadRecord>> getUnverifiedSightings() async {
-    final db = await _getDatabase();
-    final maps = await db.query(
-      uploadRecordsTable,
-      where: "status = ? AND needsVerification = 1",
-      whereArgs: ['pending'],
-      orderBy: 'timestamp ASC',
-    );
-    return maps.map((map) => _mapToUploadRecord(map)).toList();
-  }
-
-  // Get pending sightings
-  static Future<List<UploadRecord>> getPendingSightings() async {
-    final db = await _getDatabase();
-    final maps = await db.query(
-      uploadRecordsTable,
-      where: "status = ?",
-      whereArgs: ['pending'],
-      orderBy: 'timestamp DESC',
-    );
-    return maps.map((map) => _mapToUploadRecord(map)).toList();
-  }
-
   // Get verified sightings
   static Future<List<UploadRecord>> getVerifiedSightings() async {
     final db = await _getDatabase();
@@ -176,17 +152,6 @@ class DatabaseService {
     return maps.map((map) => _mapToUploadRecord(map)).toList();
   }
 
-  // Update a sighting record
-  static Future<void> updateSighting(UploadRecord record) async {
-    final db = await _getDatabase();
-    await db.update(
-      uploadRecordsTable,
-      _uploadRecordToMap(record),
-      where: 'id = ?',
-      whereArgs: [record.id],
-    );
-  }
-
   // Delete a sighting
   static Future<void> deleteSighting(String recordId) async {
     final db = await _getDatabase();
@@ -194,79 +159,6 @@ class DatabaseService {
       uploadRecordsTable,
       where: 'id = ?',
       whereArgs: [recordId],
-    );
-  }
-
-  // Save expert verification
-  static Future<void> saveVerification(ExpertVerification verification) async {
-    final db = await _getDatabase();
-    await db.insert(
-      expertVerificationsTable,
-      _verificationToMap(verification),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
-
-  // Get verifications for a record
-  static Future<List<ExpertVerification>> getVerificationsForRecord(String recordId) async {
-    final db = await _getDatabase();
-    final maps = await db.query(
-      expertVerificationsTable,
-      where: 'recordId = ?',
-      whereArgs: [recordId],
-      orderBy: 'verifiedAt DESC',
-    );
-    return maps.map((map) => _mapToVerification(map)).toList();
-  }
-
-  // Get all verifications
-  static Future<List<ExpertVerification>> getAllVerifications() async {
-    final db = await _getDatabase();
-    final maps = await db.query(
-      expertVerificationsTable,
-      orderBy: 'verifiedAt DESC',
-    );
-    return maps.map((map) => _mapToVerification(map)).toList();
-  }
-
-  // Save community votes
-  static Future<void> saveCommunityVote(CommunityVote vote, String recordId) async {
-    final db = await _getDatabase();
-    await db.insert(
-      communityVotesTable,
-      {
-        'id': '${recordId}_${vote.userId}',
-        'recordId': recordId,
-        'userId': vote.userId,
-        'suggestedSpecies': vote.suggestedSpecies,
-        'voteCount': vote.voteCount,
-        'createdAt': vote.createdAt.toIso8601String(),
-        'voters': jsonEncode(vote.voters),
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
-
-  // Get community votes for a record
-  static Future<List<CommunityVote>> getCommunityVotesForRecord(String recordId) async {
-    final db = await _getDatabase();
-    final maps = await db.query(
-      communityVotesTable,
-      where: 'recordId = ?',
-      whereArgs: [recordId],
-      orderBy: 'voteCount DESC',
-    );
-    return maps.map((map) => _mapToCommunityVote(map)).toList();
-  }
-
-  // Clear old records (for cleanup)
-  static Future<void> deleteOldRecords(Duration olderThan) async {
-    final db = await _getDatabase();
-    final cutoffDate = DateTime.now().subtract(olderThan);
-    await db.delete(
-      uploadRecordsTable,
-      where: 'timestamp < ?',
-      whereArgs: [cutoffDate.toIso8601String()],
     );
   }
 
@@ -352,44 +244,6 @@ class DatabaseService {
               .toList()
           : null,
       expertConfidenceScore: map['expertConfidenceScore'] as int?,
-    );
-  }
-
-  static Map<String, dynamic> _verificationToMap(ExpertVerification verification) {
-    return {
-      'verificationId': verification.verificationId,
-      'recordId': verification.recordId,
-      'expertId': verification.expertId,
-      'verifiedSpecies': verification.verifiedSpecies,
-      'confidenceScore': verification.confidenceScore,
-      'notes': verification.notes,
-      'alternativeSpecies': jsonEncode(verification.alternativeSpecies),
-      'verifiedAt': verification.verifiedAt.toIso8601String(),
-      'status': verification.status,
-    };
-  }
-
-  static ExpertVerification _mapToVerification(Map<String, dynamic> map) {
-    return ExpertVerification(
-      verificationId: map['verificationId'] as String,
-      recordId: map['recordId'] as String,
-      expertId: map['expertId'] as String,
-      verifiedSpecies: map['verifiedSpecies'] as String,
-      confidenceScore: map['confidenceScore'] as int,
-      notes: map['notes'] as String,
-      alternativeSpecies: List<String>.from(jsonDecode(map['alternativeSpecies'] as String)),
-      verifiedAt: DateTime.parse(map['verifiedAt'] as String),
-      status: map['status'] as String? ?? 'accepted',
-    );
-  }
-
-  static CommunityVote _mapToCommunityVote(Map<String, dynamic> map) {
-    return CommunityVote(
-      userId: map['userId'] as String,
-      suggestedSpecies: map['suggestedSpecies'] as String,
-      voteCount: map['voteCount'] as int,
-      createdAt: DateTime.parse(map['createdAt'] as String),
-      voters: List<String>.from(jsonDecode(map['voters'] as String)),
     );
   }
 }
