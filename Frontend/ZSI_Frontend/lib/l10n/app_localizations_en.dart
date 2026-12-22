@@ -210,6 +210,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLocation => 'No location (turn on GPS to add it)';
 
   @override
+  String get galleryNote =>
+      'This photo is from your gallery. Add where and when you saw the animal.';
+
+  @override
+  String get stillThere => 'I am still there';
+
+  @override
+  String get dateUnknown => 'Date not known';
+
+  @override
+  String get setDate => 'Set date';
+
+  @override
   String get errorGeneric =>
       'Something went wrong while checking the photo. Try again.';
 

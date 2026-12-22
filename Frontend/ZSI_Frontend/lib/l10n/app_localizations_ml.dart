@@ -210,6 +210,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get noLocation => 'സ്ഥലമില്ല (ചേർക്കാൻ GPS ഓണാക്കുക)';
 
   @override
+  String get galleryNote =>
+      'ഈ ഫോട്ടോ ഗാലറിയിൽ നിന്നാണ്. ജീവിയെ എവിടെ, എപ്പോൾ കണ്ടുവെന്ന് ചേർക്കുക.';
+
+  @override
+  String get stillThere => 'ഞാൻ ഇപ്പോഴും അവിടെയാണ്';
+
+  @override
+  String get dateUnknown => 'തീയതി അറിയില്ല';
+
+  @override
+  String get setDate => 'തീയതി ചേർക്കുക';
+
+  @override
   String get errorGeneric =>
       'ഫോട്ടോ പരിശോധിക്കുന്നതിനിടെ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.';
 

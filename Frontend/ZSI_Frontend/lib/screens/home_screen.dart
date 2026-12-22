@@ -105,7 +105,9 @@ Future<void> startIdentification(
     );
     if (image == null) return;
     await navigator.push(
-      MaterialPageRoute(builder: (_) => IdentificationScreen(image: image)),
+      MaterialPageRoute(
+        builder: (_) => IdentificationScreen(image: image, source: source),
+      ),
     );
   } on PlatformException catch (e) {
     final camera = source == ImageSource.camera;
@@ -430,10 +432,8 @@ class ReportCard extends StatelessWidget {
         record.location?.address ??
         (habitat == null ? null : placeName(l, habitat)) ??
         (record.location?.latitude != null ? l.locationSaved : null);
-    final when = friendlyTime(
-      record.observationDateTime ?? record.timestamp,
-      l10n: l,
-    );
+    final seen = record.observationDateTime;
+    final when = seen == null ? l.dateUnknown : friendlyTime(seen, l10n: l);
     final radius = open || !stacked
         ? BorderRadius.circular(20)
         : const BorderRadius.vertical(top: Radius.circular(20));

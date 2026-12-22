@@ -7,6 +7,32 @@ import '../core/theme/app_theme.dart';
 import '../l10n/l10n.dart';
 import '../shared/models/index.dart';
 
+/// Asks for the date, then the time, an animal was seen. Null if cancelled.
+Future<DateTime?> pickSightingTime(
+  BuildContext context,
+  DateTime? current,
+) async {
+  final initial = current ?? DateTime.now();
+  final date = await showDatePicker(
+    context: context,
+    initialDate: initial,
+    firstDate: DateTime(2000),
+    lastDate: DateTime.now(),
+  );
+  if (date == null || !context.mounted) return null;
+  final time = await showTimePicker(
+    context: context,
+    initialTime: TimeOfDay.fromDateTime(initial),
+  );
+  return DateTime(
+    date.year,
+    date.month,
+    date.day,
+    time?.hour ?? initial.hour,
+    time?.minute ?? initial.minute,
+  );
+}
+
 /// Adds field details to an existing sighting. Returns the updated record.
 class MetadataFormScreen extends StatefulWidget {
   const MetadataFormScreen({super.key, required this.record});
@@ -36,7 +62,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
   late final TextEditingController _notes;
   String? _place;
   String? _condition;
-  late DateTime _when;
+  DateTime? _when;
   bool _saving = false;
 
   @override
@@ -53,7 +79,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
           ? ''
           : '${r.waterDepth}'.replaceFirst(RegExp(r'\.0$'), ''),
     );
-    _when = r.observationDateTime ?? r.timestamp;
+    _when = r.observationDateTime;
   }
 
   @override
@@ -74,27 +100,8 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
   }
 
   Future<void> _pickWhen() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: _when,
-      firstDate: DateTime(2000),
-      lastDate: DateTime.now(),
-    );
-    if (date == null || !mounted) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_when),
-    );
-    if (!mounted) return;
-    setState(() {
-      _when = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time?.hour ?? _when.hour,
-        time?.minute ?? _when.minute,
-      );
-    });
+    final when = await pickSightingTime(context, _when);
+    if (when != null && mounted) setState(() => _when = when);
   }
 
   Future<void> _save() async {
@@ -128,6 +135,7 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
     );
     final loc = MaterialLocalizations.of(context);
     final l = context.l10n;
+    final when = _when;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.reportDetails)),
@@ -180,7 +188,9 @@ class _MetadataFormScreenState extends State<MetadataFormScreen> {
               onPressed: _pickWhen,
               icon: const Icon(Icons.event_outlined),
               label: Text(
-                '${loc.formatMediumDate(_when)}, ${loc.formatTimeOfDay(TimeOfDay.fromDateTime(_when))}',
+                when == null
+                    ? l.setDate
+                    : '${loc.formatMediumDate(when)}, ${loc.formatTimeOfDay(TimeOfDay.fromDateTime(when))}',
               ),
             ),
             const SizedBox(height: 22),

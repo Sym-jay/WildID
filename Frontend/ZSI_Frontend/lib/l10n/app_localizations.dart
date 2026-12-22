@@ -475,6 +475,30 @@ abstract class AppLocalizations {
   /// **'No location (turn on GPS to add it)'**
   String get noLocation;
 
+  /// No description provided for @galleryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is from your gallery. Add where and when you saw the animal.'**
+  String get galleryNote;
+
+  /// No description provided for @stillThere.
+  ///
+  /// In en, this message translates to:
+  /// **'I am still there'**
+  String get stillThere;
+
+  /// No description provided for @dateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Date not known'**
+  String get dateUnknown;
+
+  /// No description provided for @setDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set date'**
+  String get setDate;
+
   /// No description provided for @errorGeneric.
   ///
   /// In en, this message translates to:

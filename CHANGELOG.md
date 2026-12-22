@@ -5,6 +5,9 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Fixed
+- A report from a gallery photo no longer gets the phone's current place and time, which could
+  be far from the sighting. The result asks for them instead: "I am still there" adds the
+  current place, "Set date" the date. Until then the report shows "Date not known".
 - Clearing a report's place, condition, depth or notes and saving now removes it. Before, the
   old value stayed in the report. Depths are no longer rounded to one decimal when a report is
   opened and saved again.

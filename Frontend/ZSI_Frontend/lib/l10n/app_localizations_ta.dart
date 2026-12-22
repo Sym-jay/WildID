@@ -214,6 +214,19 @@ class AppLocalizationsTa extends AppLocalizations {
   String get noLocation => 'இடம் இல்லை (சேர்க்க GPS-ஐ இயக்குங்கள்)';
 
   @override
+  String get galleryNote =>
+      'இந்தப் புகைப்படம் கேலரியிலிருந்து வந்தது. உயிரினத்தை எங்கே, எப்போது பார்த்தீர்கள் என்று சேர்க்கவும்.';
+
+  @override
+  String get stillThere => 'நான் இன்னும் அங்கேயே இருக்கிறேன்';
+
+  @override
+  String get dateUnknown => 'தேதி தெரியவில்லை';
+
+  @override
+  String get setDate => 'தேதியைச் சேர்க்கவும்';
+
+  @override
   String get errorGeneric =>
       'புகைப்படத்தைச் சரிபார்க்கும்போது பிழை ஏற்பட்டது. மீண்டும் முயலுங்கள்.';
 
