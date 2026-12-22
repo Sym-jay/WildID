@@ -389,9 +389,6 @@ def not_found(error):
             'POST /predict-ensemble (ensemble voting)',
             'POST /api/auth/otp/request',
             'POST /api/auth/otp/verify',
-            'POST /api/sms/endangered-alert',
-            'POST /api/sms/verification-alert',
-            'GET /api/sms/status',
             'GET /api/ensemble/info'
         ]
     }), 404

@@ -164,6 +164,20 @@ class ServerSmokeTest(unittest.TestCase):
                 'species_name': 'x', 'user_name': 'x', 'location': 'x'})
             self.assertEqual(r.status_code, 404, path)
 
+    def test_404_lists_only_existing_routes(self):
+        r = self.client.get('/no-such-route')
+        self.assertEqual(r.status_code, 404)
+        registered = {
+            (method, rule.rule)
+            for rule in self.server.app.url_map.iter_rules()
+            for method in rule.methods
+        }
+        listed = r.get_json()['available_endpoints']
+        self.assertTrue(listed)
+        for entry in listed:
+            method, path = entry.split()[:2]
+            self.assertIn((method, path), registered, f'404 lists missing route: {entry}')
+
     def test_otp_rejects_bad_numbers(self):
         r = self.client.post('/api/auth/otp/request', headers={'X-API-Key': API_KEY},
                              json={'phone': '12345'})
