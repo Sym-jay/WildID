@@ -409,5 +409,21 @@
   "photoCreditsIntro": "These species photos are used under open licences. They were made smaller for the app.",
   "photoOriginal": "Original photo",
   "aboutLinkFailed": "Could not open the website.",
-  "helpTitle": "Help"
+  "helpTitle": "Help",
+  "iucnRedList": "IUCN Red List: {status}",
+  "@iucnRedList": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "iucnCheckedOn": "IUCN status checked {date}",
+  "@iucnCheckedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

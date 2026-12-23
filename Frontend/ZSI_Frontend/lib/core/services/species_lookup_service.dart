@@ -21,6 +21,8 @@ class SpeciesLookupService {
         scientificName: json['scientificName'] as String? ?? '',
         description: json['description'] as String? ?? '',
         schedule: json['schedule'] as int?,
+        iucnStatus: json['iucnStatus'] as String?,
+        iucnChecked: json['iucnChecked'] as String?,
         iucnUrl: json['iucnUrl'] as String? ?? '',
         imageUrl: json['imageUrl'] as String? ?? '',
         additionalImageUrls: json['additionalImageUrls'] != null

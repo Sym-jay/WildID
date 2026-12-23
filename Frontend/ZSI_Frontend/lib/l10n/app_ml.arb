@@ -255,5 +255,7 @@
   "photoCreditsIntro": "ഈ ഇനങ്ങളുടെ ഫോട്ടോകൾ തുറന്ന ലൈസൻസുകൾ പ്രകാരം ഉപയോഗിക്കുന്നു. ആപ്പിനായി അവയുടെ വലുപ്പം കുറച്ചിട്ടുണ്ട്.",
   "photoOriginal": "യഥാർത്ഥ ഫോട്ടോ",
   "aboutLinkFailed": "വെബ്സൈറ്റ് തുറക്കാനായില്ല.",
-  "helpTitle": "സഹായം"
+  "helpTitle": "സഹായം",
+  "iucnRedList": "IUCN റെഡ് ലിസ്റ്റ്: {status}",
+  "iucnCheckedOn": "IUCN നില പരിശോധിച്ചത്: {date}"
 }

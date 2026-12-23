@@ -9,7 +9,9 @@
     "schedule": 2,
     "aliases": [
       "Variegated Eagle Ray"
-    ]
+    ],
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Bull Ray",
@@ -18,7 +20,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Aetomyleus%20milvus",
     "imageUrl": "assets/species_images/bull_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Ornate Eagle Ray",
@@ -27,7 +31,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Aetomylaeus%20vespertilio",
     "imageUrl": "assets/species_images/ornate_eagle_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Pelagic Thresher Shark",
@@ -36,7 +42,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Alopias%20pelagicus",
     "imageUrl": "assets/species_images/pelagic_thresher_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Bigeye Thresher Shark",
@@ -45,7 +53,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Alopias%20superciliosus",
     "imageUrl": "assets/species_images/bigeye_thresher_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Common Thresher Shark",
@@ -54,7 +64,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Alopias%20vulpinus",
     "imageUrl": "assets/species_images/common_thresher_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Knifetooth Sawfish",
@@ -63,7 +75,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Anoxypristis%20cuspidata",
     "imageUrl": "assets/species_images/knifetooth_sawfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Silvertip Shark",
@@ -78,7 +92,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Silvertip_shark.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Bignose Shark",
@@ -87,7 +103,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20altimus",
     "imageUrl": "assets/species_images/carcharhinus_altimus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Graceful Shark",
@@ -102,7 +120,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Carcharhinus_amblyrhynchoides_phuket.JPG"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Grey Reef Shark",
@@ -111,7 +131,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20amblyrhynchos",
     "imageUrl": "assets/species_images/carcharhinus_amblyrhynchos.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Pigeye Shark",
@@ -120,7 +142,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20amboinensis",
     "imageUrl": "assets/species_images/carcharhinus_amboinensis.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Spinner Shark",
@@ -129,7 +153,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20brevipinna",
     "imageUrl": "assets/species_images/carcharhinus_brevipinna.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Whitecheek Shark",
@@ -138,7 +164,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20dussumieri",
     "imageUrl": "assets/species_images/carcharhinus_dussumieri.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Silky Shark",
@@ -153,7 +181,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Requin_soyeux_(Carcharhinus_falciformis)_sous_DCP_d%C3%A9rivant_(Ifremer_00577-68947_-_27940).jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Pondicherry Shark",
@@ -162,7 +192,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20hemiodon",
     "imageUrl": "assets/species_images/pondicherry_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Blacktip Shark",
@@ -171,7 +203,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20limbatus",
     "imageUrl": "assets/species_images/carcharhinus_limbatus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Hardnose Shark",
@@ -180,7 +214,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20macloti",
     "imageUrl": "assets/species_images/carcharhinus_macloti.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Blacktip Reef Shark",
@@ -189,7 +225,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20melanopterus",
     "imageUrl": "assets/species_images/carcharhinus_melanopterus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Dusky Shark",
@@ -198,7 +236,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20obscurus",
     "imageUrl": "assets/species_images/carcharhinus_obscurus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Sandbar Shark",
@@ -207,7 +247,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20plumbeus",
     "imageUrl": "assets/species_images/carcharhinus_plumbeus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Blackspot Shark",
@@ -216,7 +258,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20sealei",
     "imageUrl": "assets/species_images/carcharhinus_sealei.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Spot-tail Shark",
@@ -225,7 +269,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Carcharhinus%20sorrah",
     "imageUrl": "assets/species_images/carcharhinus_sorrah.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Barca Snakehead",
@@ -234,7 +280,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Channa%20barca",
     "imageUrl": "assets/species_images/barca_snakehead.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Data Deficient",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Giant Grouper",
@@ -249,7 +297,9 @@
       "source": "https://www.inaturalist.org/observations/25016726"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Data Deficient",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Winghead Shark",
@@ -258,7 +308,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Eusphyra%20blochii",
     "imageUrl": "assets/species_images/winghead_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Sharpnose Guitarfish",
@@ -267,7 +319,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Glaucostegus%20granulatus",
     "imageUrl": "assets/species_images/glaucostegus_granulatus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Widenose Guitarfish",
@@ -276,7 +330,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Glaucostegus%20obtusus",
     "imageUrl": "assets/species_images/widenose_guitarfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Clubnose Guitarfish",
@@ -285,7 +341,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Glaucostegus%20thouin",
     "imageUrl": "assets/species_images/clubnose_guitarfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Giant Shovelnose Ray",
@@ -297,7 +355,9 @@
     "schedule": 2,
     "aliases": [
       "Glucostegus typus"
-    ]
+    ],
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Ganges Shark",
@@ -306,7 +366,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Glyphis%20gangeticus",
     "imageUrl": "assets/species_images/ganges_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Reunion Seahorse",
@@ -321,7 +383,9 @@
       "source": "https://www.inaturalist.org/observations/326778311"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Not assessed",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Shortfin Mako Shark",
@@ -330,7 +394,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Isurus%20oxyrhynchus",
     "imageUrl": "assets/species_images/isurus_oxyrhynchus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Longfin Mako Shark",
@@ -339,7 +405,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Isurus%20paucus",
     "imageUrl": "assets/species_images/isurus_paucus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Broadfin Shark",
@@ -348,7 +416,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Lamiopsis%20temminckii",
     "imageUrl": "assets/species_images/lamiopsis_temminckii.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Sliteye Shark",
@@ -357,7 +427,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Loxodon%20macrorhinus",
     "imageUrl": "assets/species_images/loxodon_macrorhinus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Reef Manta Ray",
@@ -366,7 +438,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20alfredi",
     "imageUrl": "assets/species_images/reef_manta_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Giant Oceanic Manta Ray",
@@ -375,7 +449,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20birostris",
     "imageUrl": "assets/species_images/giant_oceanic_manta_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Shortfin Devil Ray",
@@ -393,7 +469,9 @@
     "schedule": 2,
     "aliases": [
       "Mobula kuhli"
-    ]
+    ],
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Giant Devil Ray",
@@ -408,7 +486,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:M_japanica.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Chilean Devil Ray",
@@ -417,7 +497,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20tarapacana",
     "imageUrl": "assets/species_images/chilean_devil_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Bentfin Devil Ray",
@@ -432,7 +514,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Mobula_thurstoni_(cropped).jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Sicklefin Lemon Shark",
@@ -441,7 +525,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Negaprion%20acutidens",
     "imageUrl": "assets/species_images/negaprion_acutidens.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Blue Shark",
@@ -456,7 +542,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Prionace_glauca_channel_islands.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Dwarf Sawfish",
@@ -465,7 +553,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Pristis%20clavata",
     "imageUrl": "assets/species_images/dwarf_sawfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Longcomb Sawfish",
@@ -474,7 +564,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Pristis%20zijsron",
     "imageUrl": "assets/species_images/longcomb_sawfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Bowmouth Guitarfish",
@@ -489,7 +581,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Rhina_ancylostoma_georgia.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Whale Shark",
@@ -504,7 +598,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Rhincodon_typus_fgbnms.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Annandale's Guitarfish",
@@ -513,7 +609,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhinobatos%20annandalei",
     "imageUrl": "assets/species_images/rhinobatos_annandalei.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Smoothback Guitarfish",
@@ -522,7 +620,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhinobatos%20lionotus",
     "imageUrl": "assets/species_images/rhinobatos_lionotus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Spotted Guitarfish",
@@ -531,7 +631,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhinobatos%20punctifer",
     "imageUrl": "assets/species_images/rhinobatos_punctifer.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Milk Shark",
@@ -540,7 +642,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhizoprionodon%20acutus",
     "imageUrl": "assets/species_images/rhizoprionodon_acutus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Grey Sharpnose Shark",
@@ -549,7 +653,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhizoprionodon%20oligolinx",
     "imageUrl": "assets/species_images/rhizoprionodon_oligolinx.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "White-spotted Guitarfish",
@@ -564,7 +670,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Whitespotted_guitarfish_(Rhynchobatus_australiae).jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Smoothnose Wedgefish",
@@ -573,7 +681,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Rhynchobatus%20laevis",
     "imageUrl": "assets/species_images/smoothnose_wedgefish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Spadenose Shark",
@@ -588,7 +698,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Spadenose_Shark_(Scoliodon_laticaudus)..jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Near Threatened",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Scalloped Hammerhead Shark",
@@ -597,7 +709,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Sphyrna%20lewini",
     "imageUrl": "assets/species_images/sphyrna_lewini.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Great Hammerhead Shark",
@@ -606,7 +720,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Sphyrna%20mokarran",
     "imageUrl": "assets/species_images/sphyrna_mokarran.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Smooth Hammerhead Shark",
@@ -615,7 +731,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Sphyrna%20zygaena",
     "imageUrl": "assets/species_images/smooth_hammerhead_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Whitetip Reef Shark",
@@ -624,7 +742,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Triaenodon%20obesus",
     "imageUrl": "assets/species_images/triaenodon_obesus.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Porcupine Ray",
@@ -639,7 +759,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Porcupine_ray_from_Lakshadweep.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Giant Freshwater Stingray",
@@ -648,7 +770,9 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Urogymnus%20polylepis",
     "imageUrl": "assets/species_images/giant_freshwater_stingray.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Gollum Snakehead",
@@ -663,7 +787,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Aenigmachanna_gollum.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Vulnerable",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Oceanic Whitetip Shark",
@@ -678,7 +804,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Carcharhinus_longimanus_334402825.jpg"
     },
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   },
   {
     "name": "Largetooth Sawfish",
@@ -687,6 +815,8 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Pristis%20pristis",
     "imageUrl": "assets/species_images/largetooth_sawfish.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "iucnStatus": "Critically Endangered",
+    "iucnChecked": "2026-12-23"
   }
 ]

@@ -856,4 +856,14 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get helpTitle => 'സഹായം';
+
+  @override
+  String iucnRedList(String status) {
+    return 'IUCN റെഡ് ലിസ്റ്റ്: $status';
+  }
+
+  @override
+  String iucnCheckedOn(String date) {
+    return 'IUCN നില പരിശോധിച്ചത്: $date';
+  }
 }

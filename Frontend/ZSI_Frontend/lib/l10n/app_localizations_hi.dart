@@ -852,4 +852,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpTitle => 'मदद';
+
+  @override
+  String iucnRedList(String status) {
+    return 'IUCN रेड लिस्ट: $status';
+  }
+
+  @override
+  String iucnCheckedOn(String date) {
+    return 'IUCN स्थिति जाँची गई: $date';
+  }
 }

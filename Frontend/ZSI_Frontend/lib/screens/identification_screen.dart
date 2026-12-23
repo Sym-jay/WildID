@@ -465,6 +465,11 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
         status == ProtectionStatus.scheduleI ||
         status == ProtectionStatus.scheduleII;
 
+    final iucnStatus = status == ProtectionStatus.unsure
+        ? null
+        : _topAnimal?.iucnStatus;
+    final hasIucn = iucnStatus != null && iucnStatus.isNotEmpty;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(6, 14, 18, 0),
       child: Column(
@@ -475,21 +480,54 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
             container: true,
             liveRegion: true,
             header: true,
-            label: '$eyebrow. ${headline.replaceAll('\n', ' ')} $body',
+            label: [
+              eyebrow,
+              if (hasIucn) l.iucnRedList(iucnStatus),
+              headline.replaceAll('\n', ' '),
+              body,
+            ].join('. '),
             excludeSemantics: true,
             child: Padding(
               padding: const EdgeInsets.only(left: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    eyebrow,
-                    style: GoogleFonts.anekLatin(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.4,
-                      color: fg,
-                    ),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        eyebrow,
+                        style: GoogleFonts.anekLatin(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.4,
+                          color: fg,
+                        ),
+                      ),
+                      if (hasIucn)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: fg.withValues(alpha: 0.5),
+                            ),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            l.iucnRedList(iucnStatus),
+                            style: GoogleFonts.anekLatin(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: fg,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   // Shrinks rather than breaking a long word mid-way.

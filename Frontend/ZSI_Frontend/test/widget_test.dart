@@ -6,6 +6,7 @@ import 'package:fish_id_india/core/services/identification_service.dart';
 import 'package:fish_id_india/core/services/species_lookup_service.dart';
 import 'package:fish_id_india/core/theme/app_theme.dart';
 import 'package:fish_id_india/l10n/l10n.dart';
+import 'package:fish_id_india/screens/species_detail_screen.dart';
 import 'package:fish_id_india/shared/models/index.dart';
 import 'package:fish_id_india/widgets/wild_widgets.dart';
 // ignore: deprecated_member_use, see analysis_options.yaml
@@ -29,6 +30,54 @@ void main() {
       expect(species, hasLength(65));
       expect(species.where((a) => a.schedule == null), isEmpty);
       expect(species.where((a) => a.schedule == 1), hasLength(18));
+    });
+
+    test('every species has an IUCN Red List status and check date', () {
+      const validStatuses = {
+        'Extinct',
+        'Extinct in the Wild',
+        'Critically Endangered',
+        'Endangered',
+        'Vulnerable',
+        'Near Threatened',
+        'Least Concern',
+        'Data Deficient',
+        'Not assessed',
+      };
+      final isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+      for (final a in species) {
+        expect(
+          validStatuses.contains(a.iucnStatus),
+          isTrue,
+          reason: '${a.name} has invalid iucnStatus: ${a.iucnStatus}',
+        );
+        expect(
+          a.iucnChecked != null && isoDate.hasMatch(a.iucnChecked!),
+          isTrue,
+          reason: '${a.name} is missing a valid iucnChecked date',
+        );
+      }
+    });
+
+    testWidgets('SpeciesDetailScreen shows IUCN status next to schedule', (
+      tester,
+    ) async {
+      final whaleShark = species.firstWhere((a) => a.name == 'Whale Shark');
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.theme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SpeciesDetailScreen(animal: whaleShark),
+        ),
+      );
+      await tester.runAsync(GoogleFonts.pendingFonts);
+      await tester.pumpAndSettle();
+      expect(find.text('IUCN Red List: Endangered'), findsOneWidget);
+      expect(
+        find.text('IUCN status checked ${whaleShark.iucnChecked}'),
+        findsOneWidget,
+      );
     });
 
     test('every model label resolves to a species', () {

@@ -1638,6 +1638,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help'**
   String get helpTitle;
+
+  /// No description provided for @iucnRedList.
+  ///
+  /// In en, this message translates to:
+  /// **'IUCN Red List: {status}'**
+  String iucnRedList(String status);
+
+  /// No description provided for @iucnCheckedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'IUCN status checked {date}'**
+  String iucnCheckedOn(String date);
 }
 
 class _AppLocalizationsDelegate
