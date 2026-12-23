@@ -12,6 +12,7 @@ import 'package:fish_id_india/shared/models/index.dart';
 // ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 final _pixelPng = Uint8List.fromList(const [
@@ -40,11 +41,14 @@ Future<void> _flush(WidgetTester tester) async {
   await tester.runAsync(
     () => Future<void>.delayed(const Duration(milliseconds: 200)),
   );
+  await tester.pump();
+  await tester.runAsync(GoogleFonts.pendingFonts);
   await tester.pumpAndSettle();
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  GoogleFonts.config.allowRuntimeFetching = false;
 
   final whaleShark = Animal(
     name: 'Whale Shark',
