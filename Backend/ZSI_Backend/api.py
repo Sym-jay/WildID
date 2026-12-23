@@ -3,7 +3,7 @@
 import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 # A small file can still decode to a huge image; refuse anything over 40 MP.
 Image.MAX_IMAGE_PIXELS = 40_000_000
@@ -125,6 +125,10 @@ def predict():
 
     try:
         img = Image.open(file.stream).convert('RGB')
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError):
+        return jsonify({'error': 'Could not read image file. Please upload a valid JPG or PNG.'}), 400
+
+    try:
         img_tensor = transform(img).unsqueeze(0).to(device)
 
         with torch.no_grad():

@@ -12,13 +12,17 @@ import json
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 import numpy as np
 from typing import Dict, List, Tuple, Optional
 import logging
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+
+class InvalidImageError(ValueError):
+    """Raised when an uploaded file cannot be decoded as an image."""
 
 class ZSIWildlifeClassifier(nn.Module):
     """Base classifier architecture (EfficientNet-B0)"""
@@ -177,12 +181,17 @@ class EnsemblePredictor:
         Returns:
             dict with predictions, confidences, and model info
         """
+        if not self.models:
+            return {'error': 'Models not loaded', 'success': False}
+
+        # Open and decode the image before inference so unreadable uploads are
+        # reported to the caller as client errors (400), not server faults.
         try:
-            if not self.models:
-                return {'error': 'Models not loaded', 'success': False}
-            
-            # Load and preprocess image
             image = Image.open(image_path).convert('RGB')
+        except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError) as e:
+            raise InvalidImageError('Could not read image file.') from e
+
+        try:
             image_tensor = self.transforms(image).unsqueeze(0).to(self.device)
             
             # Get predictions from each model
