@@ -854,4 +854,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTitle => 'Help';
+
+  @override
+  String iucnRedList(String status) {
+    return 'IUCN Red List: $status';
+  }
+
+  @override
+  String iucnCheckedOn(String date) {
+    return 'IUCN status checked $date';
+  }
 }

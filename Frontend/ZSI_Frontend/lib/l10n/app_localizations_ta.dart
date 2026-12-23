@@ -870,4 +870,14 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get helpTitle => 'உதவி';
+
+  @override
+  String iucnRedList(String status) {
+    return 'IUCN சிவப்புப் பட்டியல்: $status';
+  }
+
+  @override
+  String iucnCheckedOn(String date) {
+    return 'IUCN நிலை சரிபார்க்கப்பட்டது: $date';
+  }
 }

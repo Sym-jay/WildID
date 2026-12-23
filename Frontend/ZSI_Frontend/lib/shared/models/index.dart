@@ -23,6 +23,12 @@ class Animal {
   /// Schedule of India's Wildlife (Protection) Act, 1972 (1 or 2), taken from
   /// the ZSI dataset. Null when the species is not listed.
   final int? schedule;
+
+  /// IUCN Red List category (e.g. "Endangered", "Vulnerable", "Not assessed").
+  final String? iucnStatus;
+
+  /// ISO date (YYYY-MM-DD) when [iucnStatus] was checked against the IUCN Red List.
+  final String? iucnChecked;
   final String iucnUrl;
   final String imageUrl;
   final List<String> additionalImageUrls;
@@ -39,6 +45,8 @@ class Animal {
     required this.scientificName,
     required this.description,
     this.schedule,
+    this.iucnStatus,
+    this.iucnChecked,
     required this.iucnUrl,
     required this.imageUrl,
     this.additionalImageUrls = const [],

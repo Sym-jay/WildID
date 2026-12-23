@@ -83,16 +83,45 @@ class SpeciesDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  status == ProtectionStatus.notListed
-                      ? l.notListedEyebrow
-                      : l.protectedBadge,
-                  style: GoogleFonts.anekLatin(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
-                    color: status.onColor,
-                  ),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      status == ProtectionStatus.notListed
+                          ? l.notListedEyebrow
+                          : l.protectedBadge,
+                      style: GoogleFonts.anekLatin(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.5,
+                        color: status.onColor,
+                      ),
+                    ),
+                    if (animal.iucnStatus != null &&
+                        animal.iucnStatus!.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: status.onColor.withValues(alpha: 0.55),
+                          ),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          l.iucnRedList(animal.iucnStatus!),
+                          style: GoogleFonts.anekLatin(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: status.onColor,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -121,6 +150,16 @@ class SpeciesDetailScreen extends StatelessWidget {
               onPressed: () => _openIucn(context),
               icon: const Icon(Icons.open_in_new),
               label: Text(l.seeOnIucn),
+            ),
+          ],
+          if (animal.iucnChecked != null && animal.iucnChecked!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              l.iucnCheckedOn(animal.iucnChecked!),
+              style: GoogleFonts.anekLatin(
+                fontSize: 13,
+                color: wild.muted,
+              ),
             ),
           ],
         ],

@@ -255,5 +255,7 @@
   "photoCreditsIntro": "इन प्रजातियों की फ़ोटो खुले लाइसेंस के तहत इस्तेमाल की गई हैं। ऐप के लिए इनका आकार छोटा किया गया है।",
   "photoOriginal": "मूल फ़ोटो",
   "aboutLinkFailed": "वेबसाइट नहीं खुली।",
-  "helpTitle": "मदद"
+  "helpTitle": "मदद",
+  "iucnRedList": "IUCN रेड लिस्ट: {status}",
+  "iucnCheckedOn": "IUCN स्थिति जाँची गई: {date}"
 }
