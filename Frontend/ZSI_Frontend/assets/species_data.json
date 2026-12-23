@@ -366,7 +366,13 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Mobula%20alfredi",
     "imageUrl": "assets/species_images/reef_manta_ray.jpg",
     "additionalImageUrls": [],
-    "schedule": 1
+    "schedule": 1,
+    "imageCredit": {
+      "author": "Elias Levy",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Reef_Manta_Ray_(14280711838).jpg"
+    }
   },
   {
     "name": "Giant Oceanic Manta Ray",
@@ -615,7 +621,13 @@
     "iucnUrl": "https://www.iucnredlist.org/search?query=Sphyrna%20zygaena",
     "imageUrl": "assets/species_images/smooth_hammerhead_shark.jpg",
     "additionalImageUrls": [],
-    "schedule": 2
+    "schedule": 2,
+    "imageCredit": {
+      "author": "Ben Jobson",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Smooth_Hammerhead_(Sphyrna_zygaena)_708911772.jpg"
+    }
   },
   {
     "name": "Whitetip Reef Shark",
