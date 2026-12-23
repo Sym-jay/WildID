@@ -139,6 +139,8 @@ class IdentificationService {
       rethrow;
     } on TooManyPhotosError {
       rethrow;
+    } on ValidationException {
+      rethrow;
     } catch (e) {
       debugPrint('Ensemble unavailable, using single model: $e');
     }

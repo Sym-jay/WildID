@@ -101,6 +101,24 @@ class ServerSmokeTest(unittest.TestCase):
         r = self._post_photo('/predict', name='notes.txt', data=io.BytesIO(b'hello'))
         self.assertEqual(r.status_code, 400)
 
+    def test_predict_rejects_damaged_photo(self):
+        r = self._post_photo('/predict', name='photo.jpg', data=io.BytesIO(b'hello'))
+        self.assertEqual(r.status_code, 400)
+        self.assertIn('error', r.get_json())
+
+    def test_predict_ensemble_rejects_damaged_photo(self):
+        saved_flag = self.server.ENSEMBLE_AVAILABLE
+        saved_models = dict(self.server.ensemble_predictor.models)
+        self.server.ENSEMBLE_AVAILABLE = True
+        self.server.ensemble_predictor.models['efficientnet'] = self.server.model
+        try:
+            r = self._post_photo('/predict-ensemble', name='photo.jpg', data=io.BytesIO(b'hello'))
+            self.assertEqual(r.status_code, 400)
+            self.assertIn('error', r.get_json())
+        finally:
+            self.server.ENSEMBLE_AVAILABLE = saved_flag
+            self.server.ensemble_predictor.models = saved_models
+
     def test_missing_ensemble_answers_503_so_the_app_falls_back(self):
         self.assertEqual(self._post_photo('/predict-ensemble').status_code, 503)
 

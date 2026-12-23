@@ -6,16 +6,18 @@ import os
 import sys
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 import json
 from functools import wraps
 import torch
 
 # Import ensemble predictor
 try:
-    from ensemble_predictor import get_ensemble_predictor
+    from ensemble_predictor import InvalidImageError, get_ensemble_predictor
     ENSEMBLE_AVAILABLE = True
 except ImportError:
+    class InvalidImageError(ValueError):
+        pass
     ENSEMBLE_AVAILABLE = False
     print("Warning: ensemble_predictor not found, ensemble mode disabled")
 
@@ -196,6 +198,10 @@ def predict():
 
     try:
         img = Image.open(file.stream).convert('RGB')
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError):
+        return jsonify({'error': 'Could not read image file. Please upload a valid JPG or PNG.'}), 400
+
+    try:
         img_tensor = transform(img).unsqueeze(0).to(device)
 
         with torch.no_grad():
@@ -284,6 +290,9 @@ def predict_ensemble():
             return jsonify(_normalize_ensemble_response(result)), 200
         else:
             return jsonify({'error': result.get('error', 'Prediction failed')}), 500
+
+    except InvalidImageError:
+        return jsonify({'error': 'Could not read image file. Please upload a valid JPG or PNG.'}), 400
 
     except Exception:
         app.logger.exception('Ensemble prediction failed')
