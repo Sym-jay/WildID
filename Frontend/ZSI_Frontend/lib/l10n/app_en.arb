@@ -409,5 +409,7 @@
   "photoCreditsIntro": "These species photos are used under open licences. They were made smaller for the app.",
   "photoOriginal": "Original photo",
   "aboutLinkFailed": "Could not open the website.",
-  "helpTitle": "Help"
+  "helpTitle": "Help",
+  "savedForLater": "Photo saved to History. You can identify it later when you have a signal.",
+  "identifyAgain": "Identify again"
 }

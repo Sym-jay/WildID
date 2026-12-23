@@ -1638,6 +1638,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help'**
   String get helpTitle;
+
+  /// No description provided for @savedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved to History. You can identify it later when you have a signal.'**
+  String get savedForLater;
+
+  /// No description provided for @identifyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify again'**
+  String get identifyAgain;
 }
 
 class _AppLocalizationsDelegate

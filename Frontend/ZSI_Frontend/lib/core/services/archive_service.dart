@@ -126,6 +126,26 @@ class ArchiveService {
     await updateRecord(record.copyWith(location: location));
   }
 
+  /// Fill in the species and confidence on a report that was saved without one
+  /// (for instance when identification failed without a signal and was retried
+  /// later). Leaves the report's id, photo, location and details intact.
+  static Future<UploadRecord?> updateIdentification(
+    String id, {
+    required String? identifiedSpecies,
+    required double? confidence,
+  }) async {
+    final record = getById(id);
+    if (record == null) return null;
+    final updated = record.copyWith(
+      identifiedSpecies: identifiedSpecies,
+      confidence: confidence,
+      needsVerification:
+          identifiedSpecies == null || (confidence != null && confidence < 0.6),
+    );
+    await updateRecord(updated);
+    return updated;
+  }
+
   static Future<void> deleteRecord(String id) async {
     final index = _records.indexWhere((r) => r.id == id);
     if (index == -1) return;

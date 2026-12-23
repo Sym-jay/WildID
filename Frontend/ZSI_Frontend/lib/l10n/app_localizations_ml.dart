@@ -856,4 +856,11 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get helpTitle => 'സഹായം';
+
+  @override
+  String get savedForLater =>
+      'ഫോട്ടോ ചരിത്രത്തിൽ സൂക്ഷിച്ചു. സിഗ്നൽ കിട്ടുമ്പോൾ പിന്നീട് തിരിച്ചറിയാം.';
+
+  @override
+  String get identifyAgain => 'വീണ്ടും തിരിച്ചറിയുക';
 }

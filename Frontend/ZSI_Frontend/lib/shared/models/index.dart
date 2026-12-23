@@ -313,6 +313,8 @@ class UploadRecord {
   /// again are passed as functions, so `habitatType: () => null` removes one.
   UploadRecord copyWith({
     String? imagePath,
+    String? identifiedSpecies,
+    double? confidence,
     LocationData? location,
     bool? needsVerification,
     String? status,
@@ -333,8 +335,8 @@ class UploadRecord {
       id: id,
       imagePath: imagePath ?? this.imagePath,
       timestamp: timestamp,
-      identifiedSpecies: identifiedSpecies,
-      confidence: confidence,
+      identifiedSpecies: identifiedSpecies ?? this.identifiedSpecies,
+      confidence: confidence ?? this.confidence,
       userEmail: userEmail,
       userPhone: userPhone,
       userId: userId,
