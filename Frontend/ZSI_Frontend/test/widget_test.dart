@@ -62,6 +62,8 @@ void main() {
     testWidgets('SpeciesDetailScreen shows IUCN status next to schedule', (
       tester,
     ) async {
+      tester.view.physicalSize = const Size(1200, 4000);
+      addTearDown(tester.view.reset);
       final whaleShark = species.firstWhere((a) => a.name == 'Whale Shark');
       await tester.pumpWidget(
         MaterialApp(
