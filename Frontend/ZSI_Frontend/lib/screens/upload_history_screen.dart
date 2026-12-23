@@ -3,6 +3,7 @@ import 'dart:convert';
 // ignore: deprecated_member_use, see analysis_options.yaml
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart' show ImageSource;
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -15,6 +16,7 @@ import '../shared/models/index.dart';
 import '../widgets/wild_widgets.dart';
 import 'home_screen.dart'
     show ReportCard, speciesNameForRecord, statusForRecord;
+import 'identification_screen.dart';
 import 'metadata_form_screen.dart';
 import 'species_detail_screen.dart';
 
@@ -353,15 +355,40 @@ class _SightingSheet extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => MetadataFormScreen(record: record),
+            if (label == null) ...[
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => IdentificationScreen(
+                      image: XFile(record.imagePath),
+                      source: ImageSource.gallery,
+                      existingRecord: record,
+                    ),
+                  ),
                 ),
+                icon: const Icon(Icons.search),
+                label: Text(l.identifyAgain),
               ),
-              icon: const Icon(Icons.edit_note),
-              label: Text(l.editDetails),
-            ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => MetadataFormScreen(record: record),
+                  ),
+                ),
+                icon: const Icon(Icons.edit_note),
+                label: Text(l.editDetails),
+              ),
+            ] else
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => MetadataFormScreen(record: record),
+                  ),
+                ),
+                icon: const Icon(Icons.edit_note),
+                label: Text(l.editDetails),
+              ),
             if (animal != null) ...[
               const SizedBox(height: 8),
               OutlinedButton(

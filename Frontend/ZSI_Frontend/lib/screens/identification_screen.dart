@@ -27,12 +27,31 @@ class IdentificationScreen extends StatefulWidget {
     super.key,
     required this.image,
     required this.source,
+    this.existingRecord,
+    @visibleForTesting this.identify,
+    @visibleForTesting this.locate,
   });
 
   final XFile image;
 
   /// A gallery photo may have been taken somewhere else, long ago.
   final ImageSource source;
+
+  /// A saved report with no species yet; retrying updates it in place instead
+  /// of creating a second report.
+  final UploadRecord? existingRecord;
+
+  @visibleForTesting
+  final Future<IdentificationOutcome> Function(XFile image)? identify;
+
+  @visibleForTesting
+  final Future<LocationData?> Function()? locate;
+
+  /// Save a report without a species when identification fails for connection
+  /// or server reasons, but never for an unreadable or too-large photo.
+  @visibleForTesting
+  static bool shouldSaveOnFailure(Object error) =>
+      error is! ValidationException;
 
   @override
   State<IdentificationScreen> createState() => _IdentificationScreenState();
@@ -54,8 +73,11 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
   @override
   void initState() {
     super.initState();
+    _record = widget.existingRecord;
     widget.image.readAsBytes().then((b) {
       if (mounted) setState(() => _bytes = b);
+    }).catchError((Object e) {
+      debugPrint('Could not read photo bytes: $e');
     });
     _run();
   }
@@ -65,27 +87,40 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       _working = true;
       _error = null;
     });
+    final alreadySaved = _record != null;
     // Ask for location while the photo is being identified, but never hold
     // the answer back for it: a cold GPS at sea can take half a minute.
-    final locationFuture = _fromGallery
+    final locationFuture = alreadySaved || _fromGallery
         ? null
-        : LocationService.currentLocation();
+        : (widget.locate ?? LocationService.currentLocation)();
     try {
       await SpeciesLookupService.loadSpecies();
-      final outcome = await IdentificationService.identify(widget.image);
+      final identify = widget.identify ?? IdentificationService.identify;
+      final outcome = await identify(widget.image);
       for (final r in outcome.results) {
         _animals[r.label] = SpeciesLookupService.lookupLoaded(r.label);
       }
       final top = outcome.top;
-      final record = await ArchiveService.archiveUpload(
-        image: widget.image,
-        identifiedSpecies: top?.label,
-        confidence: top?.confidence,
-        observationDateTime: _fromGallery ? null : DateTime.now(),
-      );
-      // Runs on even if the user leaves this screen.
-      if (locationFuture != null) {
-        unawaited(_attachLocation(record.id, locationFuture));
+      final UploadRecord record;
+      if (_record != null) {
+        record =
+            await ArchiveService.updateIdentification(
+              _record!.id,
+              identifiedSpecies: top?.label,
+              confidence: top?.confidence,
+            ) ??
+            _record!;
+      } else {
+        record = await ArchiveService.archiveUpload(
+          image: widget.image,
+          identifiedSpecies: top?.label,
+          confidence: top?.confidence,
+          observationDateTime: _fromGallery ? null : DateTime.now(),
+        );
+        // Runs on even if the user leaves this screen.
+        if (locationFuture != null) {
+          unawaited(_attachLocation(record.id, locationFuture));
+        }
       }
       if (!mounted) return;
       setState(() {
@@ -97,6 +132,18 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
       });
     } catch (e) {
       debugPrint('Identification failed: $e');
+      if (_record == null && IdentificationScreen.shouldSaveOnFailure(e)) {
+        final saved = await ArchiveService.archiveUpload(
+          image: widget.image,
+          identifiedSpecies: null,
+          confidence: null,
+          observationDateTime: _fromGallery ? null : DateTime.now(),
+        );
+        _record = ArchiveService.getById(saved.id) ?? saved;
+        if (locationFuture != null) {
+          unawaited(_attachLocation(saved.id, locationFuture));
+        }
+      }
       if (!mounted) return;
       setState(() {
         _error = _errorMessage(context.l10n, e);
@@ -305,6 +352,14 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
                 color: wild.ink,
               ),
             ),
+            if (_record != null) ...[
+              const SizedBox(height: 16),
+              _note(
+                wild,
+                Icons.bookmark_added_outlined,
+                context.l10n.savedForLater,
+              ),
+            ],
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: _run,

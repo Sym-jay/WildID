@@ -870,4 +870,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get helpTitle => 'உதவி';
+
+  @override
+  String get savedForLater =>
+      'புகைப்படம் வரலாற்றில் சேமிக்கப்பட்டது. சிக்னல் கிடைக்கும்போது பிறகு அடையாளம் காணலாம்.';
+
+  @override
+  String get identifyAgain => 'மீண்டும் அடையாளம் காண்க';
 }

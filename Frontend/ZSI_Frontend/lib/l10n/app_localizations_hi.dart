@@ -852,4 +852,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpTitle => 'मदद';
+
+  @override
+  String get savedForLater =>
+      'फ़ोटो इतिहास में सहेजी गई है। नेटवर्क आने पर आप इसे फिर से पहचान सकते हैं।';
+
+  @override
+  String get identifyAgain => 'फिर से पहचानें';
 }

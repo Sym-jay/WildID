@@ -854,4 +854,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpTitle => 'Help';
+
+  @override
+  String get savedForLater =>
+      'Photo saved to History. You can identify it later when you have a signal.';
+
+  @override
+  String get identifyAgain => 'Identify again';
 }
