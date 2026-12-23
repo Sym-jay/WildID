@@ -40,7 +40,7 @@ Future<void> _flush(WidgetTester tester) async {
   await tester.runAsync(
     () => Future<void>.delayed(const Duration(milliseconds: 200)),
   );
-  await tester.pump();
+  await tester.pumpAndSettle();
 }
 
 void main() {
