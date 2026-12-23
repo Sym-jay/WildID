@@ -5,6 +5,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
 ## [Unreleased]
 
 ### Fixed
+- A photo is no longer lost when it cannot be identified because there is no signal or the
+  server has a problem. It is saved in History with its place and date if known; "Identify again"
+  fills in the species later on the same report. Unreadable and too large photos are not saved.
+- The server answers 400, not 500, for a damaged photo, so the app says the photo could not be
+  read instead of blaming the server. The app no longer sends such a photo a second time.
 - The CSV export now has the date the animal was seen, the water depth, the GPS accuracy, the
   expert's notes, and separate columns for the app's species and the expert's. They come after
   the old columns, which are unchanged. `Timestamp` is still when the report was saved.
@@ -24,6 +29,11 @@ All notable changes to the ZSI Wildlife Identifier project are documented in thi
   one card in the status colour holding your photo, the verdict and the species. Grounds are
   neutral, so the status colours are the only strong colour. Dark mode uses the night palette.
 - History shows each report as a card in its status colour, grouped by month.
+- Better photos of the reef manta ray and the smooth hammerhead shark, with their credits.
+- Removed code that nothing used: the feedback service, nine database methods and three
+  models. The database tables are unchanged, so saved reports still load.
+- Server: the 404 answer no longer lists the removed SMS routes, and the unused
+  `requirements_fixed.txt` is gone.
 - Removed about 560 lines of old identification code (`AIService`, `EnsembleAIService`,
   `OfflineAIService`, `image_compression.dart`) that nothing called any more.
 - The colour key on Home is larger and easier to read outdoors; its four boxes stay the same

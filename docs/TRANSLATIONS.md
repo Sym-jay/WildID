@@ -67,6 +67,7 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `yourPhoto` | Your photo | നിങ്ങളുടെ ഫോട്ടോ | உங்கள் புகைப்படம் | आपकी फ़ोटो |
 | `couldNotCheck` | Could not check photo | ഫോട്ടോ പരിശോധിക്കാനായില്ല | புகைப்படத்தைச் சரிபார்க்க முடியவில்லை | फ़ोटो की जाँच नहीं हो सकी |
 | `tryAgain` | Try again | വീണ്ടും ശ്രമിക്കുക | மீண்டும் முயல் | फिर से कोशिश करें |
+| `savedForLater` | Photo saved to History. You can identify it later when you have a signal. | ഫോട്ടോ ചരിത്രത്തിൽ സൂക്ഷിച്ചു. സിഗ്നൽ കിട്ടുമ്പോൾ പിന്നീട് തിരിച്ചറിയാം. | புகைப்படம் வரலாற்றில் சேமிக்கப்பட்டது. சிக்னல் கிடைக்கும்போது பிறகு அடையாளம் காணலாம். | फ़ोटो इतिहास में सहेजी गई है। नेटवर्क आने पर आप इसे फिर से पहचान सकते हैं। |
 | `back` | Back | തിരികെ | பின்செல் | वापस |
 | `offlineNote` | No connection: identified on this phone. | കണക്ഷനില്ല: ഈ ഫോണിൽ തന്നെ തിരിച്ചറിഞ്ഞു. | இணைப்பு இல்லை: இந்தத் தொலைபேசியிலேயே அடையாளம் காணப்பட்டது. | कनेक्शन नहीं: इसी फ़ोन पर पहचाना गया। |
 | `demoNote` | Demo result: this build does not contact the server. | ഡെമോ ഫലം: ഈ പതിപ്പ് സെർവറുമായി ബന്ധപ്പെടുന്നില്ല. | டெமோ முடிவு: இந்தப் பதிப்பு சர்வரைத் தொடர்பு கொள்ளாது. | डेमो परिणाम: यह संस्करण सर्वर से संपर्क नहीं करता। |
@@ -95,6 +96,7 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `errorNoConnection` | Could not reach the server. Check your signal and try again. | സെർവറിലേക്ക് എത്താനായില്ല. സിഗ്നൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. | சர்வரை அடைய முடியவில்லை. சிக்னலைச் சரிபார்த்து மீண்டும் முயலுங்கள். | सर्वर से संपर्क नहीं हुआ। सिग्नल जाँचें और फिर से कोशिश करें। |
 | `errorNotAuthorised` | This app version is not authorised to use the server. | ഈ ആപ്പ് പതിപ്പിന് സെർവർ ഉപയോഗിക്കാൻ അനുമതിയില്ല. | இந்தப் பயன்பாட்டுப் பதிப்புக்கு சர்வரைப் பயன்படுத்த அனுமதி இல்லை. | इस ऐप संस्करण को सर्वर इस्तेमाल करने की अनुमति नहीं है। |
 | `errorPhotoTooLarge` | The photo is too large. Try again with a smaller one. | ഫോട്ടോ വളരെ വലുതാണ്. ചെറിയ ഒന്ന് ഉപയോഗിച്ച് വീണ്ടും ശ്രമിക്കുക. | புகைப்படம் மிகப் பெரியது. சிறிய ஒன்றுடன் மீண்டும் முயலுங்கள். | फ़ोटो बहुत बड़ी है। छोटी फ़ोटो के साथ फिर से कोशिश करें। |
+| `errorTooManyPhotos` | Too many photos were sent in a short time. Wait a minute and try again. | കുറഞ്ഞ സമയത്തിനുള്ളിൽ വളരെയധികം ഫോട്ടോകൾ അയച്ചു. ഒരു മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക. | குறுகிய நேரத்தில் அதிக புகைப்படங்கள் அனுப்பப்பட்டன. ஒரு நிமிடம் காத்திருந்து மீண்டும் முயலுங்கள். | कम समय में बहुत ज़्यादा फ़ोटो भेजी गईं। एक मिनट रुककर फिर से कोशिश करें। |
 | `errorPhotoUnreadable` | The photo could not be read. Use a JPG or PNG. | ഫോട്ടോ വായിക്കാനായില്ല. JPG അല്ലെങ്കിൽ PNG ഉപയോഗിക്കുക. | புகைப்படத்தைப் படிக்க முடியவில்லை. JPG அல்லது PNG பயன்படுத்துங்கள். | फ़ोटो पढ़ी नहीं जा सकी। JPG या PNG इस्तेमाल करें। |
 | `errorServer` | The server had a problem. Try again later. | സെർവറിൽ പ്രശ്നമുണ്ടായി. പിന്നീട് വീണ്ടും ശ്രമിക്കുക. | சர்வரில் சிக்கல் ஏற்பட்டது. பிறகு மீண்டும் முயலுங்கள். | सर्वर में समस्या हुई। बाद में फिर से कोशिश करें। |
 | `errorNotSetUp` | Identification is not set up in this build. | ഈ പതിപ്പിൽ തിരിച്ചറിയൽ സജ്ജമാക്കിയിട്ടില്ല. | இந்தப் பதிப்பில் அடையாளம் காணல் அமைக்கப்படவில்லை. | इस संस्करण में पहचान की सुविधा सेट नहीं है। |
@@ -136,7 +138,7 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `hoursAgo` | {n} h ago | {n} മണിക്കൂർ മുമ്പ് | {n} மணி. முன் | {n} घंटे पहले |
 | `yesterday` | Yesterday | ഇന്നലെ | நேற்று | कल |
 | `signIn` | Sign in | സൈൻ ഇൻ | உள்நுழை | साइन इन |
-| `signInIntro` | Sign in to keep your reports and get SMS alerts. You can also continue as a guest. | റിപ്പോർട്ടുകൾ സൂക്ഷിക്കാനും SMS അറിയിപ്പുകൾ ലഭിക്കാനും സൈൻ ഇൻ ചെയ്യുക. അതിഥിയായും തുടരാം. | உங்கள் அறிக்கைகளை வைத்திருக்கவும் SMS எச்சரிக்கைகளைப் பெறவும் உள்நுழையுங்கள். விருந்தினராகவும் தொடரலாம். | अपनी रिपोर्टें रखने और SMS सूचनाएँ पाने के लिए साइन इन करें। आप मेहमान के रूप में भी आगे बढ़ सकते हैं। |
+| `signInIntro` | Sign in to keep your reports under your own account. You can also continue as a guest. | റിപ്പോർട്ടുകൾ നിങ്ങളുടെ അക്കൗണ്ടിൽ സൂക്ഷിക്കാൻ സൈൻ ഇൻ ചെയ്യുക. അതിഥിയായും തുടരാം. | உங்கள் அறிக்கைகளை உங்கள் கணக்கில் வைத்திருக்க உள்நுழையுங்கள். விருந்தினராகவும் தொடரலாம். | अपनी रिपोर्टें अपने खाते में रखने के लिए साइन इन करें। आप मेहमान के रूप में भी आगे बढ़ सकते हैं। |
 | `email` | Email | ഇമെയിൽ | மின்னஞ்சல் | ईमेल |
 | `enterEmail` | Enter your email | നിങ്ങളുടെ ഇമെയിൽ നൽകുക | உங்கள் மின்னஞ்சலை உள்ளிடுங்கள் | अपना ईमेल लिखें |
 | `enterValidEmail` | Enter a valid email, like name@example.com | ശരിയായ ഇമെയിൽ നൽകുക, ഉദാ. name@example.com | சரியான மின்னஞ்சலை உள்ளிடுங்கள், எ.கா. name@example.com | सही ईमेल लिखें, जैसे name@example.com |
@@ -152,7 +154,7 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `continueAsGuest` | Continue as guest | അതിഥിയായി തുടരുക | விருந்தினராகத் தொடர் | मेहमान के रूप में आगे बढ़ें |
 | `profile` | Profile | പ്രൊഫൈൽ | சுயவிவரம் | प्रोफ़ाइल |
 | `guest` | Guest | അതിഥി | விருந்தினர் | मेहमान |
-| `signInForSms` | Sign in to get SMS alerts | SMS അറിയിപ്പുകൾക്ക് സൈൻ ഇൻ ചെയ്യുക | SMS எச்சரிக்கைகளுக்கு உள்நுழையுங்கள் | SMS सूचनाओं के लिए साइन इन करें |
+| `signInToKeepReports` | Sign in to keep your reports | റിപ്പോർട്ടുകൾ സൂക്ഷിക്കാൻ സൈൻ ഇൻ ചെയ്യുക | அறிக்கைகளை வைத்திருக்க உள்நுழையுங்கள் | अपनी रिपोर्टें रखने के लिए साइन इन करें |
 | `noPhoneNumber` | No phone number | ഫോൺ നമ്പറില്ല | தொலைபேசி எண் இல்லை | फ़ोन नंबर नहीं |
 | `statReports` | Reports | റിപ്പോർട്ടുകൾ | அறிக்கைகள் | रिपोर्टें |
 | `statVerified` | Verified | സ്ഥിരീകരിച്ചവ | உறுதியானவை | सत्यापित |
@@ -197,6 +199,7 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `waitingForReview` | Waiting for expert review | വിദഗ്ധ പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു | நிபுணர் சரிபார்ப்புக்குக் காத்திருக்கிறது | विशेषज्ञ जाँच की प्रतीक्षा में |
 | `notReviewedYet` | Not reviewed yet | ഇതുവരെ പരിശോധിച്ചിട്ടില്ല | இன்னும் சரிபார்க்கப்படவில்லை | अभी जाँच नहीं हुई |
 | `editDetails` | Edit details | വിവരങ്ങൾ തിരുത്തുക | விவரங்களைத் திருத்து | विवरण बदलें |
+| `identifyAgain` | Identify again | വീണ്ടും തിരിച്ചറിയുക | மீண்டும் அடையாளம் காண்க | फिर से पहचानें |
 | `aboutSpeciesButton` | About this species | ഈ ഇനത്തെക്കുറിച്ച് | இந்த இனத்தைப் பற்றி | इस प्रजाति के बारे में |
 | `deleteReport` | Delete report | റിപ്പോർട്ട് നീക്കം ചെയ്യുക | அறிக்கையை நீக்கு | रिपोर्ट हटाएँ |
 | `registerIntro` | Your phone number lets WildID text you when an expert checks your report. | ഒരു വിദഗ്ധൻ നിങ്ങളുടെ റിപ്പോർട്ട് പരിശോധിക്കുമ്പോൾ WildID നിങ്ങൾക്ക് SMS അയയ്ക്കാൻ ഫോൺ നമ്പർ സഹായിക്കും. | நிபுணர் உங்கள் அறிக்கையைச் சரிபார்க்கும்போது WildID உங்களுக்கு SMS அனுப்ப உங்கள் தொலைபேசி எண் உதவும். | विशेषज्ञ के आपकी रिपोर्ट जाँचने पर WildID आपको SMS भेज सके, इसके लिए फ़ोन नंबर चाहिए। |
@@ -268,5 +271,8 @@ These tell a fisher what the law says, or what to do with a live animal. A mista
 | `aboutMinistry` | Ministry of Environment, Forest and Climate Change | പരിസ്ഥിതി, വനം, കാലാവസ്ഥാ വ്യതിയാന മന്ത്രാലയം | சுற்றுச்சூழல், வனம் மற்றும் காலநிலை மாற்ற அமைச்சகம் | पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय |
 | `aboutGovt` | Government of India | ഭാരത സർക്കാർ | இந்திய அரசு | भारत सरकार |
 | `aboutVisitZsi` | Visit the ZSI website | ZSI വെബ്സൈറ്റ് സന്ദർശിക്കുക | ZSI இணையதளத்தைப் பார்வையிடு | ZSI की वेबसाइट देखें |
+| `photoCredits` | Photo credits | ഫോട്ടോ കടപ്പാട് | புகைப்பட நன்றி | फ़ोटो का श्रेय |
+| `photoCreditsIntro` | These species photos are used under open licences. They were made smaller for the app. | ഈ ഇനങ്ങളുടെ ഫോട്ടോകൾ തുറന്ന ലൈസൻസുകൾ പ്രകാരം ഉപയോഗിക്കുന്നു. ആപ്പിനായി അവയുടെ വലുപ്പം കുറച്ചിട്ടുണ്ട്. | இந்த இனங்களின் புகைப்படங்கள் திறந்த உரிமங்களின் கீழ் பயன்படுத்தப்படுகின்றன. செயலிக்காக அவற்றின் அளவு குறைக்கப்பட்டுள்ளது. | इन प्रजातियों की फ़ोटो खुले लाइसेंस के तहत इस्तेमाल की गई हैं। ऐप के लिए इनका आकार छोटा किया गया है। |
+| `photoOriginal` | Original photo | യഥാർത്ഥ ഫോട്ടോ | அசல் புகைப்படம் | मूल फ़ोटो |
 | `aboutLinkFailed` | Could not open the website. | വെബ്സൈറ്റ് തുറക്കാനായില്ല. | இணையதளத்தைத் திறக்க முடியவில்லை. | वेबसाइट नहीं खुली। |
 | `helpTitle` | Help | സഹായം | உதவி | मदद |
