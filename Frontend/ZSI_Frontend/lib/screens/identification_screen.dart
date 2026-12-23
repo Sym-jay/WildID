@@ -481,11 +481,9 @@ class _IdentificationScreenState extends State<IdentificationScreen> {
             liveRegion: true,
             header: true,
             label: [
-              eyebrow,
+              '$eyebrow. ${headline.replaceAll('\n', ' ')} $body',
               if (hasIucn) l.iucnRedList(iucnStatus),
-              headline.replaceAll('\n', ' '),
-              body,
-            ].join('. '),
+            ].join(' '),
             excludeSemantics: true,
             child: Padding(
               padding: const EdgeInsets.only(left: 12),
